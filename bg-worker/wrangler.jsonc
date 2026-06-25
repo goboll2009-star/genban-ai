@@ -1,0 +1,32 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/templates/init/wrangler/jsonc-schema.json",
+  "name": "genban-bg",
+  "main": "src/index.js",
+  "compatibility_date": "2025-06-16",
+  "compatibility_flags": ["nodejs_compat"],
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "genban-db",
+      "database_id": "220940d7-4a57-4d0b-ba4f-9760261b0326"
+    }
+  ],
+
+  "vectorize": [
+    {
+      "binding": "VECTORIZE_INDEX",
+      "index_name": "genban-knowledge-index"
+    }
+  ],
+
+  "ai": {
+    "binding": "AI"
+  },
+
+  "triggers": {
+    "crons": [
+      "0 22 * * *"
+    ]
+  }
+}

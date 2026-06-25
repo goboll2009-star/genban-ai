@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>服务条款 — Genban</title>
+<link rel="canonical" href="https://genban.ai/terms.html">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="header-logo"><span class="logo-mark">G</span>Genban</a>
+    <nav class="header-nav">
+      <a href="/#scenarios">功能场景</a><a href="/pricing.html">定价</a>
+      <span id="navLogin">
+      <a href="https://genban.ai/api/auth/google?redirect=https://genban.ai/app" style="color:var(--slate-600);font-weight:500;margin-right:12px">登录</a>
+      <a href="/#register" class="header-cta">免费试用</a>
+    </span>
+    <span id="navUser" style="display:none">
+      <a href="https://genban.ai/app" class="header-cta" style="margin-right:8px">进入助手</a>
+      <a href="#" onclick="logout();return false" style="color:var(--slate-600);font-weight:500">退出</a>
+    </span>
+    </nav>
+  </div>
+</header>
+
+<section class="section">
+  <div class="section-inner legal-content">
+    <h1 class="section-title">服务条款</h1>
+    <p style="color:var(--slate-400);font-size:14px">最后更新：2026 年 6 月 17 日</p>
+
+    <h2>1. 服务说明</h2>
+    <p>Genban（"本服务"）是一个 AI 驱动的外贸话术生成平台，帮助外贸从业人员快速生成专业的客户沟通内容。本服务通过 genban.ai 及其子域名提供。</p>
+
+    <h2>2. 账户注册</h2>
+    <p>注册时你必须提供准确、完整的注册信息。你有责任维护账户和密码的机密性，并对账户下的所有活动负责。如发现未经授权使用你账户的情况，请立即通知我们。</p>
+
+    <h2>3. 使用规范</h2>
+    <p>你同意不会：</p>
+    <ul>
+      <li>使用本服务生成欺诈、诽谤、骚扰或违法内容。</li>
+      <li>尝试反向工程、破解或未经授权访问本服务的任何部分。</li>
+      <li>使用自动化方式（机器人、爬虫等）大规模调用 API，除非获得企业版授权。</li>
+      <li>将本服务用于任何违反中国或国际法律法规的用途。</li>
+    </ul>
+
+    <h2>4. 知识产权</h2>
+    <p>Genban 平台本身（包括代码、设计、品牌名称和标识）的知识产权归我们所有。你通过本服务生成的话术内容和上传的知识库文档的知识产权归你所有。</p>
+
+    <h2>5. 付费与退款</h2>
+    <p>付费方案按月度或年度计费。付款后 7 天内可无条件退款。年付用户按已使用月份折算后退还剩余部分。价格可能调整，调整前将通过邮件提前 30 天通知。</p>
+
+    <h2>6. 服务可用性</h2>
+    <p>我们努力维持 99.9% 的服务可用性，但不对此做出绝对保证。因不可抗力、网络攻击或第三方基础设施故障导致的服务中断，我们不承担赔偿责任。</p>
+
+    <h2>7. 责任限制</h2>
+    <p>在法律允许的最大范围内，Genban 对因使用或无法使用本服务而产生的任何间接、附带、特殊或 consequential 损害不承担责任。我们的总赔偿责任不超过你在过去 12 个月内支付的费用总额。</p>
+
+    <h2>8. 终止</h2>
+    <p>你可以随时删除账户终止使用。我们保留在以下情况下暂停或终止你账户的权利：违反服务条款、长期未使用（12 个月以上未登录的免费账户）、或应法律要求。</p>
+
+    <h2>9. 条款变更</h2>
+    <p>我们可能会更新本服务条款。重大变更将通过邮件通知。继续使用服务即表示你同意更新后的条款。</p>
+
+    <h2>10. 联系方式</h2>
+    <p>如有条款相关问题，请联系：legal@genban.ai</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col"><h4>产品</h4><a href="/#scenarios">功能场景</a><a href="/pricing.html">定价</a></div>
+    <div class="footer-col"><h4>法律</h4><a href="/privacy.html">隐私政策</a><a href="/terms.html">服务条款</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Genban.ai</span></div>
+</footer>
+
+<script>
+(function() {
+  var token = localStorage.getItem('genban_token');
+  var loginEl = document.getElementById('navLogin');
+  var userEl = document.getElementById('navUser');
+  if (token) {
+    if (loginEl) loginEl.style.display = 'none';
+    if (userEl) userEl.style.display = '';
+  }
+})();
+function logout() {
+  localStorage.removeItem('genban_token');
+  localStorage.removeItem('genban_user');
+  window.location.reload();
+}
+</script>
+
+</body>
+</html>

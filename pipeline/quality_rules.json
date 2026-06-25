@@ -1,0 +1,47 @@
+{
+  "generated_at": "2026-06-19T05:14:29.414332",
+  "sample_size": 50,
+  "china_auto_reject": true,
+  "query_rules": {
+    "agent": {
+      "good": 2,
+      "bad": 15,
+      "action": "penalize"
+    },
+    "representative": {
+      "good": 1,
+      "bad": 6,
+      "action": "penalize"
+    },
+    "manufacturer": {
+      "good": 0,
+      "bad": 5,
+      "action": "penalize"
+    },
+    "supplier": {
+      "good": 1,
+      "bad": 7,
+      "action": "penalize"
+    },
+    "buyer": {
+      "good": 0,
+      "bad": 2,
+      "action": "penalize"
+    },
+    "contractor": {
+      "good": 4,
+      "bad": 1,
+      "action": "boost"
+    },
+    "sales agent": {
+      "good": 1,
+      "bad": 12,
+      "action": "penalize"
+    },
+    "electrical": {
+      "good": 3,
+      "bad": 0,
+      "action": "boost"
+    }
+  }
+}

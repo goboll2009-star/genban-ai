@@ -1,0 +1,3 @@
+scene,channel,customer_msg,generated_text,country,customer_type,purpose,customer_company,industry_code,product_keyword,result,notes
+icebreaking,email,We are a distributor of electrical components in Germany.,"Dear Team, reaching out to introduce our company. Paying attention to quality.",DE,distributor,develop,ABC Company,E01,nylon cable ties,,
+followup,whatsapp,We received your samples last week.,"Hi, checking if you reviewed our samples. Happy to answer questions.",US,oem,followup,XYZ Corp,E01,stainless steel ties,,

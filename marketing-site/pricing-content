@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — Genban AI Sales Growth System</title>
+<meta name="description" content="Genban pricing: Starter $29/mo for individuals, Pro $99/mo for teams, Enterprise $299/mo for organizations. AI sales growth system for B2B manufacturing.">
+<link rel="canonical" href="https://genban.ai/pricing.html">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="pricing-page">
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="header-logo">
+      <svg class="logo-svg" class="logo-svg" width="34" height="34" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#128c7e"/><stop offset="100%" stop-color="#075e54"/></linearGradient></defs>
+  <rect x="2" y="4" width="44" height="40" rx="10" fill="url(#g)"/>
+  <text x="16" y="33" font-family="Arial,sans-serif" font-size="26" font-weight="bold" fill="#fff">G</text>
+  <polyline points="30,30 38,30 38,20" fill="none" stroke="#a7f3d0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="30" y1="30" x2="40" y2="18" stroke="#a7f3d0" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
+      Genban
+    </a>
+    <nav class="header-nav">
+      <a href="/#scenarios">功能</a>
+      <a href="/pricing.html" style="color:var(--teal-600);font-weight:700">定价</a>
+      <a href="/blog.html">博客</a>
+      <a href="/contact.html">联系</a>
+      <span id="navLogin">
+      <a href="https://genban.ai/api/auth/google?redirect=https://genban.ai/app" style="color:var(--slate-600);font-weight:500;margin-right:12px">登录</a>
+      <a href="/#register" class="header-cta">Free试用</a>
+    </span>
+    <span id="navUser" style="display:none">
+      <a href="https://genban.ai/app" class="header-cta" style="margin-right:8px">进入助手</a>
+      <a href="#" onclick="logout();return false" style="color:var(--slate-600);font-weight:500">退出</a>
+    </span>
+    </nav>
+  </div>
+</header>
+
+<section class="section">
+  <div class="section-inner text-center">
+    <h1 class="section-title">从小团队到企业，找到适合你的方案</h1>
+    <p class="section-desc mx-auto">个人版永久免费，1-3 人话术联动。积累越多，AI 越准。</p>
+
+    <div class="pricing-grid" style="grid-template-columns:repeat(4,1fr);margin-top:32px;gap:16px">
+      <!-- 个人版 -->
+      <div class="pricing-card" style="border:2px solid var(--teal-200)">
+        <div class="plan-name">个人版</div>
+        <div class="plan-desc">小团队话术协作起点</div>
+        <div class="plan-price">¥0</div>
+        <div class="plan-period">永久免费</div>
+        <ul class="plan-features">
+          <li><span class="feat-icon">✓</span> 1-3 人团队</li>
+          <li><span class="feat-icon">✓</span> 每日 20 次 AI 生成</li>
+          <li><span class="feat-icon">✓</span> 团队话术流互看复用</li>
+          <li><span class="feat-icon">✓</span> 5 大场景覆盖</li>
+          <li><span class="feat-icon">✓</span> 标记效果赚额外额度</li>
+          <li><span class="feat-icon">✓</span> 行业标签自动分类</li>
+          <li><span class="feat-icon" style="opacity:.3">—</span> 行业话术库</li>
+          <li><span class="feat-icon" style="opacity:.3">—</span> 企业知识库</li>
+        </ul>
+        <a href="https://genban.ai/app" class="btn btn-primary" style="width:100%">免费注册</a>
+      </div>
+
+      <!-- Pro -->
+      <div class="pricing-card featured">
+        <span class="popular-badge">推荐</span>
+        <div class="plan-name">Pro</div>
+        <div class="plan-desc">专业销售的个人利器</div>
+        <div class="plan-price">$29<span class="unit">/mo</span></div>
+        <div class="plan-period">或 ¥470/年（省 ¥118）</div>
+        <ul class="plan-features">
+          <li><span class="feat-icon">✓</span> 无限 AI 生成</li>
+          <li><span class="feat-icon">✓</span> 接入行业话术库</li>
+          <li><span class="feat-icon">✓</span> 按行业/产品搜 Top 话术</li>
+          <li><span class="feat-icon">✓</span> 自定义场景模板</li>
+          <li><span class="feat-icon">✓</span> AI 语气风格调节</li>
+          <li><span class="feat-icon">✓</span> 话术历史导出</li>
+          <li><span class="feat-icon">✓</span> 1 个知识库文档</li>
+          <li><span class="feat-icon">✓</span> 优先客服支持</li>
+        </ul>
+        <a href="https://genban.ai/app?plan=pro" class="btn btn-primary" style="width:100%">开始试用</a>
+      </div>
+
+      <!-- Team -->
+      <div class="pricing-card">
+        <div class="plan-name">Team</div>
+        <div class="plan-desc">团队知识沉淀 + 训练</div>
+        <div class="plan-price">$99<span class="unit">/mo</span></div>
+        <div class="plan-period">或 ¥1,900/年（省 ¥488）</div>
+        <ul class="plan-features">
+          <li><span class="feat-icon">✓</span> 5-50 人团队</li>
+          <li><span class="feat-icon">✓</span> 无限 AI 生成</li>
+          <li><span class="feat-icon">✓</span> 企业私有知识库 (RAG)</li>
+          <li><span class="feat-icon">✓</span> 上传销冠聊天记录训练</li>
+          <li><span class="feat-icon">✓</span> AI 销冠模拟训练</li>
+          <li><span class="feat-icon">✓</span> 团队仪表盘 + 日报</li>
+          <li><span class="feat-icon">✓</span> 10 个知识库文档</li>
+          <li><span class="feat-icon">✓</span> 专属客服支持</li>
+        </ul>
+        <a href="https://genban.ai/app?plan=team" class="btn btn-outline" style="width:100%">开始试用</a>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="pricing-card">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-desc">全公司部署 + 定制</div>
+        <div class="plan-price">定制</div>
+        <div class="plan-period">联系销售获取报价</div>
+        <ul class="plan-features">
+          <li><span class="feat-icon">✓</span> 50+ 人团队</li>
+          <li><span class="feat-icon">✓</span> 无限所有功能</li>
+          <li><span class="feat-icon">✓</span> API 接口接入</li>
+          <li><span class="feat-icon">✓</span> SSO 单点登录</li>
+          <li><span class="feat-icon">✓</span> 私有化部署可选</li>
+          <li><span class="feat-icon">✓</span> 行业定制话术训练</li>
+          <li><span class="feat-icon">✓</span> 专属客户成功经理</li>
+          <li><span class="feat-icon">✓</span> SLA 保障</li>
+        </ul>
+        <a href="/contact.html" class="btn btn-outline" style="width:100%">联系销售</a>
+      </div>
+    </div>
+
+    <!-- Feature comparison -->
+    <div class="feat-compare" style="text-align:left;margin-top:48px">
+      <h3 class="section-title" style="font-size:22px;text-align:center">功能对比</h3>
+      <div class="compare-table-wrap">
+        <table>
+          <thead>
+            <tr><th style="width:30%">功能</th><th style="width:17%">个人版</th><th style="width:17%">Pro</th><th style="width:17%">Team</th><th style="width:19%">Enterprise</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>团队人数</th><td>1-3</td><td>1</td><td>5-50</td><td>50+</td></tr>
+            <tr><th>每日 AI 生成</th><td>20 次</td><td>无限</td><td>无限</td><td>无限</td></tr>
+            <tr><th>话术场景</th><td>5 场景</td><td>5 + 自定义</td><td>5 + 自定义</td><td>全部 + 定制</td></tr>
+            <tr><th>团队话术流</th><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th>行业话术库</th><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th>企业知识库</th><td class="no">—</td><td>1 个文档</td><td>10 个文档</td><td>无限</td></tr>
+            <tr><th>RAG 私有训练</th><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th>销冠模拟训练</th><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th>团队仪表盘</th><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th>话术导出</th><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th>API 接入</th><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+            <tr><th>SSO</th><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+            <tr><th>客服支持</th><td>社区</td><td>优先邮件</td><td>专属客服</td><td>客户成功经理</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div style="margin-top:48px; text-align:left;">
+      <h3 class="section-title" style="font-size:22px;text-align:center">常见问题</h3>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">个人版真的永久免费吗？<span class="chevron">▾</span></button>
+          <div class="faq-a"><p>是的。个人版永久免费，支持 1-3 人团队话术联动。你的团队贡献的优质话术会沉淀到行业库，帮助 AI 变得更好——这是我们的飞轮，不需要你付费。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">每日 20 次够用吗？<span class="chevron">▾</span></button>
+          <div class="faq-a"><p>对于 1-3 人的小团队，20 次/天覆盖了日常跟单需求。标记话术效果可获取额外额度（每日最多 +10 次）。活跃使用的团队实际可用 30+ 次/天。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">行业话术库是什么？<span class="chevron">▾</span></button>
+          <div class="faq-a"><p>所有 Pro 及以上用户贡献的真实成交话术，按行业和产品分类聚合。你可以搜索"电子元器件行业·破冰场景"的 Top 话术，看到同行用什么话术拿到了客户回复。个人版用户贡献话术后也能被收录。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">可以随时切换方案吗？<span class="chevron">▾</span></button>
+          <div class="faq-a"><p>可以。升级立即生效，降级在当前周期结束后生效。</p></div>
+        </div>
+      </div>
+    </div>
+
+    <p style="text-align:center;margin-top:40px;font-size:15px;color:var(--slate-500)">
+      不确定哪个方案适合？<a href="/contact.html" style="color:var(--teal-600);font-weight:600">联系销售 ▸</a>
+    </p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>产品</h4><a href="/#scenarios">功能</a><a href="/pricing.html">定价</a><a href="https://genban.ai/app">登录</a>
+    </div>
+    <div class="footer-col">
+      <h4>资源</h4><a href="/blog.html">博客</a>
+    </div>
+    <div class="footer-col">
+      <h4>公司</h4><a href="/contact.html">联系我们</a>
+    </div>
+    <div class="footer-col">
+      <h4>法律</h4><a href="/privacy.html">隐私政策</a><a href="/terms.html">服务条款</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Genban.ai</span><span>contact@genban.ai</span>
+  </div>
+</footer>
+
+<script>
+function toggleFaq(btn) { btn.parentElement.classList.toggle('open'); }
+</script>
+
+<script>
+(function() {
+  var token = localStorage.getItem('genban_token');
+  var loginEl = document.getElementById('navLogin');
+  var userEl = document.getElementById('navUser');
+  if (token) {
+    if (loginEl) loginEl.style.display = 'none';
+    if (userEl) userEl.style.display = '';
+  }
+})();
+function logout() {
+  localStorage.removeItem('genban_token');
+  localStorage.removeItem('genban_user');
+  window.location.reload();
+}
+</script>
+
+</body>
+</html>

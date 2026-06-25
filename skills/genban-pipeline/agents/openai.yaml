@@ -1,0 +1,3 @@
+display_name: Genban Pipeline
+short_description: 外贸客户开发管道总监 — 协调所有 skill 完成每日自动化客户开发
+default_prompt: 运行完整的外贸客户开发管道，从搜索客户到发送邮件全自动执行。

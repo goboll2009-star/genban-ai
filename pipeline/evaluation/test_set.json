@@ -1,0 +1,50 @@
+[
+  {
+    "id": "test_001",
+    "scene": "icebreaking",
+    "channel": "email",
+    "customer_msg": "We are a German distributor of industrial cable management products. Looking for new suppliers of nylon cable ties with UL certification.",
+    "reference": "Subject: UL Certified Nylon Cable Ties for German Distribution\n\nDear Team,\n\nI came across your company and understand you are a distributor of industrial cable management solutions in Germany. We are a professional manufacturer of nylon cable ties with full UL certification and competitive factory-direct pricing.\n\nOur nylon cable ties range from 100mm to 500mm, available in natural, black, and UV-resistant grades. We export to over 30 countries and can offer reliable lead times for the German market.\n\nWould you be interested in receiving our product catalog and a sample kit for evaluation?\n\nBest regards,\n[Your Name]\n[Company]",
+    "relevant_doc_ids": ["doc_product_01", "doc_industry_terms_01"]
+  },
+  {
+    "id": "test_002",
+    "scene": "followup",
+    "channel": "email",
+    "customer_msg": "We received your quote but the pricing is higher than our current supplier from Vietnam. Can you match their prices?",
+    "reference": "Subject: Value-Added Partnership for Long-Term Supply\n\nDear Customer,\n\nThank you for your feedback on our quotation. I understand price is an important factor in your decision.\n\nWhile we may not match the Vietnam pricing directly, I'd like to highlight a few areas where we deliver superior value:\n\n1. UL/CE certification included — no additional testing costs\n2. Consistent quality with batch-to-batch traceability\n3. Reliable 15-20 day delivery from our factory\n4. Technical support and custom specification assistance\n\nWe could explore a volume discount structure or annual contract pricing. Would you be open to discussing a trial order to evaluate the quality difference firsthand?\n\nLooking forward to your thoughts.\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": ["doc_product_02", "doc_objection_01"]
+  },
+  {
+    "id": "test_003",
+    "scene": "icebreaking",
+    "channel": "whatsapp",
+    "customer_msg": "Hi, we are a UK-based hardware wholesaler. Looking for stainless steel cable ties for marine applications.",
+    "reference": "Hi team! We manufacture stainless steel cable ties (316 grade) perfect for marine environments. Factory-direct pricing with fast UK delivery. Can I share our marine-grade catalog?",
+    "relevant_doc_ids": ["doc_product_03"]
+  },
+  {
+    "id": "test_004",
+    "scene": "objection",
+    "channel": "email",
+    "customer_msg": "Your MOQ of 10,000 pieces is too high for us. We are a small distributor and need to test the market first with 1,000-2,000 pieces.",
+    "reference": "Subject: Flexible Starter Quantity for Market Testing\n\nDear Customer,\n\nI understand that 10,000 pieces is a significant commitment for market testing. For new distribution partnerships, we offer a starter program:\n\n- Initial order: 2,000 pieces (mix of 3-5 popular sizes)\n- Sample pricing at 15% above standard MOQ pricing\n- After first reorder, standard MOQ pricing applies\n\nThis allows you to test market response with minimal risk. Let me prepare a starter quote for you.\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": ["doc_objection_02", "doc_pricing_01"]
+  },
+  {
+    "id": "test_005",
+    "scene": "closing",
+    "channel": "email",
+    "customer_msg": "We've tested your samples and the quality is good. We're ready to place an initial order of 5,000 pieces. Please send the proforma invoice.",
+    "reference": "Subject: Proforma Invoice for Initial Order\n\nDear Customer,\n\nGreat news! We're delighted you're satisfied with the sample quality.\n\nPlease find attached the proforma invoice for:\n- 5,000 pcs nylon cable ties (3 sizes mix)\n- Total: USD XXX (as quoted)\n- Payment: T/T 30% deposit, 70% before shipment\n- Lead time: 15-20 working days after deposit\n- Incoterms: FOB Shanghai\n\nOnce the deposit is confirmed, we'll begin production and keep you updated on progress.\n\nLooking forward to a successful partnership!\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": ["doc_closing_01", "doc_pricing_02"]
+  },
+  {
+    "id": "test_006",
+    "scene": "followup",
+    "channel": "whatsapp",
+    "customer_msg": "We discussed last week but haven't heard back about the sample status. Any update?",
+    "reference": "Hi! Samples were dispatched on Monday via DHL. Tracking: should arrive by Thursday. I'll share the tracking number once I'm back at my desk!",
+    "relevant_doc_ids": ["doc_followup_01"]
+  }
+]

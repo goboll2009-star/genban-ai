@@ -1,0 +1,3 @@
+display_name: Quality Guard
+short_description: B2B 线索质量守门员 — 拦截低质量线索和垃圾邮件
+default_prompt: 评估这条线索/邮件的质量，判断是否应该继续跟进。

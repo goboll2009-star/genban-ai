@@ -1,0 +1,13 @@
+/copilot.html        /copilot.html        200
+/copilot             /copilot.html        
+/knowledge.html      /knowledge.html      200
+/knowledge           /knowledge.html      
+/strategy.html       /strategy.html       200
+/strategy            /strategy.html       
+/team.html           /team.html           200
+/team                /team.html           
+/quotation.html      /quotation.html      200
+/quotation           /quotation.html      
+/quote               /quotation.html      
+# SPA routing — all other paths serve index.html
+/*                   /index.html          200

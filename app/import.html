@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>数据导入 - Genban</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f5f5f5;color:#1a1a1a}
+.container{max-width:800px;margin:0 auto;padding:20px}
+h1{font-size:24px;color:#075e54;margin-bottom:4px}
+.subtitle{font-size:13px;color:#888;margin-bottom:20px}
+.card{background:#fff;border-radius:10px;border:1px solid #e8e8e8;padding:20px;margin-bottom:16px}
+.card h3{font-size:14px;color:#333;margin-bottom:10px}
+label{font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:4px}
+textarea{width:100%;min-height:200px;padding:12px;border:1px solid #ddd;border-radius:6px;font-size:13px;font-family:monospace;resize:vertical;outline:none}
+textarea:focus{border-color:#128c7e}
+select{width:100%;padding:8px 12px;border:1px solid #ddd;border-radius:6px;font-size:13px;outline:none;margin-bottom:12px}
+select:focus{border-color:#128c7e}
+.btn{padding:10px 24px;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;background:#128c7e;color:#fff}
+.btn:hover{background:#0d6b5f}
+.btn:disabled{background:#90c7bf;cursor:not-allowed}
+.btn-outline{background:#fff;border:1px solid #128c7e;color:#128c7e}
+.btn-outline:hover{background:#f0fdf4}
+.row{display:flex;gap:10px;align-items:flex-end;margin-bottom:12px}
+.row>div{flex:1}
+.result{display:none;margin-top:12px}
+.result.show{display:block}
+.success{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;padding:12px;font-size:13px;color:#065f46}
+.error{background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:12px;font-size:13px;color:#dc2626}
+.loading{text-align:center;padding:20px;color:#888;display:none}
+</style></head><body>
+<div class="container">
+<h1>&#x1F4E5; 批量导入数据</h1>
+<p class="subtitle">粘贴 CSV 数据或上传文件，批量导入话术到知识库</p>
+<div class="card">
+<h3>&#x1F4C4; 选择模板格式</h3>
+<select id="templateSelect"><option value="scene,channel,customer_msg,generated_text,country,customer_type,purpose,customer_company">话术模板 (scene,channel,country,customer_type…)</option></select>
+<div class="row"><div><label>粘贴 CSV 数据</label></div><div style="text-align:right">
+<a class="btn-outline" style="display:inline-block;padding:6px 12px;font-size:12px;border-radius:6px;text-decoration:none" href="/templates/import_scripts.csv">&#x1F4E5; 下载模板</a></div></div>
+<textarea id="csvData" placeholder="scene,channel,customer_msg,generated_text,country&#10;icebreaking,email,Test message,Test content,DE"></textarea>
+<div style="margin-top:10px;display:flex;gap:8px">
+<button class="btn" id="importBtn">&#x1F680; 导入数据</button>
+<button class="btn btn-outline" onclick="document.getElementById('csvData').value=''">清空</button>
+</div>
+<div class="loading" id="loading"><div class="spinner" style="display:inline-block;width:20px;height:20px;border:2px solid #e0e0e0;border-top-color:#128c7e;border-radius:50%;animation:spin.7s linear infinite;vertical-align:middle;margin-right:8px"></div>导入中...</div>
+<div class="result" id="result"></div>
+</div></div>
+<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+<script>
+function tok(){try{return localStorage.getItem('genban_token')}catch(e){return null}}
+async function api(m,p,b){const h={'Content-Type':'application/json'};const t=tok();if(t)h['Authorization']='Bearer '+t;const r=await fetch(p,{method:m,headers:h,body:b?JSON.stringify(b):undefined});if(r.status===401){localStorage.removeItem('genban_token');document.querySelector('.container').innerHTML='<div style="text-align:center;padding:80px 0"><h2>登录超时</h2><p style="color:#888">请刷新后重新登录</p></div>';throw Error('Auth')}const d=await r.json();if(!r.ok)throw Error(d.error?.message||'Err');return d}
+
+document.getElementById('importBtn').addEventListener('click',async function(){
+  const csv=document.getElementById('csvData').value.trim();
+  if(!csv){alert('请粘贴 CSV 数据');return}
+  
+  const lines=csv.split('\n');
+  const header=lines[0].split(',').map(h=>h.trim());
+  const entries=[];
+  
+  for(let i=1;i<lines.length;i++){
+    if(!lines[i].trim())continue;
+    const vals=lines[i].split(',').map(v=>v.trim());
+    const entry={};
+    header.forEach((h,idx)=>{entry[h]=vals[idx]||''});
+    if(entry.generated_text||entry.channel)entries.push(entry);
+  }
+  
+  if(!entries.length){alert('没有可导入的数据');return}
+  
+  const btn=document.getElementById('importBtn');
+  btn.disabled=true;btn.textContent='导入中...';
+  document.getElementById('loading').style.display='block';
+  document.getElementById('result').classList.remove('show');
+  
+  try{
+    const res=await api('POST','/api/knowledge/batch-import',{entries,auto_contribute:false});
+    const el=document.getElementById('result');
+    el.innerHTML='<div class="success">&#x2705; 成功导入 '+res.imported+' 条话术'+(res.failed?', '+res.failed+' 条失败':'')+'</div>';
+    if(res.errors&&res.errors.length){
+      el.innerHTML+='<div class="error">'+res.errors.slice(0,5).map(e=>'&#x26A0; '+JSON.stringify(e)).join('<br>')+'</div>';
+    }
+    el.classList.add('show');
+  }catch(e){
+    document.getElementById('result').innerHTML='<div class="error">&#x274C; 导入失败: '+e.message+'</div>';
+    document.getElementById('result').classList.add('show');
+  }finally{
+    btn.disabled=false;btn.textContent='&#x1F680; 导入数据';
+    document.getElementById('loading').style.display='none';
+  }
+});
+
+document.addEventListener('DOMContentLoaded',()=>{
+  if(!tok())document.querySelector('.container').innerHTML='<div style="text-align:center;padding:80px 0"><h2>请先登录</h2></div>';
+});
+</script></body></html>

@@ -1,0 +1,57 @@
+ai:
+  api_key: sk-42a6baa46b5b4133942faa807e946e22
+  model: deepseek-chat
+  provider: deepseek
+contact:
+  company_name: Cable Ties MFG
+  name: Yves Wu
+  phone: '+8613588992567'
+  website: https://cabletiesmfg.com
+  wechat: '+8613588992567'
+email:
+  daily_report_to: ''
+  resend_api_key: re_AA5C5MMy_F7vjMtV7r6eWjc16nSJDNrXL
+  service: resend
+  smtp:
+    host: smtp.gmail.com
+    password: fsmqppaxrxckyrbi
+    port: 587
+    user: sales@cabletiesmfg.com
+follow_up:
+  break_up_on_day: 30
+  max_follow_ups: 3
+  sequence:
+  - 5
+  - 12
+  - 25
+pipeline:
+  max_emails_per_day: 5
+  mode: auto
+  run_at: 09:00
+  use_ai: true
+  weekdays_only: true
+products:
+- email_from: sales@cabletiesmfg.com
+  keywords:
+  - cable ties
+  - zip ties
+  - nylon cable ties
+  - stainless steel cable ties
+  name: Cable Ties MFG
+  site: https://cabletiesmfg.com
+search:
+  b_end_suffixes:
+  - supplier
+  - manufacturer
+  - distributor
+  - wholesaler
+  - importer
+  - dealer
+  - agent
+  - OEM
+  engine: ddg
+  max_results_per_query: 10
+  search_templates:
+  - '"{keyword}" {suffix}'
+  - '"{keyword}" {suffix} -alibaba -amazon'
+  - '"{keyword}" sales agent representative'

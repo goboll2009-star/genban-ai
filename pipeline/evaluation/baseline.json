@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-06-25T10:33:40.979133",
+  "test_set": "test_set.json",
+  "n_cases": 6,
+  "bleu_avg": 1.0,
+  "rouge_l_avg": 1.0,
+  "scenes": [
+    "followup",
+    "closing",
+    "icebreaking",
+    "objection"
+  ],
+  "channels": [
+    "email",
+    "whatsapp"
+  ]
+}

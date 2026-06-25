@@ -1,0 +1,41 @@
+# Clean URL rewrite (avoids 301 redirect — keeps .html extension)
+/pricing     /pricing.html      200
+/blog        /blog.html         200
+/contact     /contact.html      200
+/about       /about.html        200
+/privacy     /privacy.html      200
+/terms       /terms.html        200
+
+# Content file mapping (bypasses Pages Clean URL redirect loop)
+/pricing-content    /pricing-content    200
+/blog-content       /blog-content       200
+/contact-content    /contact-content    200
+/about-content      /about-content      200
+/privacy-content    /privacy-content    200
+/terms-content      /terms-content      200
+/root-content       /root-content       200
+
+# App external redirects
+/trial  https://genban.ai/app  302
+/demo   https://genban.ai/app  302
+/login  https://genban.ai/app  302
+
+# Language routes
+/es        /           200
+/es/*      /:splat     200
+/en        /           200
+/en/*      /:splat     200
+/pt        /           200
+/pt/*      /:splat     200
+/fr        /           200
+/fr/*      /:splat     200
+/de        /           200
+/de/*      /:splat     200
+/ru        /           200
+/ru/*      /:splat     200
+/ar        /           200
+/ar/*      /:splat     200
+/ja        /           200
+/ja/*      /:splat     200
+/ko        /           200
+/ko/*      /:splat     200

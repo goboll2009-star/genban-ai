@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>团队绩效 - Genban</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f5f5f5;color:#1a1a1a}
+.container{max-width:1000px;margin:0 auto;padding:20px}
+h1{font-size:24px;color:#075e54;margin-bottom:4px}
+.subtitle{font-size:13px;color:#888;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:24px}
+.card{background:#fff;border-radius:10px;border:1px solid #e8e8e8;padding:16px;text-align:center}
+.card .v{font-size:28px;font-weight:700;color:#128c7e}
+.card .l{font-size:11px;color:#888;margin-top:2px}
+.section{background:#fff;border-radius:10px;border:1px solid #e8e8e8;margin-bottom:16px;overflow:hidden}
+.stitle{padding:14px 18px;font-size:14px;font-weight:600;border-bottom:1px solid #eee;background:#fafafa}
+.sbody{padding:16px 18px;min-height:60px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:8px 10px;color:#888;font-weight:600;border-bottom:1px solid #eee;font-size:11px}
+td{padding:8px 10px;border-bottom:1px solid #f5f5f5;font-size:12px}
+.empty{text-align:center;padding:30px;color:#bbb;font-size:13px}
+.loading{text-align:center;padding:40px;color:#888}
+.bar{height:4px;border-radius:2px;background:#e0e0e0;overflow:hidden}
+.bar-fill{height:100%;border-radius:2px;background:#128c7e}
+</style></head>
+<body>
+<div class="container">
+  <h1>&#x1F465; 团队绩效</h1>
+  <p class="subtitle">查看团队成员的销售活动数据</p>
+  <div class="grid" id="statsGrid">
+    <div class="card"><div class="v" id="activeUsers">-</div><div class="l">活跃成员</div></div>
+    <div class="card"><div class="v" id="totalScripts">-</div><div class="l">总话术数</div></div>
+    <div class="card"><div class="v" id="avgRating">-</div><div class="l">团队平均分</div></div>
+    <div class="card"><div class="v" id="countries">-</div><div class="l">覆盖国家</div></div>
+    <div class="card"><div class="v" id="scenes">-</div><div class="l">场景覆盖</div></div>
+  </div>
+  <div class="section">
+    <div class="stitle">&#x1F9D1;&#x200D;&#x1F4BB; 成员排名</div>
+    <div class="sbody"><div id="memberTable" class="loading">加载中...</div></div>
+  </div>
+  <div class="section">
+    <div class="stitle">&#x1F4CA; 团队健康度</div>
+    <div class="sbody"><div id="healthTips" class="empty">继续使用 Genban 生成更多话术后，将自动生成团队健康分析。</div></div>
+  </div>
+</div>
+<script>
+const API='';const tok=()=>{try{return localStorage.getItem('genban_token')}catch(e){return null}};
+async function api(m,p,b){const h={'Content-Type':'application/json'};const t=tok();if(t)h['Authorization']='Bearer '+t;const r=await fetch(API+p,{method:m,headers:h,body:b?JSON.stringify(b):undefined});if(r.status===401){localStorage.removeItem('genban_token');document.querySelector('.container').innerHTML='<div style=text-align:center;padding:80px 0><h2>\u767b\u5f55\u8d85\u65f6</h2><p>\u8bf7\u5237\u65b0\u9875\u9762\u540e\u91cd\u65b0\u767b\u5f55</p></div>';throw Error('Auth')}const d=await r.json();if(!r.ok)throw Error(d.error?.message||'Err');return d}
+async function load(){
+  try{
+    const d=await api('GET','/api/team/performance');
+    document.getElementById('activeUsers').textContent=d.team?.active_users||'0';
+    document.getElementById('totalScripts').textContent=d.team?.total_scripts||'0';
+    document.getElementById('avgRating').textContent=d.team?.team_avg_rating?Math.round(d.team.team_avg_rating*10)/10:'-';
+    document.getElementById('countries').textContent=d.team?.total_countries||'0';
+    document.getElementById('scenes').textContent=d.team?.total_scenes||'0';
+    const mt=document.getElementById('memberTable');
+    if(!d.members||d.members.length===0){mt.innerHTML='<div class="empty">暂无成员活动数据</div>';return}
+    let html='<table><tr><th>成员</th><th>角色</th><th>话术数</th><th>平均分</th><th>高分话术</th><th>覆盖国家</th><th>最近活动</th></tr>';
+    const maxScripts=Math.max(...d.members.map(m=>m.total_scripts||0),1);
+    d.members.forEach(m=>{
+      html+=`<tr><td><strong>${m.name||m.email||'未知'}</strong></td><td>${m.role||'salesperson'}</td>
+        <td>${m.total_scripts||0}<div class="bar"><div class="bar-fill" style="width:${((m.total_scripts||0)/maxScripts*100)}%"></div></div></td>
+        <td>${m.avg_rating?Math.round(m.avg_rating*10)/10:'-'}</td>
+        <td>${m.highly_rated||0}</td>
+        <td>${m.countries_covered||0}</td>
+        <td style="font-size:11px;color:#999">${(m.last_activity||'').substring(0,10)||'-'}</td></tr>`;
+    });
+    html+='</table>';mt.innerHTML=html;
+  }catch(e){document.getElementById('memberTable').innerHTML='<div class="empty">加载失败：'+e.message+'</div>'}
+}
+document.addEventListener('DOMContentLoaded',()=>{if(tok())load();else document.querySelector('.container').innerHTML='<div style="text-align:center;padding:80px 0"><h2>请先登录</h2></div>'});
+</script></body></html>

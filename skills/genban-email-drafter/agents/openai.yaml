@@ -1,0 +1,3 @@
+display_name: Email Drafter
+short_description: AI 个性化 B2B 开发信生成，内置反垃圾规则
+default_prompt: 根据客户画像生成个性化开发信和 WhatsApp 消息，确保反垃圾合规。

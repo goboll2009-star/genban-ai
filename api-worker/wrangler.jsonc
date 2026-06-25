@@ -1,0 +1,52 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/templates/init/wrangler/jsonc-schema.json",
+  "name": "genban-api",
+  "main": "src/index.js",
+  "compatibility_date": "2025-06-16",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "genban.ai/*",
+      "zone_name": "genban.ai"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "genban-db",
+      "database_id": "220940d7-4a57-4d0b-ba4f-9760261b0326"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "SESSIONS",
+      "id": "8d3827a30ee140e498a3f742a8c7f623"
+    },
+    {
+      "binding": "RATE_LIMITS",
+      "id": "0d0c6a9350d948fd9a93b55f417aad40"
+    }
+  ],
+  "vectorize": [
+    {
+      "binding": "VECTORIZE_INDEX",
+      "index_name": "genban-knowledge-index"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "vars": {
+    "CORS_ORIGIN": "*",
+    "GOOGLE_REDIRECT_URI": "https://genban.ai/api/auth/google/callback",
+    "APP_URL": "https://genban.ai"
+  },
+  "triggers": {
+    "crons": [
+      "*/5 * * * *"
+    ]
+  }
+}

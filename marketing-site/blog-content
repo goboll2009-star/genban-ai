@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>资源中心 — Genban 外贸 AI 助手</title>
+<meta name="description" content="外贸跟单技巧、AI 工具应用、行业洞察——Genban 资源中心，帮助你更好地做外贸。">
+<link rel="canonical" href="https://genban.ai/blog.html">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="header-logo"><span class="logo-mark">G</span>Genban</a>
+    <nav class="header-nav">
+      <a href="/#scenarios">功能场景</a><a href="/pricing.html">定价</a>
+      <a href="/blog.html">资源中心</a><a href="/contact.html">联系我们</a>
+      <span id="navLogin">
+      <a href="https://genban.ai/api/auth/google?redirect=https://genban.ai/app" style="color:var(--slate-600);font-weight:500;margin-right:12px">登录</a>
+      <a href="/#register" class="header-cta">免费试用</a>
+    </span>
+    <span id="navUser" style="display:none">
+      <a href="https://genban.ai/app" class="header-cta" style="margin-right:8px">进入助手</a>
+      <a href="#" onclick="logout();return false" style="color:var(--slate-600);font-weight:500">退出</a>
+    </span>
+    </nav>
+  </div>
+</header>
+
+<section class="section">
+  <div class="section-inner">
+    <h1 class="section-title">资源中心</h1>
+    <p class="section-desc">外贸跟单技巧、AI 工具应用、行业洞察——帮助你更好地做外贸。</p>
+
+    <div class="blog-grid">
+      <a href="#" class="blog-card">
+        <div class="blog-card-img">📧</div>
+        <div class="blog-card-body">
+          <span class="tag">跟单技巧</span>
+          <h3>外贸询盘回复：从"模板复制"到"AI 秒回"</h3>
+          <p>询盘回复的快慢和质量直接影响成交率。看看 AI 如何改变这个环节。</p>
+          <span class="date">2026-06-17</span>
+        </div>
+      </a>
+      <a href="#" class="blog-card">
+        <div class="blog-card-img">📦</div>
+        <div class="blog-card-body">
+          <span class="tag">跟单技巧</span>
+          <h3>外贸样品跟进全攻略：寄样到成交的 5 封邮件</h3>
+          <p>寄样后的跟进决定了打样的投入有没有回报。这 5 个关键节点不能错过。</p>
+          <span class="date">2026-06-15</span>
+        </div>
+      </a>
+      <a href="#" class="blog-card">
+        <div class="blog-card-img">💰</div>
+        <div class="blog-card-body">
+          <span class="tag">话术模板</span>
+          <h3>客户说"太贵了"？外贸报价谈判 7 个话术</h3>
+          <p>价格异议是外贸中最常见的阻力。掌握这 7 种回应方式，化被动为主动。</p>
+          <span class="date">2026-06-12</span>
+        </div>
+      </a>
+      <a href="#" class="blog-card">
+        <div class="blog-card-img">🤖</div>
+        <div class="blog-card-body">
+          <span class="tag">AI 应用</span>
+          <h3>ChatGPT vs Genban：外贸场景谁更强？</h3>
+          <p>通用 AI 和垂直 AI 在外贸场景下的实际对比，用真实案例说话。</p>
+          <span class="date">2026-06-10</span>
+        </div>
+      </a>
+      <a href="#" class="blog-card">
+        <div class="blog-card-img">🎪</div>
+        <div class="blog-card-body">
+          <span class="tag">跟单技巧</span>
+          <h3>广交会后续跟进：如何不丢任何一个潜在客户</h3>
+          <p>展会收了上百张名片，怎么高效跟进？AI 批量生成个性化邮件的方法。</p>
+          <span class="date">2026-06-08</span>
+        </div>
+      </a>
+      <a href="#" class="blog-card">
+        <div class="blog-card-img">👥</div>
+        <div class="blog-card-body">
+          <span class="tag">团队管理</span>
+          <h3>从 1 人到 10 人：外贸团队如何统一跟单标准</h3>
+          <p>团队扩张后，不同业务员的回复风格如何保持一致？话术标准化方案。</p>
+          <span class="date">2026-06-05</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col"><h4>产品</h4><a href="/#scenarios">功能场景</a><a href="/pricing.html">定价</a></div>
+    <div class="footer-col"><h4>资源</h4><a href="/blog.html">资源中心</a></div>
+    <div class="footer-col"><h4>公司</h4><a href="/about.html">关于我们</a><a href="/contact.html">联系我们</a></div>
+    <div class="footer-col"><h4>法律</h4><a href="/privacy.html">隐私政策</a><a href="/terms.html">服务条款</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Genban.ai</span><span>contact@genban.ai</span></div>
+</footer>
+
+<script>
+(function() {
+  var token = localStorage.getItem('genban_token');
+  var loginEl = document.getElementById('navLogin');
+  var userEl = document.getElementById('navUser');
+  if (token) {
+    if (loginEl) loginEl.style.display = 'none';
+    if (userEl) userEl.style.display = '';
+  }
+})();
+function logout() {
+  localStorage.removeItem('genban_token');
+  localStorage.removeItem('genban_user');
+  window.location.reload();
+}
+</script>
+
+</body>
+</html>

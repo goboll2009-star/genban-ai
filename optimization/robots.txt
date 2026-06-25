@@ -1,0 +1,49 @@
+# genban.ai robots.txt — GEO 优化版
+# 最后更新：2026-06-16
+# 本文件应放置于 https://genban.ai/robots.txt
+
+User-agent: *
+Allow: /
+
+# === AI 搜索引擎爬虫（显式放行） ===
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# === 禁用路径 ===
+User-agent: *
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /app
+
+# === Sitemap ===
+Sitemap: https://genban.ai/sitemap.xml

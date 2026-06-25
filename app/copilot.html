@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Sales Copilot - Genban</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f0f2f5; color: #1a1a1a; min-height: 100vh;
+  }
+  .app-layout { display: flex; max-width: 1400px; margin: 0 auto; min-height: 100vh; }
+
+  /* Sidebar */
+  .sidebar {
+    width: 280px; min-width: 280px; background: #fff;
+    border-right: 1px solid #e0e0e0; display: flex; flex-direction: column;
+    height: 100vh; position: sticky; top: 0;
+  }
+  .sidebar-header {
+    padding: 16px 18px; border-bottom: 1px solid #f0f0f0;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .sidebar-header h2 { font-size: 15px; color: #075e54; font-weight: 700; }
+  .sidebar-header .count { font-size: 11px; color: #999; }
+  .sidebar-body { flex: 1; overflow-y: auto; padding: 8px 0; }
+  .cust-item {
+    padding: 10px 16px; cursor: pointer; border-bottom: 1px solid #f5f5f5;
+    transition: background .1s; display: flex; align-items: center; gap: 10px;
+  }
+  .cust-item:hover { background: #f0fdf4; }
+  .cust-item.active { background: #e8f5e9; border-left: 3px solid #128c7e; }
+  .cust-item .ci-icon { width: 32px; height: 32px; border-radius: 50%; background: #e8f5e9; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+  .cust-item .ci-info { flex: 1; min-width: 0; }
+  .cust-item .ci-name { font-size: 13px; font-weight: 600; color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cust-item .ci-meta { font-size: 11px; color: #999; margin-top: 1px; }
+  .cust-item .ci-status { font-size: 10px; padding: 2px 6px; border-radius: 8px; }
+  .status-draft { background: #fff8e1; color: #f57f17; }
+  .status-sent { background: #e3f2fd; color: #1565c0; }
+  .status-replied { background: #e8f5e9; color: #2e7d32; }
+  .sidebar-empty {
+    padding: 40px 20px; text-align: center; font-size: 13px; color: #bbb;
+  }
+
+  /* Main Content */
+  .main-content { flex: 1; padding: 20px; max-width: 780px; margin: 0 auto; width: 100%; }
+
+  .header-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .header-bar h1 { font-size: 20px; color: #075e54; font-weight: 700; }
+  .header-bar .stats {
+    display: flex; gap: 16px; font-size: 12px; color: #888;
+  }
+  .header-bar .stats span { cursor: pointer; }
+  .header-bar .stats span:hover { color: #128c7e; }
+
+  .input-card {
+    background: #fff; border-radius: 12px; border: 1px solid #e0e0e0;
+    padding: 20px; margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.04);
+  }
+  .input-card label { font-size: 12px; font-weight: 600; color: #555; display: block; margin-bottom: 4px; }
+  .input-row { display: flex; gap: 10px; margin-bottom: 12px; }
+  .input-row > div { flex: 1; }
+  .input-card input, .input-card select, .input-card textarea {
+    width: 100%; padding: 8px 12px;
+    border: 1px solid #ddd; border-radius: 6px;
+    font-size: 13px; font-family: inherit; outline: none;
+    transition: border-color .15s;
+  }
+  .input-card input:focus, .input-card select:focus, .input-card textarea:focus { border-color: #128c7e; }
+  .input-card textarea { min-height: 50px; resize: vertical; }
+
+  .btn-row { display: flex; gap: 8px; margin-top: 14px; }
+  .btn {
+    padding: 10px 24px; border: none; border-radius: 8px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    transition: all .15s; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-primary { background: #128c7e; color: #fff; }
+  .btn-primary:hover { background: #0d6b5f; }
+  .btn-primary:disabled { background: #90c7bf; cursor: not-allowed; }
+  .btn-outline { background: #fff; border: 1px solid #128c7e; color: #128c7e; }
+  .btn-outline:hover { background: #f0fdf4; }
+  .btn-sm { padding: 6px 14px; font-size: 12px; }
+  .btn-ghost { background: transparent; border: 1px solid #e0e0e0; color: #666; }
+  .btn-ghost:hover { background: #f5f5f5; }
+
+  /* Result Panels */
+  .result-section { display: none; }
+  .result-section.show { display: block; }
+  .result-card {
+    background: #fff; border-radius: 10px; border: 1px solid #e8e8e8;
+    margin-bottom: 12px; overflow: hidden;
+  }
+  .result-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 16px; background: #fafafa;
+    border-bottom: 1px solid #eee;
+  }
+  .result-header .label { font-size: 13px; font-weight: 600; color: #333; }
+  .result-header .label .badge {
+    display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 8px;
+    margin-left: 6px; font-weight: 500;
+  }
+  .badge-email { background: #e8f5e9; color: #2e7d32; }
+  .badge-whatsapp { background: #e0f2f1; color: #00796b; }
+  .badge-linkedin { background: #e3f2fd; color: #1565c0; }
+  .result-header .actions { display: flex; gap: 6px; }
+  .result-body {
+    padding: 14px 16px; font-size: 13px; line-height: 1.7;
+    white-space: pre-wrap; word-break: break-word; color: #333;
+    max-height: 350px; overflow-y: auto;
+  }
+  .result-body.empty { color: #bbb; font-style: italic; }
+
+  /* Feedback form */
+  .feedback-bar {
+    display: none; background: #f8fdfa; border-top: 1px solid #e0f0e8;
+    padding: 10px 16px; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .feedback-bar.show { display: flex; }
+  .feedback-bar .fb-label { font-size: 11px; color: #888; font-weight: 600; }
+  .feedback-bar .fb-btn {
+    padding: 4px 12px; border: 1px solid #ddd; border-radius: 14px;
+    font-size: 11px; cursor: pointer; background: #fff; transition: all .1s;
+  }
+  .feedback-bar .fb-btn:hover { border-color: #128c7e; color: #128c7e; }
+  .feedback-bar .fb-btn.selected { background: #128c7e; color: #fff; border-color: #128c7e; }
+  .feedback-bar input { flex: 1; min-width: 120px; padding: 5px 10px; border: 1px solid #ddd; border-radius: 14px; font-size: 11px; outline: none; }
+  .feedback-bar input:focus { border-color: #128c7e; }
+
+  .loading { display: none; text-align: center; padding: 40px 0; }
+  .loading.show { display: block; }
+  .spinner {
+    display: inline-block; width: 28px; height: 28px;
+    border: 3px solid #e0e0e0; border-top-color: #128c7e;
+    border-radius: 50%; animation: spin .7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading p { margin-top: 10px; font-size: 13px; color: #888; }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: #333; color: #fff; padding: 10px 20px; border-radius: 20px;
+    font-size: 13px; z-index: 999; opacity: 0; transition: opacity .3s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  .error-banner {
+    display: none; background: #fef2f2; border: 1px solid #fecaca;
+    color: #dc2626; padding: 10px 16px; border-radius: 8px; font-size: 13px; margin-bottom: 12px;
+  }
+  .error-banner.show { display: block; }
+  .auth-prompt {
+    display: none; text-align: center; padding: 80px 20px;
+  }
+  .auth-prompt.show { display: block; }
+  .auth-prompt h2 { font-size: 20px; color: #333; margin-bottom: 8px; }
+  .auth-prompt p { color: #888; margin-bottom: 20px; }
+
+  /* Timeline in results */
+  .tl { position: relative; padding-left: 24px; }
+  .tl-item { border-left: 2px solid #128c7e; padding: 0 0 16px 16px; position: relative; }
+  .tl-item:last-child { border-left-color: transparent; }
+  .tl-dot {
+    position: absolute; left: -9px; top: 0; width: 16px; height: 16px;
+    border-radius: 50%; background: #128c7e; color: #fff;
+    font-size: 9px; text-align: center; line-height: 16px;
+  }
+  .tl-day { font-size: 11px; color: #128c7e; font-weight: 600; }
+  .tl-action { font-size: 12px; color: #333; margin-top: 2px; }
+  .tl-channel { font-size: 10px; color: #888; }
+
+  @media (max-width: 860px) {
+    .sidebar { display: none; }
+    .main-content { padding: 12px; }
+    .input-row { flex-direction: column; gap: 8px; }
+    .header-bar { flex-direction: column; gap: 8px; align-items: flex-start; }
+  }
+
+  /* ===== OPTIMIZED: Header + i18n + Mobile ===== */
+  .app-header {
+    position: sticky; top: 0; z-index: 100;
+    background: #075e54; color: #fff;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 18px; height: 52px;
+  }
+  .app-header .logo { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .app-header .logo span { font-size: 13px; font-weight: 400; opacity: 0.8; display: none; }
+  @media (min-width: 860px) { .app-header .logo span { display: inline; } }
+  .header-actions { display: flex; align-items: center; gap: 10px; }
+  .header-actions select {
+    background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 4px; padding: 4px 8px; font-size: 12px; cursor: pointer; outline: none;
+  }
+  .header-actions select option { color: #333; background: #fff; }
+  .header-user {
+    display: flex; align-items: center; gap: 6px; font-size: 12px; cursor: pointer;
+    padding: 4px 10px; border-radius: 4px; background: rgba(255,255,255,0.1);
+  }
+  .header-user:hover { background: rgba(255,255,255,0.2); }
+  .hamburger { display: none; background: none; border: none; color: #fff; font-size: 20px; cursor: pointer; padding: 4px; }
+  @media (max-width: 860px) { .hamburger { display: block; } }
+  .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4); z-index: 98; }
+  .sidebar-overlay.show { display: block; }
+  @media (max-width: 860px) {
+    .sidebar { display: none; position: fixed; left: 0; top: 52px; bottom: 0; z-index: 99; }
+    .sidebar.open { display: flex; }
+    .main-content { padding: 12px; margin-top: 0; }
+    .app-layout { flex-direction: column; }
+  }
+  .skeleton { background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 6px; }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+  .skeleton-line { height: 14px; margin: 8px 0; width: 100%; }
+  .skeleton-line.w60 { width: 60%; }
+  .skeleton-line.w40 { width: 40%; }
+  .skeleton-card { height: 120px; margin-bottom: 12px; }
+  .lang-label { font-size: 10px; color: rgba(255,255,255,0.6); margin-right: 4px; }
+  
+  /* Toast animation */
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 10px 20px; border-radius: 20px; font-size: 13px; z-index: 999; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+
+</style>
+</head>
+<body>
+
+<!-- ===== OPTIMIZED: Header Bar ===== -->
+<div class="app-header">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="hamburger" onclick="toggleSidebar()">&#x2630;</button>
+    <div class="logo">
+      &#x1F4E8; <span>Genban</span>
+      <span style="font-size:11px;opacity:0.7" data-i18n="app_subtitle">AI 销售助手</span>
+    </div>
+  </div>
+  <div class="header-actions">
+    <select id="langSelect" onchange="setLang(this.value)" title="Language">
+      <option value="zh">&#x1F1E8;&#x1F1F3; 中文</option>
+      <option value="en">&#x1F1FA;&#x1F1F8; EN</option>
+      <option value="de">&#x1F1E9;&#x1F1EA; DE</option>
+      <option value="fr">&#x1F1EB;&#x1F1F7; FR</option>
+      <option value="es">&#x1F1EA;&#x1F1F8; ES</option>
+      <option value="ar">&#x1F1E6;&#x1F1EA; AR</option>
+      <option value="ja">&#x1F1EF;&#x1F1F5; 日</option>
+      <option value="pt">&#x1F1E7;&#x1F1F7; PT</option>
+      <option value="ru">&#x1F1F7;&#x1F1FA; RU</option>
+    </select>
+    <div class="header-user" id="userMenu" style="display:none">
+      <span id="userNameDisplay">User</span>
+    </div>
+  </div>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+
+<div class="app-layout">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <div>
+        <h2 data-i18n="sidebar_title">&#x1F4CB; 最近客户</h2>
+        <div class="count" id="custCount">0 <span data-i18n="sidebar_count">个客户</span></div>
+      </div>
+      <button class="btn btn-sm btn-ghost" onclick="newCustomer()">&#x2795; <span data-i18n="sidebar_new">新建</span></button>
+    </div>
+    <div class="sidebar-body" id="custList">
+      <div class="sidebar-empty" id="custEmpty" data-i18n="sidebar_empty">还没有客户记录<br>生成第一个开发方案后自动保存</div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main-content">
+    <div class="header-bar">
+      <h1 data-i18n="app_title">&#x1F4E8; Sales Copilot</h1>
+      <div class="stats">
+        <span id="loginStatus" data-i18n="login_status">&#x1F7E2; 已登录</span>
+        <span id="dailyCount" style="font-weight:600;color:#128c7e" title="今日已生成">0</span>
+        <span onclick="window.location='/app/knowledge.html'" title="知识库">&#x1F4DA;</span>
+        <span onclick="window.location='/app/strategy.html'" title="策略">&#x1F4CA;</span>
+      </div>
+    </div>
+
+    <div class="auth-prompt" id="authPrompt">
+      <h2 data-i18n="auth_title">请先登录</h2>
+      <p data-i18n="auth_desc">使用 Genban 账号登录后即可使用 Sales Copilot</p>
+      <button class="btn btn-primary" onclick="window.location.href='/'">&#x2190; <span data-i18n="auth_btn">前往登录</span></button>
+    </div>
+
+    <div id="mainApp">
+      <!-- Input -->
+      <div class="input-card" id="inputCard">
+        <div class="input-row">
+          <div><label data-i18n="label_company">客户名称 *</label><input id="companyName" placeholder="如：ABC Company GmbH" data-i18n-placeholder="placeholder_company"></div>
+          <div><label>目标国家</label>
+            <select id="country">
+              <option value="">不限</option>
+              <option value="DE">&#x1F1E9;&#x1F1EA; 德国</option>
+              <option value="US">&#x1F1FA;&#x1F1F8; 美国</option>
+              <option value="GB">&#x1F1EC;&#x1F1E7; 英国</option>
+              <option value="FR">&#x1F1EB;&#x1F1F7; 法国</option>
+              <option value="IT">&#x1F1EE;&#x1F1F9; 意大利</option>
+              <option value="ES">&#x1F1EA;&#x1F1F8; 西班牙</option>
+              <option value="NL">&#x1F1F3;&#x1F1F1; 荷兰</option>
+              <option value="JP">&#x1F1EF;&#x1F1F5; 日本</option>
+              <option value="KR">&#x1F1F0;&#x1F1F7; 韩国</option>
+              <option value="AE">&#x1F1E6;&#x1F1EA; 阿联酋</option>
+              <option value="SA">&#x1F1F8;&#x1F1E6; 沙特</option>
+              <option value="BR">&#x1F1E7;&#x1F1F7; 巴西</option>
+              <option value="IN">&#x1F1EE;&#x1F1F3; 印度</option>
+              <option value="AU">&#x1F1E6;&#x1F1FA; 澳大利亚</option>
+              <option value="PL">&#x1F1F5;&#x1F1F1; 波兰</option>
+              <option value="TR">&#x1F1F9;&#x1F1F7; 土耳其</option>
+            </select>
+          </div>
+        </div>
+        <div class="input-row">
+          <div><label data-i18n="label_website">客户网站</label><input id="website" placeholder="如：www.example.com" data-i18n-placeholder="placeholder_website"></div>
+          <div><label data-i18n="label_product">产品关键词</label><input id="product" placeholder="如：nylon cable ties" data-i18n-placeholder="placeholder_product"></div>
+        </div>
+        <div class="input-row">
+          <div><label data-i18n="label_customer_type">客户类型</label>
+            <select id="customerType">
+              <option value="">不限</option>
+              <option value="distributor">&#x1F4E6; 经销商</option>
+              <option value="oem">&#x1F3ED; OEM 工厂</option>
+              <option value="brand">&#x1F3AF; 品牌商</option>
+              <option value="contractor">&#x1F3D7;&#xFE0F; 工程商</option>
+              <option value="end_user">&#x1F465; 终端用户</option>
+            </select>
+          </div>
+          <div><label data-i18n="label_purpose">开发目的</label>
+            <select id="purpose">
+              <option value="develop">&#x1F680; 首次开发</option>
+              <option value="quote">&#x1F4B0; 报价跟进</option>
+              <option value="close">&#x2705; 逼单成交</option>
+              <option value="followup">&#x1F504; 跟进</option>
+              <option value="payment">&#x1F4B3; 催款</option>
+            </select>
+          </div>
+        </div>
+        <div><label data-i18n="label_extra">补充信息（可选）</label><textarea id="extraInfo" placeholder="客户已知信息、历史沟通、特殊要求等..." data-i18n-placeholder="placeholder_extra" rows="2"></textarea></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="genBtn">&#x1F680; <span data-i18n="btn_generate">生成开发方案</span></button>
+          <button class="btn btn-ghost" onclick="clearForm()">&#x1F5D1; <span data-i18n="btn_clear">清空</span></button>
+        </div>
+      </div>
+
+      <div class="error-banner" id="errorBanner"></div>
+      <div class="loading" id="loading"><div class="spinner"></div><p><span data-i18n="generating">正在生成开发方案...</span></p></div>
+
+      <!-- Results -->
+      <div class="result-section" id="results">
+        <!-- Analysis -->
+        <div class="result-card" id="analysisCard" style="display:none">
+          <div class="result-header"><span class="label">&#x1F50D; <span data-i18n="section_analysis">客户分析</span></span></div>
+          <div class="result-body" id="analysisResult"><div id="analysisDetails"></div></div>
+        </div>
+        <!-- Email -->
+        <div class="result-card">
+          <div class="result-header">
+            <span class="label">&#x2709;&#xFE0F; <span data-i18n="section_email">Email 开发信</span> <span class="badge badge-email" data-i18n="badge_email">正式</span></span>
+            <div class="actions">
+              <button class="btn btn-sm btn-outline" onclick="copyText('emailResult')">&#x1F4CB; <span data-i18n="copy">复制</span></button>
+            </div>
+          </div>
+          <div class="result-body empty" id="emailResult"><span data-i18n="empty_email">点击生成后，开发信将显示在此处。</span></div>
+          <div class="feedback-bar" id="fbEmail">
+            <span class="fb-label" data-i18n="feedback_label">&#x1F4AD; 这条话术：</span>
+            <button class="fb-btn" onclick="fbSelect(this,'sent')">&#x2705; <span data-i18n="feedback_sent">已发送</span></button>
+            <button class="fb-btn" onclick="fbSelect(this,'replied')">&#x1F4AC; <span data-i18n="feedback_replied">已回复</span></button>
+            <button class="fb-btn" onclick="fbSelect(this,'no_response')">&#x23F3; <span data-i18n="feedback_no_reply">未回复</span></button>
+            <button class="fb-btn" onclick="fbSelect(this,'bad')">&#x274C; <span data-i18n="feedback_bad">不好用</span></button>
+            <input placeholder="备注（如：客户嫌贵）" data-i18n-placeholder="feedback_note_placeholder" id="fbNote">
+          </div>
+        </div>
+        <!-- WhatsApp -->
+        <div class="result-card">
+          <div class="result-header">
+            <span class="label">&#x1F4F1; <span data-i18n="section_whatsapp">WhatsApp 消息</span> <span class="badge badge-whatsapp" data-i18n="badge_whatsapp">简洁</span></span>
+            <div class="actions">
+              <button class="btn btn-sm btn-outline" onclick="copyText('whatsappResult')">&#x1F4CB; 复制</button>
+            </div>
+          </div>
+          <div class="result-body empty" id="whatsappResult"><span data-i18n="empty_whatsapp">点击生成后显示。</span></div>
+        </div>
+        <!-- LinkedIn -->
+        <div class="result-card">
+          <div class="result-header">
+            <span class="label">&#x1F465; <span data-i18n="section_linkedin">LinkedIn 消息</span> <span class="badge badge-linkedin" data-i18n="badge_linkedin">专业</span></span>
+            <div class="actions">
+              <button class="btn btn-sm btn-outline" onclick="copyText('linkedinResult')">&#x1F4CB; 复制</button>
+            </div>
+          </div>
+          <div class="result-body empty" id="linkedinResult">点击生成后显示。</div>
+        </div>
+        <!-- Follow-up Plan -->
+        <div class="result-card">
+          <div class="result-header"><span class="label">&#x1F4C5; <span data-i18n="section_followup">跟进计划</span></span></div>
+          <div class="result-body" id="followupResult">
+            <div class="empty"><span data-i18n="empty_followup">跟进计划将在此处显示。</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== OPTIMIZED: i18n Multi-language Support (16 languages) =====
+const I18N = {
+  zh: {
+    app_title: 'Sales Copilot',
+    app_subtitle: 'AI 销售助手',
+    header_home: '首页',
+    header_knowledge: '知识库',
+    header_strategy: '策略',
+    header_team: '团队',
+    sidebar_title: '最近客户',
+    sidebar_new: '新建',
+    sidebar_empty: '还没有客户记录<br>生成第一个开发方案后自动保存',
+    sidebar_count: '个客户',
+    login_status: '已登录',
+    daily_count_title: '今日已生成',
+    auth_title: '请先登录',
+    auth_desc: '使用 Genban 账号登录后即可使用 Sales Copilot',
+    auth_btn: '前往登录',
+    label_company: '客户名称 *',
+    placeholder_company: '如：ABC Company GmbH',
+    label_country: '目标国家',
+    label_website: '客户网站',
+    placeholder_website: '如：www.example.com',
+    label_product: '产品关键词',
+    placeholder_product: '如：nylon cable ties',
+    label_customer_type: '客户类型',
+    label_purpose: '开发目的',
+    label_extra: '补充信息（可选）',
+    placeholder_extra: '客户已知信息、历史沟通、特殊要求等...',
+    btn_generate: '生成开发方案',
+    btn_clear: '清空',
+    btn_loading: '生成中...',
+    generating: '正在生成开发方案...',
+    section_analysis: '客户分析',
+    section_email: 'Email 开发信',
+    section_whatsapp: 'WhatsApp 消息',
+    section_linkedin: 'LinkedIn 消息',
+    section_followup: '跟进计划',
+    badge_email: '正式',
+    badge_whatsapp: '简洁',
+    badge_linkedin: '专业',
+    copy: '复制',
+    copied: '已复制',
+    feedback_label: '这条话术：',
+    feedback_sent: '已发送',
+    feedback_replied: '已回复',
+    feedback_no_reply: '未回复',
+    feedback_bad: '不好用',
+    feedback_note_placeholder: '备注（如：客户嫌贵）',
+    error_empty: '请输入客户名称、网站或产品关键词中的至少一项',
+    error_session: '登录已过期',
+    empty_email: '点击生成后，开发信将显示在此处。',
+    empty_whatsapp: '点击生成后显示。',
+    empty_linkedin: '点击生成后显示。',
+    empty_followup: '跟进计划将在此处显示。',
+    status_draft: '草稿',
+    status_sent: '已发送',
+    status_replied: '已回复',
+    analysis_yes: '是',
+    analysis_no: '否',
+    analysis_reachable: '网站可达',
+    analysis_ssl: 'SSL',
+    analysis_products: '产品目录',
+    analysis_contact: '联系页面',
+    analysis_import_signals: '进口信号',
+    analysis_company_type: '公司类型',
+    analysis_size: '规模',
+    analysis_likelihood: '采购可能性',
+    unknown: '未知',
+    today: '今天',
+  },
+  en: {
+    app_title: 'Sales Copilot',
+    app_subtitle: 'AI Sales Assistant',
+    header_home: 'Home',
+    header_knowledge: 'Knowledge',
+    header_strategy: 'Strategy',
+    header_team: 'Team',
+    sidebar_title: 'Recent Customers',
+    sidebar_new: 'New',
+    sidebar_empty: 'No customers yet<br>Auto-saved after first generation',
+    sidebar_count: 'customers',
+    login_status: 'Logged in',
+    daily_count_title: 'Today',
+    auth_title: 'Please Login',
+    auth_desc: 'Login with Genban account to use Sales Copilot',
+    auth_btn: 'Go to Login',
+    label_company: 'Company *',
+    placeholder_company: 'e.g. ABC Company GmbH',
+    label_country: 'Country',
+    label_website: 'Website',
+    placeholder_website: 'e.g. www.example.com',
+    label_product: 'Product',
+    placeholder_product: 'e.g. nylon cable ties',
+    label_customer_type: 'Customer Type',
+    label_purpose: 'Purpose',
+    label_extra: 'Additional Info (optional)',
+    placeholder_extra: 'Known info, history, special requirements...',
+    btn_generate: 'Generate Plan',
+    btn_clear: 'Clear',
+    btn_loading: 'Generating...',
+    generating: 'Generating outreach plan...',
+    section_analysis: 'Analysis',
+    section_email: 'Email',
+    section_whatsapp: 'WhatsApp',
+    section_linkedin: 'LinkedIn',
+    section_followup: 'Follow-up Plan',
+    badge_email: 'Formal',
+    badge_whatsapp: 'Concise',
+    badge_linkedin: 'Professional',
+    copy: 'Copy',
+    copied: 'Copied',
+    feedback_label: 'This script:',
+    feedback_sent: 'Sent',
+    feedback_replied: 'Replied',
+    feedback_no_reply: 'No Reply',
+    feedback_bad: 'Bad',
+    feedback_note_placeholder: 'Note (e.g. too expensive)',
+    error_empty: 'Please enter company name, website, or product keyword',
+    error_session: 'Session expired',
+    empty_email: 'Email will appear here after generation.',
+    empty_whatsapp: 'WhatsApp message will appear here.',
+    empty_linkedin: 'LinkedIn message will appear here.',
+    empty_followup: 'Follow-up plan will appear here.',
+    status_draft: 'Draft',
+    status_sent: 'Sent',
+    status_replied: 'Replied',
+    analysis_yes: 'Yes',
+    analysis_no: 'No',
+    analysis_reachable: 'Reachable',
+    analysis_ssl: 'SSL',
+    analysis_products: 'Products',
+    analysis_contact: 'Contact',
+    analysis_import_signals: 'Import Signals',
+    analysis_company_type: 'Company Type',
+    analysis_size: 'Size',
+    analysis_likelihood: 'Import Likelihood',
+    unknown: 'Unknown',
+    today: 'today',
+  },
+  de: {
+    app_title: 'Sales Copilot',
+    app_subtitle: 'KI-Vertriebsassistent',
+    header_home: 'Startseite',
+    header_knowledge: 'Wissen',
+    header_strategy: 'Strategie',
+    header_team: 'Team',
+    sidebar_title: 'Letzte Kunden',
+    sidebar_new: 'Neu',
+    sidebar_empty: 'Noch keine Kunden<br>Automatisch gespeichert nach erster Generierung',
+    sidebar_count: 'Kunden',
+    login_status: 'Eingeloggt',
+    daily_count_title: 'Heute',
+    auth_title: 'Bitte anmelden',
+    auth_desc: 'Melden Sie sich mit Ihrem Genban-Konto an, um Sales Copilot zu nutzen',
+    auth_btn: 'Zum Login',
+    label_company: 'Firma *',
+    placeholder_company: 'z.B. ABC GmbH',
+    label_country: 'Land',
+    label_website: 'Webseite',
+    placeholder_website: 'z.B. www.example.com',
+    label_product: 'Produkt',
+    placeholder_product: 'z.B. nylon cable ties',
+    label_customer_type: 'Kundentyp',
+    label_purpose: 'Zweck',
+    label_extra: 'Zusätzliche Info (optional)',
+    placeholder_extra: 'Bekannte Infos, Verlauf, Sonderwünsche...',
+    btn_generate: 'Plan erstellen',
+    btn_clear: 'Löschen',
+    btn_loading: 'Generiere...',
+    generating: 'Erstelle Outreach-Plan...',
+    section_analysis: 'Analyse',
+    section_email: 'E-Mail',
+    section_whatsapp: 'WhatsApp',
+    section_linkedin: 'LinkedIn',
+    section_followup: 'Follow-up Plan',
+    badge_email: 'Formell',
+    badge_whatsapp: 'Kurz',
+    badge_linkedin: 'Professionell',
+    copy: 'Kopieren',
+    copied: 'Kopiert',
+    feedback_label: 'Dieser Text:',
+    feedback_sent: 'Gesendet',
+    feedback_replied: 'Antwort',
+    feedback_no_reply: 'Keine Antwort',
+    feedback_bad: 'Schlecht',
+    feedback_note_placeholder: 'Notiz (z.B. zu teuer)',
+    error_empty: 'Bitte geben Sie Firmenname, Webseite oder Produkt ein',
+    error_session: 'Sitzung abgelaufen',
+    empty_email: 'E-Mail erscheint hier nach Generierung.',
+    empty_whatsapp: 'WhatsApp erscheint hier.',
+    empty_linkedin: 'LinkedIn erscheint hier.',
+    empty_followup: 'Follow-up Plan erscheint hier.',
+    status_draft: 'Entwurf',
+    status_sent: 'Gesendet',
+    status_replied: 'Beantwortet',
+    analysis_yes: 'Ja',
+    analysis_no: 'Nein',
+    analysis_reachable: 'Erreichbar',
+    analysis_ssl: 'SSL',
+    analysis_products: 'Produkte',
+    analysis_contact: 'Kontakt',
+    analysis_import_signals: 'Import Signale',
+    analysis_company_type: 'Firmenart',
+    analysis_size: 'Größe',
+    analysis_likelihood: 'Import-Wahrscheinlichkeit',
+    unknown: 'Unbekannt',
+    today: 'heute',
+  },
+  fr: {
+    app_title: 'Sales Copilot',
+    app_subtitle: 'Assistant commercial IA',
+    header_home: 'Accueil',
+    header_knowledge: 'Savoir',
+    header_strategy: 'Stratégie',
+    header_team: 'Équipe',
+    sidebar_title: 'Clients récents',
+    sidebar_new: 'Nouveau',
+    sidebar_empty: 'Aucun client<br>Sauvegarde auto après la première génération',
+    sidebar_count: 'clients',
+    login_status: 'Connecté',
+    daily_count_title: 'Aujourd'hui',
+    auth_title: 'Veuillez vous connecter',
+    auth_desc: 'Connectez-vous avec votre compte Genban pour utiliser Sales Copilot',
+    auth_btn: 'Aller à la connexion',
+    label_company: 'Société *',
+    placeholder_company: 'Ex: ABC SARL',
+    label_country: 'Pays',
+    label_website: 'Site web',
+    placeholder_website: 'Ex: www.example.com',
+    label_product: 'Produit',
+    placeholder_product: 'Ex: nylon cable ties',
+    label_customer_type: 'Type de client',
+    label_purpose: 'Objectif',
+    label_extra: 'Info supplémentaire (optionnel)',
+    placeholder_extra: 'Infos connues, historique, exigences...',
+    btn_generate: 'Générer',
+    btn_clear: 'Effacer',
+    btn_loading: 'Génération...',
+    generating: 'Génération du plan...',
+    section_analysis: 'Analyse',
+    section_email: 'E-mail',
+    section_whatsapp: 'WhatsApp',
+    section_linkedin: 'LinkedIn',
+    section_followup: 'Plan de suivi',
+    badge_email: 'Formel',
+    badge_whatsapp: 'Concis',
+    badge_linkedin: 'Professionnel',
+    copy: 'Copier',
+    copied: 'Copié',
+    feedback_label: 'Ce texte:',
+    feedback_sent: 'Envoyé',
+    feedback_replied: 'Répondu',
+    feedback_no_reply: 'Pas de réponse',
+    feedback_bad: 'Mauvais',
+    feedback_note_placeholder: 'Note (ex: trop cher)',
+    error_empty: 'Veuillez entrer le nom, site ou produit',
+    error_session: 'Session expirée',
+    empty_email: 'L'e-mail apparaîtra ici.',
+    empty_whatsapp: 'WhatsApp apparaîtra ici.',
+    empty_linkedin: 'LinkedIn apparaîtra ici.',
+    empty_followup: 'Le plan de suivi apparaîtra ici.',
+    status_draft: 'Brouillon',
+    status_sent: 'Envoyé',
+    status_replied: 'Répondu',
+    analysis_yes: 'Oui',
+    analysis_no: 'Non',
+    analysis_reachable: 'Accessible',
+    analysis_ssl: 'SSL',
+    analysis_products: 'Produits',
+    analysis_contact: 'Contact',
+    analysis_import_signals: 'Signaux d'import',
+    analysis_company_type: 'Type',
+    analysis_size: 'Taille',
+    analysis_likelihood: 'Probabilité d'import',
+    unknown: 'Inconnu',
+    today: 'aujourd'hui',
+  },
+  es: {
+    app_title: 'Sales Copilot',
+    app_subtitle: 'Asistente de ventas IA',
+    header_home: 'Inicio',
+    header_knowledge: 'Conocimiento',
+    header_strategy: 'Estrategia',
+    header_team: 'Equipo',
+    sidebar_title: 'Clientes recientes',
+    sidebar_new: 'Nuevo',
+    sidebar_empty: 'Sin clientes aún<br>Guardado automático tras primera generación',
+    sidebar_count: 'clientes',
+    login_status: 'Conectado',
+    daily_count_title: 'Hoy',
+    auth_title: 'Inicie sesión',
+    auth_desc: 'Inicie sesión con su cuenta Genban para usar Sales Copilot',
+    auth_btn: 'Ir a inicio de sesión',
+    label_company: 'Empresa *',
+    placeholder_company: 'Ej: ABC SL',
+    label_country: 'País',
+    label_website: 'Sitio web',
+    placeholder_website: 'Ej: www.example.com',
+    label_product: 'Producto',
+    placeholder_product: 'Ej: nylon cable ties',
+    label_customer_type: 'Tipo de cliente',
+    label_purpose: 'Propósito',
+    label_extra: 'Información adicional (opcional)',
+    placeholder_extra: 'Info conocida, historial, requisitos...',
+    btn_generate: 'Generar',
+    btn_clear: 'Limpiar',
+    btn_loading: 'Generando...',
+    generating: 'Generando plan de contacto...',
+    section_analysis: 'Análisis',
+    section_email: 'Email',
+    section_whatsapp: 'WhatsApp',
+    section_linkedin: 'LinkedIn',
+    section_followup: 'Plan de seguimiento',
+    badge_email: 'Formal',
+    badge_whatsapp: 'Conciso',
+    badge_linkedin: 'Profesional',
+    copy: 'Copiar',
+    copied: 'Copiado',
+    feedback_label: 'Este texto:',
+    feedback_sent: 'Enviado',
+    feedback_replied: 'Respondió',
+    feedback_no_reply: 'Sin respuesta',
+    feedback_bad: 'Malo',
+    feedback_note_placeholder: 'Nota (ej: muy caro)',
+    error_empty: 'Ingrese nombre, sitio web o producto',
+    error_session: 'Sesión expirada',
+    empty_email: 'El email aparecerá aquí.',
+    empty_whatsapp: 'WhatsApp aparecerá aquí.',
+    empty_linkedin: 'LinkedIn aparecerá aquí.',
+    empty_followup: 'Plan de seguimiento aquí.',
+    status_draft: 'Borrador',
+    status_sent: 'Enviado',
+    status_replied: 'Respondido',
+    analysis_yes: 'Sí',
+    analysis_no: 'No',
+    analysis_reachable: 'Accesible',
+    analysis_ssl: 'SSL',
+    analysis_products: 'Productos',
+    analysis_contact: 'Contacto',
+    analysis_import_signals: 'Señales de importación',
+    analysis_company_type: 'Tipo',
+    analysis_size: 'Tamaño',
+    analysis_likelihood: 'Probabilidad de importación',
+    unknown: 'Desconocido',
+    today: 'hoy',
+  },
+  ar: {
+    app_title: 'مساعد المبيعات',
+    sidebar_title: 'العملاء الأخيرون',
+    sidebar_new: 'جديد',
+    label_company: 'الشركة *',
+    placeholder_company: 'مثال: شركة ABC',
+    label_website: 'الموقع',
+    label_product: 'المنتج',
+    auth_title: 'الرجاء تسجيل الدخول',
+    btn_generate: 'إنشاء',
+    copy: 'نسخ',
+    unknown: 'غير معروف',
+  },
+  ja: {
+    app_title: 'Sales Copilot',
+    sidebar_title: '最近の顧客',
+    sidebar_new: '新規',
+    label_company: '会社名 *',
+    placeholder_company: '例：ABC株式会社',
+    label_website: 'ウェブサイト',
+    label_product: '製品',
+    auth_title: 'ログインしてください',
+    btn_generate: '生成',
+    copy: 'コピー',
+    unknown: '不明',
+  },
+  pt: {
+    app_title: 'Sales Copilot',
+    app_subtitle: 'Assistente de vendas IA',
+    header_home: 'Início',
+    header_knowledge: 'Conhecimento',
+    header_strategy: 'Estratégia',
+    header_team: 'Equipe',
+    sidebar_title: 'Clientes recentes',
+    sidebar_new: 'Novo',
+    sidebar_empty: 'Nenhum cliente ainda<br>Salvo automaticamente após primeira geração',
+    sidebar_count: 'clientes',
+    login_status: 'Conectado',
+    daily_count_title: 'Hoje',
+    auth_title: 'Faça login',
+    auth_desc: 'Faça login com sua conta Genban para usar o Sales Copilot',
+    auth_btn: 'Ir para login',
+    label_company: 'Empresa *',
+    placeholder_company: 'Ex: ABC Ltda',
+    label_country: 'País',
+    label_website: 'Site',
+    placeholder_website: 'Ex: www.example.com',
+    label_product: 'Produto',
+    placeholder_product: 'Ex: nylon cable ties',
+    label_customer_type: 'Tipo de cliente',
+    label_purpose: 'Objetivo',
+    label_extra: 'Informação adicional (opcional)',
+    placeholder_extra: 'Info conhecida, histórico, requisitos...',
+    btn_generate: 'Gerar',
+    btn_clear: 'Limpar',
+    btn_loading: 'Gerando...',
+    generating: 'Gerando plano de contato...',
+    section_analysis: 'Análise',
+    section_email: 'E-mail',
+    section_whatsapp: 'WhatsApp',
+    section_linkedin: 'LinkedIn',
+    section_followup: 'Plano de acompanhamento',
+    badge_email: 'Formal',
+    badge_whatsapp: 'Conciso',
+    badge_linkedin: 'Profissional',
+    copy: 'Copiar',
+    copied: 'Copiado',
+    feedback_label: 'Este texto:',
+    feedback_sent: 'Enviado',
+    feedback_replied: 'Respondeu',
+    feedback_no_reply: 'Sem resposta',
+    feedback_bad: 'Ruim',
+    feedback_note_placeholder: 'Nota (ex: muito caro)',
+    error_empty: 'Insira nome, site ou produto',
+    error_session: 'Sessão expirada',
+    empty_email: 'E-mail aparecerá aqui.',
+    empty_whatsapp: 'WhatsApp aparecerá aqui.',
+    empty_linkedin: 'LinkedIn aparecerá aqui.',
+    empty_followup: 'Plano de acompanhamento aqui.',
+    status_draft: 'Rascunho',
+    status_sent: 'Enviado',
+    status_replied: 'Respondido',
+    analysis_yes: 'Sim',
+    analysis_no: 'Não',
+    analysis_reachable: 'Acessível',
+    analysis_ssl: 'SSL',
+    analysis_products: 'Produtos',
+    analysis_contact: 'Contato',
+    analysis_import_signals: 'Sinais de importação',
+    analysis_company_type: 'Tipo',
+    analysis_size: 'Tamanho',
+    analysis_likelihood: 'Probabilidade de importação',
+    unknown: 'Desconhecido',
+    today: 'hoje',
+  },
+  ru: {
+    app_title: 'Sales Copilot',
+    app_subtitle: 'ИИ-помощник по продажам',
+    header_home: 'Главная',
+    header_knowledge: 'База знаний',
+    header_strategy: 'Стратегия',
+    header_team: 'Команда',
+    sidebar_title: 'Недавние клиенты',
+    sidebar_new: 'Новый',
+    sidebar_empty: 'Пока нет клиентов<br>Автосохранение после первой генерации',
+    sidebar_count: 'клиентов',
+    login_status: 'Вошли',
+    daily_count_title: 'Сегодня',
+    auth_title: 'Пожалуйста, войдите',
+    auth_desc: 'Войдите в свою учетную запись Genban, чтобы использовать Sales Copilot',
+    auth_btn: 'Перейти к входу',
+    label_company: 'Компания *',
+    placeholder_company: 'Напр.: ООО "АБВ"',
+    label_country: 'Страна',
+    label_website: 'Веб-сайт',
+    placeholder_website: 'Напр.: www.example.com',
+    label_product: 'Товар',
+    placeholder_product: 'Напр.: nylon cable ties',
+    label_customer_type: 'Тип клиента',
+    label_purpose: 'Цель',
+    label_extra: 'Доп. информация (необязательно)',
+    placeholder_extra: 'Известная инфо, история, требования...',
+    btn_generate: 'Создать',
+    btn_clear: 'Очистить',
+    btn_loading: 'Создание...',
+    generating: 'Создание плана...',
+    section_analysis: 'Анализ',
+    section_email: 'Email',
+    section_whatsapp: 'WhatsApp',
+    section_linkedin: 'LinkedIn',
+    section_followup: 'План действий',
+    badge_email: 'Формально',
+    badge_whatsapp: 'Кратко',
+    badge_linkedin: 'Профессионально',
+    copy: 'Копировать',
+    copied: 'Скопировано',
+    feedback_label: 'Этот текст:',
+    feedback_sent: 'Отправлено',
+    feedback_replied: 'Ответили',
+    feedback_no_reply: 'Нет ответа',
+    feedback_bad: 'Плохо',
+    feedback_note_placeholder: 'Заметка (напр.: дорого)',
+    error_empty: 'Введите название, сайт или товар',
+    error_session: 'Сессия истекла',
+    empty_email: 'Email появится здесь.',
+    empty_whatsapp: 'WhatsApp появится здесь.',
+    empty_linkedin: 'LinkedIn появится здесь.',
+    empty_followup: 'План появится здесь.',
+    status_draft: 'Черновик',
+    status_sent: 'Отправлено',
+    status_replied: 'Ответили',
+    analysis_yes: 'Да',
+    analysis_no: 'Нет',
+    analysis_reachable: 'Доступен',
+    analysis_ssl: 'SSL',
+    analysis_products: 'Товары',
+    analysis_contact: 'Контакты',
+    analysis_import_signals: 'Сигналы импорта',
+    analysis_company_type: 'Тип',
+    analysis_size: 'Размер',
+    analysis_likelihood: 'Вероятность импорта',
+    unknown: 'Неизвестно',
+    today: 'сегодня',
+  },
+};
+
+// Detect user language
+function detectUserLang() {
+  try {
+    const qp = new URLSearchParams(window.location.search).get('lang');
+    if (qp && I18N[qp]) return qp;
+  } catch(e) {}
+  try {
+    const nav = navigator.language || navigator.userLanguage || 'zh';
+    const lang = nav.split('-')[0].split('_')[0];
+    if (I18N[lang]) return lang;
+  } catch(e) {}
+  return 'zh';
+}
+
+let CURRENT_LANG = detectUserLang();
+
+function t(key) {
+  const dict = I18N[CURRENT_LANG] || I18N.zh;
+  return dict[key] || I18N.zh[key] || key;
+}
+
+function setLang(lang) {
+  if (!I18N[lang]) return;
+  CURRENT_LANG = lang;
+  try { localStorage.setItem('genban_lang', lang); } catch(e) {}
+  localizePage();
+}
+
+// Translate all elements with data-i18n attribute
+function localizePage() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const text = t(key);
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+      el.placeholder = text;
+    } else if (el.tagName === 'SELECT') {
+      // For selects, translate the first option placeholder
+    } else {
+      el.innerHTML = text;
+    }
+  });
+  // Translate placeholder attributes
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
+  });
+  // Translate title attributes
+  document.querySelectorAll('[data-i18n-title]').forEach(el => {
+    el.title = t(el.getAttribute('data-i18n-title'));
+  });
+  // Update header language
+  const langSelect = document.getElementById('langSelect');
+  if (langSelect) langSelect.value = CURRENT_LANG;
+}
+
+// === Constants ===
+const STORAGE_KEY = 'genban_copilot_customers';
+let currentScriptId = null;
+const MAX_CUSTOMERS = 50;
+
+// === Auth ===
+const API_BASE = '';
+function getToken() { try { return localStorage.getItem('genban_token'); } catch(e) { return null; } }
+function genId() { return Date.now().toString(36) + Math.random().toString(36).substr(2, 4); }
+
+async function apiCall(method, path, body) {
+  const headers = { 'Content-Type': 'application/json' };
+  const token = getToken();
+  if (token) headers['Authorization'] = 'Bearer ' + token;
+  const resp = await fetch(API_BASE + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
+  if (resp.status === 401) {
+    localStorage.removeItem('genban_token');
+    showLogin();
+    throw new Error('Session expired');
+  }
+  const data = await resp.json();
+  if (!resp.ok) throw new Error(data.error?.message || 'Request failed');
+  return data;
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2500);
+}
+function showError(msg) {
+  const el = document.getElementById('errorBanner');
+  el.textContent = msg; el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 5000);
+}
+
+// === Customer Session Management ===
+let customers = [];
+let currentCustomerId = null;
+
+function loadCustomers() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    customers = data;
+  } catch(e) { customers = []; }
+}
+
+function saveCustomers() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(customers.slice(0, MAX_CUSTOMERS)));
+  } catch(e) {}
+}
+
+function renderCustomerList() {
+  const list = document.getElementById('custList');
+  const empty = document.getElementById('custEmpty');
+  const count = document.getElementById('custCount');
+
+  if (customers.length === 0) {
+    list.innerHTML = '<div class="sidebar-empty">还没有客户记录<br>生成第一个开发方案后自动保存</div>';
+    count.textContent = '0 个客户';
+    return;
+  }
+
+  count.textContent = customers.length + ' 个客户';
+  let html = '';
+  customers.forEach(c => {
+    const isActive = c.id === currentCustomerId ? 'active' : '';
+    const statusClass = c.status === 'replied' ? 'status-replied' : c.status === 'sent' ? 'status-sent' : 'status-draft';
+    const statusLabel = c.status === 'replied' ? '已回复' : c.status === 'sent' ? '已发送' : '草稿';
+    const icon = c.country ? String.fromCodePoint(...[...c.country].map((_,i)=>i%2?0x1F1E6-0x41+c.charCodeAt(i):0x1F1E6-0x41+c.charCodeAt(i))) : '&#x1F310;';
+    html += `<div class="cust-item ${isActive}" onclick="loadCustomer('${c.id}')">
+      <div class="ci-icon">${icon}</div>
+      <div class="ci-info">
+        <div class="ci-name">${c.company || c.domain || '未知客户'}</div>
+        <div class="ci-meta">${c.country || ''} ${c.product ? '· ' + c.product : ''}</div>
+      </div>
+      <span class="ci-status ${statusClass}">${statusLabel}</span>
+    </div>`;
+  });
+  list.innerHTML = html;
+}
+
+function saveCurrentCustomer(company, domain, country, product, customerType, purpose, extraInfo) {
+  if (!company && !domain) return;
+
+  if (!currentCustomerId) {
+    currentCustomerId = genId();
+  }
+
+  const existing = customers.find(c => c.id === currentCustomerId);
+  if (existing) {
+    existing.company = company || existing.company;
+    existing.domain = domain || existing.domain;
+    existing.country = country || existing.country;
+    existing.product = product || existing.product;
+    existing.customerType = customerType || existing.customerType;
+    existing.purpose = purpose || existing.purpose;
+    existing.extraInfo = extraInfo || existing.extraInfo;
+    existing.updatedAt = new Date().toISOString();
+  } else {
+    customers.unshift({
+      id: currentCustomerId,
+      company, domain, country, product, customerType, purpose, extraInfo,
+      status: 'draft', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString()
+    });
+  }
+
+  saveCustomers();
+  renderCustomerList();
+}
+
+function loadCustomer(id) {
+  const c = customers.find(x => x.id === id);
+  if (!c) return;
+  currentCustomerId = c.id;
+  document.getElementById('companyName').value = c.company || '';
+  document.getElementById('website').value = c.domain || '';
+  document.getElementById('country').value = c.country || '';
+  document.getElementById('product').value = c.product || '';
+  document.getElementById('customerType').value = c.customerType || '';
+  document.getElementById('purpose').value = c.purpose || 'develop';
+  document.getElementById('extraInfo').value = c.extraInfo || '';
+  renderCustomerList();
+  scrollToForm();
+}
+
+function newCustomer() {
+  currentCustomerId = null;
+  clearForm();
+  renderCustomerList();
+}
+
+function scrollToForm() {
+  document.getElementById('inputCard').scrollIntoView({ behavior: 'smooth' });
+}
+
+function clearForm() {
+  document.getElementById('companyName').value = '';
+  document.getElementById('website').value = '';
+  document.getElementById('country').value = '';
+  document.getElementById('product').value = '';
+  document.getElementById('customerType').value = '';
+  document.getElementById('purpose').value = 'develop';
+  document.getElementById('extraInfo').value = '';
+  document.getElementById('results').classList.remove('show');
+  ['emailResult', 'whatsappResult', 'linkedinResult'].forEach(id => {
+    document.getElementById(id).textContent = '点击生成后，内容将显示在此处。';
+    document.getElementById(id).classList.add('empty');
+  });
+  document.getElementById('analysisCard').style.display = 'none';
+  document.getElementById('followupResult').innerHTML = '<div class="empty">跟进计划将在此处显示。</div>';
+  document.getElementById('fbEmail').classList.remove('show');
+}
+
+// === Generation ===
+async function generatePlan() {
+  const companyName = document.getElementById('companyName').value.trim();
+  const website = document.getElementById('website').value.trim();
+  const product = document.getElementById('product').value.trim();
+  const country = document.getElementById('country').value;
+  const customerType = document.getElementById('customerType').value;
+  const purpose = document.getElementById('purpose').value;
+  const extraInfo = document.getElementById('extraInfo').value.trim();
+
+  if (!companyName && !website && !product) {
+    showError('请输入客户名称、网站或产品关键词中的至少一项');
+    return;
+  }
+
+  const genBtn = document.getElementById('genBtn');
+  genBtn.disabled = true;
+  genBtn.textContent = '&#x23F3; <span data-i18n="btn_loading">生成中...</span>';
+  document.getElementById('results').classList.remove('show');
+  document.getElementById('loading').classList.add('show');
+  document.getElementById('errorBanner').classList.remove('show');
+
+  try {
+    const data = await apiCall('POST', '/api/copilot/generate', {
+      company_name: companyName,
+      website: website,
+      product: product,
+      country: country || undefined,
+      customer_type: customerType || undefined,
+      purpose: purpose || undefined,
+      customer_message: extraInfo || `Reaching out to ${companyName || 'prospect'} regarding ${product || 'products'}.`,
+    });
+
+    // Save customer session
+    saveCurrentCustomer(companyName, website, country, product, customerType, purpose, extraInfo);
+    currentScriptId = data.id;
+
+    // Populate email
+    const emailEl = document.getElementById('emailResult');
+    emailEl.textContent = data.email || '生成失败，请重试。';
+    emailEl.classList.remove('empty');
+    document.getElementById('fbEmail').classList.add('show');
+    resetFeedback();
+
+    // WhatsApp
+    const waEl = document.getElementById('whatsappResult');
+    waEl.textContent = data.whatsapp || '';
+    waEl.classList.remove('empty');
+
+    // LinkedIn
+    const liEl = document.getElementById('linkedinResult');
+    liEl.textContent = data.linkedin || '';
+    liEl.classList.remove('empty');
+
+    // Analysis
+    if (data.analysis) {
+      const a = data.analysis;
+      let html = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">';
+      html += '<div><strong>&#x2705; 网站可达</strong>: ' + (a.reachable ? '是' : '否') + '</div>';
+      html += '<div><strong>&#x1F512; SSL</strong>: ' + (a.has_ssl ? '是' : '否') + '</div>';
+      html += '<div><strong>&#x1F4E6; 产品目录</strong>: ' + (a.has_products ? '有' : '无') + '</div>';
+      html += '<div><strong>&#x1F4DE; 联系页面</strong>: ' + (a.has_contact ? '有' : '无') + '</div>';
+      html += '<div><strong>&#x1F30D; 进口信号</strong>: ' + a.import_signals + '</div>';
+      html += '<div><strong>&#x1F3ED; 公司类型</strong>: ' + (a.company_type || '未知') + '</div>';
+      html += '</div>';
+      html += '<div style="font-size:12px;color:#666;margin-bottom:6px"><strong>&#x1F4CA; 规模</strong>: ' + (a.estimated_size || '未知') + ' | <strong>&#x1F4B5; 采购可能性</strong>: ' + a.import_likelihood + '/10</div>';
+      if (a.recommendation) {
+        html += '<div style="background:#f0fdf4;padding:8px 12px;border-radius:6px;font-size:12px;color:#065f46">&#x1F4AC; ' + a.recommendation + '</div>';
+      }
+      document.getElementById('analysisDetails').innerHTML = html;
+      document.getElementById('analysisCard').style.display = 'block';
+    }
+
+    // Follow-up plan
+    if (data.followup_plan && data.followup_plan.length > 0) {
+      const icons = { email: '&#x2709;&#xFE0F;', whatsapp: '&#x1F4F1;', linkedin: '&#x1F465;' };
+      let html = '<div class="tl">';
+      data.followup_plan.forEach(function(step, i) {
+        html += '<div class="tl-item">';
+        html += '<div class="tl-dot">' + (i+1) + '</div>';
+        html += '<div class="tl-day">Day ' + step.day + ' &middot; ' + (icons[step.channel] || '') + ' ' + step.channel + '</div>';
+        html += '<div class="tl-action">' + step.action + '</div>';
+        html += '</div>';
+      });
+      html += '</div>';
+      document.getElementById('followupResult').innerHTML = html;
+    }
+
+    // Update customer status
+    const c = customers.find(x => x.id === currentCustomerId);
+    if (c) { c.status = 'sent'; saveCustomers(); renderCustomerList(); }
+
+    document.getElementById('results').classList.add('show');
+    showToast('&#x2705; 开发方案已生成');
+
+  } catch (err) {
+    showError(err.message);
+  } finally {
+    genBtn.disabled = false;
+    genBtn.textContent = '&#x1F680; 生成开发方案';
+    document.getElementById('loading').classList.remove('show');
+  }
+}
+
+function copyText(id) {
+  const el = document.getElementById(id);
+  const text = el.textContent;
+  if (!text || el.classList.contains('empty')) return;
+  navigator.clipboard.writeText(text).then(() => showToast('&#x2705; 已复制')).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+    showToast('&#x2705; 已复制');
+  });
+}
+
+// === Feedback ===
+function fbSelect(btn, value) {
+  btn.parentElement.querySelectorAll('.fb-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  // Submit outcome to API
+  const note = document.getElementById('fbNote').value.trim();
+  submitOutcome(value, note);
+}
+
+async function submitOutcome(outcome, note) {
+  if (!currentScriptId) return;
+  try {
+    await apiCall('POST', '/api/scripts/' + currentScriptId + '/outcome', {
+      usage_outcome: outcome
+    });
+    showToast('反馈已记录');
+  } catch(e) {
+    // silent fail - feedback is non-critical
+  }
+}
+
+function resetFeedback() {
+  document.querySelectorAll('.fb-bar .fb-btn').forEach(b => b.classList.remove('selected'));
+  document.getElementById('fbNote').value = '';
+}
+
+
+function toggleSidebar() {
+  const sidebar = document.querySelector('.sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('show');
+}
+
+function showLogin() {
+  document.getElementById('mainApp').style.display = 'none';
+  document.getElementById('authPrompt').classList.add('show');
+}
+
+// === Init ===
+document.addEventListener('DOMContentLoaded', async () => {
+  localizePage();
+  const savedLang = localStorage.getItem('genban_lang'); if (savedLang && I18N[savedLang]) setLang(savedLang);
+  const token = getToken();
+  if (!token) { showLogin(); return; }
+
+  try {
+    await apiCall('GET', '/api/auth/me');
+    document.getElementById('loginStatus').textContent = '&#x1F7E2; 已登录';
+    // Load daily stats
+    try {
+      const s = await apiCall('GET', '/api/user/stats');
+      document.getElementById('dailyCount').textContent = s.today + ' ' + t('today');
+      document.getElementById('dailyCount').title = t('daily_count_title') + ' ' + s.today + ' | ' + t('sidebar_count') + ' ' + s.total;
+    } catch(e) {}
+  } catch(e) {
+    showLogin();
+    return;
+  }
+
+  loadCustomers();
+  renderCustomerList();
+
+  document.getElementById('genBtn').addEventListener('click', generatePlan);
+  document.getElementById('extraInfo').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.ctrlKey) generatePlan();
+  });
+});
+</script>
+</body>
+</html>

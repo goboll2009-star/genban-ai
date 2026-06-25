@@ -1,0 +1,3 @@
+display_name: Dedup Guard
+short_description: 5 层 B2B 客户去重防护 — 防止重复开发同一客户
+default_prompt: 检查这条线索是否与已有客户重复，防止重复联系。

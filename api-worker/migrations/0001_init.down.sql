@@ -1,0 +1,13 @@
+-- Down migration for 0001_init
+DROP TABLE IF EXISTS followup_state;
+DROP TABLE IF EXISTS customers;
+DROP TABLE IF EXISTS notifications;
+DROP TABLE IF EXISTS model_routes;
+DROP TABLE IF EXISTS llm_calls;
+DROP TABLE IF EXISTS knowledge_vectors;
+DROP TABLE IF EXISTS knowledge_docs;
+DROP TABLE IF EXISTS daily_usage;
+DROP TABLE IF EXISTS industry_library;
+DROP TABLE IF EXISTS scripts;
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS tenants;

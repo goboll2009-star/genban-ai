@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>策略优化 - Genban</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#f5f5f5; color:#1a1a1a; }
+.container { max-width:1000px; margin:0 auto; padding:20px; }
+h1 { font-size:24px; color:#075e54; margin-bottom:4px; }
+.subtitle { font-size:13px; color:#888; margin-bottom:24px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-bottom:24px; }
+.card { background:#fff; border-radius:10px; border:1px solid #e8e8e8; padding:20px; }
+.card h3 { font-size:13px; color:#888; margin-bottom:8px; }
+.card .value { font-size:28px; font-weight:700; color:#128c7e; }
+.card .sub { font-size:11px; color:#aaa; margin-top:2px; }
+.section { background:#fff; border-radius:10px; border:1px solid #e8e8e8; margin-bottom:16px; overflow:hidden; }
+.stitle { padding:14px 18px; font-size:14px; font-weight:600; border-bottom:1px solid #eee; background:#fafafa; }
+.sbody { padding:16px 18px; min-height:60px; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th { text-align:left; padding:8px 10px; color:#888; font-weight:600; border-bottom:1px solid #eee; }
+td { padding:8px 10px; border-bottom:1px solid #f5f5f5; }
+.bar { height:6px; border-radius:3px; background:#e0e0e0; overflow:hidden; }
+.bar-fill { height:100%; border-radius:3px; background:#128c7e; }
+.loading { text-align:center; padding:40px; color:#888; }
+.empty { text-align:center; padding:30px; color:#bbb; font-size:13px; }
+.status-dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:4px; }
+.dot-green { background:#4caf50; } .dot-yellow { background:#ff9800; } .dot-red { background:#f44336; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>&#x1F4CA; 策略优化中心</h1>
+  <p class="subtitle">分析话术效果，优化开发策略。基于你的实际使用数据。</p>
+
+  <div class="grid" id="statsGrid">
+    <div class="card"><h3>话术总数</h3><div class="value" id="totalScripts">-</div></div>
+    <div class="card"><h3>平均评分</h3><div class="value" id="avgRating">-</div><div class="sub">满分 5 星</div></div>
+    <div class="card"><h3>使用场景</h3><div class="value" id="sceneCount">-</div><div class="sub">不同场景类型</div></div>
+    <div class="card"><h3>覆盖国家</h3><div class="value" id="countryCount">-</div></div>
+  </div>
+
+  <div class="section">
+    <div class="stitle">&#x1F3AF; 各场景表现</div>
+    <div class="sbody"><div id="sceneBreakdown" class="loading"><div class="spinner" style="display:inline-block;width:20px;height:20px;border:2px solid #e0e0e0;border-top-color:#128c7e;border-radius:50%;animation:spin.7s linear infinite;margin-right:8px;vertical-align:middle"></div>分析中...</div></div>
+  </div>
+
+  <div class="section">
+    <div class="stitle">&#x1F30D; 国家分布</div>
+    <div class="sbody"><div id="countryBreakdown" class="empty">暂无跨国家数据</div></div>
+  </div>
+
+  <div class="section">
+    <div class="stitle">&#x1F501; 学习数据 <span id="learningMeta" style="font-size:11px;color:#888;font-weight:400">加载中...</span></div>
+    <div class="sbody" id="learningSection"><div class="loading" id="learningLoading" style="text-align:center;padding:20px;color:#888">分析中...</div></div>
+  </div>
+
+  <div class="section">
+    <div class="stitle">&#x1F4A1; 优化建议</div>
+    <div class="sbody"><div id="recommendations" class="empty">数据不足，暂无法生成建议。<br>继续使用 Genban 生成话术并评分，系统会自动分析效果。</div></div>
+  </div>
+</div>
+<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+<script>
+const API = ''; const tok = ()=>{try{return localStorage.getItem('genban_token')}catch(e){return null}};
+async function api(m,p,b){const h={'Content-Type':'application/json'};const t=tok();if(t)h['Authorization']='Bearer '+t;const r=await fetch(API+p,{method:m,headers:h,body:b?JSON.stringify(b):undefined});if(r.status===401){localStorage.removeItem('genban_token');document.querySelector('.container').innerHTML='<div style=text-align:center;padding:80px 0><h2>\u767b\u5f55\u8d85\u65f6</h2><p>\u8bf7\u5237\u65b0\u9875\u9762\u540e\u91cd\u65b0\u767b\u5f55</p></div>';throw Error('Auth')}const d=await r.json();if(!r.ok)throw Error(d.error?.message||'Err');return d}
+
+// Learning metrics
+async function loadLearning() {
+  try {
+    const d = await api('GET','/api/outcomes/stats');
+    const el = document.getElementById('learningSection');
+    const meta = document.getElementById('learningMeta');
+
+    if (d.tracked === 0) {
+      el.innerHTML = '<div class="empty">暂无追踪数据。生成话术后点击"已回复/不好用"按钮即可开始积累。</div>';
+      meta.textContent = '- 无数据';
+      return;
+    }
+
+    meta.textContent = '追踪率: ' + d.track_rate + '% | 回复率: ' + d.reply_rate + '% [' + d.tracked + '/' + d.total + ' 条]';
+
+    let html = '<table><tr><th>维度</th><th>指标</th><th>数值</th></tr>';
+    html += '<tr><td>总话术</td><td>已标记结果</td><td><span class="num">' + d.tracked + '</span>/' + d.total + ' (' + d.track_rate + '%)</td></tr>';
+    html += '<tr><td>综合回复率</td><td>有回复 / 已追踪</td><td><span class="num">' + d.reply_rate + '%</span></td></tr>';
+
+    if (d.by_outcome && d.by_outcome.length > 0) {
+      // Calculate S/A/B/C levels
+      var levels = {S:0, A:0, B:0, C:0};
+      d.by_outcome.forEach(function(o) {
+        if (o.usage_outcome === 'deal_closed') levels.S += o.n;
+        else if (o.usage_outcome === 'replied' || o.usage_outcome === 'meeting_booked') levels.A += o.n;
+        else if (o.usage_outcome === 'sent' || o.usage_outcome === 'no_response') levels.B += o.n;
+        else levels.C += o.n;
+      });
+      var untracked = (d.total || 0) - (d.tracked || 0);
+
+      html += '<tr><td>S级 真实成交</td><td><span style="color:#059669;font-weight:700">' + levels.S + '</span></td><td>实际成交的话术</td></tr>';
+      html += '<tr><td>A级 高回复</td><td><span style="color:#0284c7;font-weight:700">' + levels.A + '</span></td><td>有客户回复或约见</td></tr>';
+      html += '<tr><td>B级 普通</td><td><span style="color:#ca8a04;font-weight:700">' + levels.B + '</span></td><td>已发送但无回复</td></tr>';
+      html += '<tr><td>C级 待验证</td><td><span style="color:#dc2626;font-weight:700">' + (levels.C+untracked) + '</span></td><td>未追踪或效果差</td></tr>';
+
+      html += '<tr><td colspan="3" style="padding:6px 10px;font-size:11px;color:#888">结果明细:</td></tr>';
+      d.by_outcome.forEach(function(o, i) {
+        const labels = {replied:'已回复',sent:'已发送',no_response:'未回复',bad:'效果差',deal_closed:'已成交',meeting_booked:'已约见'};
+        html += '<tr><td></td><td>' + (labels[o.usage_outcome] || o.usage_outcome) + '</td><td><span class="num">' + o.n + '</span></td></tr>';
+      });
+    }
+
+    if (d.by_channel && d.by_channel.length > 0) {
+      html += '<tr><td rowspan="' + d.by_channel.length + '">渠道效果</td>';
+      d.by_channel.forEach(function(c, i) {
+        if (i > 0) html += '<tr>';
+        html += '<td>' + c.channel + '</td><td><span class="num">' + c.n + '</span></td></tr>';
+      });
+    }
+
+    html += '</table>';
+
+    if (d.reply_rate > 0) {
+      if (d.reply_rate < 10) html += '<div style="margin-top:12px;padding:8px 12px;background:#fef2f2;border-radius:6px;font-size:12px;color:#dc2626">&#x26A0; 回复率较低，建议检查话术质量或目标客户匹配度</div>';
+      else if (d.reply_rate >= 20) html += '<div style="margin-top:12px;padding:8px 12px;background:#f0fdf4;border-radius:6px;font-size:12px;color:#16a34a">&#x2705; 回复率良好，持续追踪以积累更多数据</div>';
+    }
+    el.innerHTML = html;
+  } catch(e) {
+    document.getElementById('learningSection').innerHTML = '<div class="empty">加载失败</div>';
+  }
+}
+
+async function load(){
+  try{
+    const scripts = await api('GET','/api/scripts/history?page_size=200');
+    const list = scripts.data || [];
+    document.getElementById('totalScripts').textContent = list.length;
+    if(list.length===0){
+      document.getElementById('sceneBreakdown').innerHTML = '<div class="empty">暂无数据，开始生成话术后自动分析。</div>';
+      return;
+    }
+
+    const scenes = {}; const channels = {}; const countries = {}; let totalRating=0; let rated=0;
+    list.forEach(s=>{
+      const sc = s.scene||'other'; scenes[sc]=(scenes[sc]||0)+1;
+      const ch = s.channel||'email'; channels[ch]=(channels[ch]||0)+1;
+      const co = s.country||''; if(co) countries[co]=(countries[co]||0)+1;
+      if(s.rating){totalRating+=s.rating; rated++;}
+    });
+
+    document.getElementById('avgRating').textContent = rated ? (totalRating/rated).toFixed(1) : '-';
+    document.getElementById('sceneCount').textContent = Object.keys(scenes).length;
+    document.getElementById('countryCount').textContent = Object.keys(countries).length||'0';
+
+    // Scene breakdown
+    const sceneLabels={icebreaking:'破冰',followup:'跟进',quotation:'报价',objection:'异议',closing:'成交',other:'通用'};
+    const maxSc = Math.max(...Object.values(scenes),1);
+    const sb = document.getElementById('sceneBreakdown');
+    sb.innerHTML = '<table><tr><th>场景</th><th>数量</th><th>占比</th></tr>'+
+      Object.entries(scenes).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${sceneLabels[k]||k}</td><td>${v}</td><td><div class="bar"><div class="bar-fill" style="width:${v/maxSc*100}%"></div></div></td></tr>`).join('')+
+      '</table>';
+
+    // Country breakdown
+    if(Object.keys(countries).length){
+      const maxCo = Math.max(...Object.values(countries),1);
+      const cb = document.getElementById('countryBreakdown');
+      cb.innerHTML = '<table><tr><th>国家</th><th>话术数</th><th>占比</th></tr>'+
+        Object.entries(countries).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td><td><div class="bar"><div class="bar-fill" style="width:${v/maxCo*100}%"></div></div></td></tr>`).join('')+
+        '</table>';
+    }
+
+    // Recommendations
+    const recs = [];
+    if(!scenes.followup && !scenes.closing) recs.push('跟进和成交场景话术较少，建议在 Sales Copilot 中选择对应场景生成。');
+    if(Object.keys(countries).length<3) recs.push('目标市场覆盖较窄，尝试为不同国家客户定制话术，提升覆盖率。');
+    const topScene = Object.entries(scenes).sort((a,b)=>b[1]-a[1])[0];
+    if(topScene && scenes[topScene[0]]>list.length*0.5) recs.push(`当前 "${sceneLabels[topScene[0]]||topScene[0]}" 话术占比过高，建议平衡各场景分布。`);
+
+    if(recs.length){
+      const rEl = document.getElementById('recommendations');
+      rEl.innerHTML = recs.map(r=>`<div style="padding:8px 12px;margin-bottom:8px;background:#f0fdf4;border-radius:6px;font-size:13px;color:#065f46">&#x1F4A1; ${r}</div>`).join('');
+    }
+  }catch(e){
+    document.getElementById('sceneBreakdown').innerHTML = '<div class="empty">加载失败：'+e.message+'</div>';
+  }
+}
+document.addEventListener('DOMContentLoaded',()=>{if(tok()){load();loadLearning()}else document.querySelector('.container').innerHTML='<div style="text-align:center;padding:80px 0"><h2>请先登录</h2></div>'});
+</script>
+</body>
+</html>

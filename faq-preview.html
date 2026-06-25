@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Sales Assistant — 10 Languages, Instant Replies</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1a1a2e; background: #fff; -webkit-font-smoothing: antialiased; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  .lang-bar { text-align: right; padding: 8px 20px; background: #f8f9fa; border-bottom: 1px solid #eee; }
+  .lang-bar select { padding: 4px 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 12px; cursor: pointer; }
+
+  .hero { text-align: center; padding: 80px 20px 60px; background: linear-gradient(135deg, #075e54 0%, #128c7e 50%, #25d366 100%); color: #fff; }
+  .hero h1 { font-size: 42px; font-weight: 800; margin-bottom: 16px; letter-spacing: -1px; }
+  .hero p { font-size: 18px; opacity: .9; max-width: 500px; margin: 0 auto 32px; line-height: 1.6; }
+  .hero .cta { display: inline-block; padding: 14px 40px; background: #fff; color: #075e54; font-size: 17px; font-weight: 700; border-radius: 8px; text-decoration: none; box-shadow: 0 4px 20px rgba(0,0,0,.2); transition: all .2s; }
+  .hero .cta:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(0,0,0,.3); }
+  .hero .sub { margin-top: 16px; font-size: 13px; opacity: .7; }
+
+  .features { padding: 64px 0; }
+  .features h2 { text-align: center; font-size: 28px; margin-bottom: 40px; }
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .feat-card { padding: 28px 24px; border-radius: 12px; background: #f8f9fa; border: 1px solid #eee; text-align: center; }
+  .feat-card .icon { font-size: 36px; margin-bottom: 12px; }
+  .feat-card h3 { font-size: 17px; margin-bottom: 8px; }
+  .feat-card p { font-size: 14px; color: #666; line-height: 1.6; }
+
+  .demo { padding: 40px 0 64px; text-align: center; background: #f5f7fa; }
+  .demo h2 { font-size: 28px; margin-bottom: 12px; }
+  .demo p { color: #666; margin-bottom: 24px; }
+  .demo .cta { display: inline-block; margin-top: 28px; padding: 14px 40px; background: #128c7e; color: #fff; font-size: 17px; font-weight: 700; border-radius: 8px; text-decoration: none; }
+
+  .pricing { padding: 64px 0; text-align: center; }
+  .pricing h2 { font-size: 28px; margin-bottom: 40px; }
+  .pricing-grid { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+  .plan { flex: 1; min-width: 260px; max-width: 340px; padding: 32px 24px; border-radius: 12px; border: 2px solid #eee; text-align: center; }
+  .plan.featured { border-color: #128c7e; box-shadow: 0 4px 24px rgba(18,140,126,.15); }
+  .plan h3 { font-size: 19px; margin-bottom: 8px; }
+  .plan .price { font-size: 36px; font-weight: 800; color: #128c7e; margin-bottom: 4px; }
+  .plan .price span { font-size: 16px; color: #999; font-weight: 400; }
+  .plan ul { list-style: none; margin: 20px 0; }
+  .plan li { padding: 6px 0; font-size: 14px; color: #555; }
+  .plan .btn { display: inline-block; padding: 12px 32px; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 15px; }
+  .plan .btn-primary { background: #128c7e; color: #fff; }
+  .plan .btn-outline { border: 2px solid #128c7e; color: #128c7e; }
+
+  /* ===== FAQ Section ===== */
+  .faq { padding: 64px 0; background: #f5f7fa; }
+  .faq h2 { text-align: center; font-size: 28px; margin-bottom: 40px; }
+  .faq-list { max-width: 720px; margin: 0 auto; }
+  .faq-item { border-bottom: 1px solid #e0e4e8; }
+  .faq-item:first-child { border-top: 1px solid #e0e4e8; }
+
+  .faq-item summary {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 0; cursor: pointer; list-style: none;
+    font-size: 15px; font-weight: 600; color: #1a1a2e;
+    user-select: none; transition: color .15s;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary:hover { color: #128c7e; }
+
+  .faq-item summary::after {
+    content: "+"; font-size: 18px; font-weight: 400; color: #999;
+    margin-left: 12px; flex-shrink: 0; transition: transform .2s, color .2s;
+  }
+  .faq-item[open] summary { color: #128c7e; }
+  .faq-item[open] summary::after { content: "−"; color: #128c7e; }
+
+  .faq-item .answer {
+    padding: 0 0 20px 0;
+    font-size: 14px; color: #666; line-height: 1.8;
+  }
+
+  .footer { text-align: center; padding: 32px 0; color: #999; font-size: 13px; border-top: 1px solid #eee; }
+
+  [dir="rtl"] .lang-bar { text-align: left; }
+
+  /* ===== Mobile ===== */
+  @media (max-width: 600px) {
+    .lang-bar { padding: 6px 12px; }
+    .lang-bar select { padding: 8px 12px; font-size: 14px; min-height: 40px; }
+
+    .hero { padding: 48px 20px 36px; }
+    .hero h1 { font-size: 26px; }
+    .hero p { font-size: 15px; max-width: 300px; margin-bottom: 24px; }
+    .hero .cta { padding: 14px 36px; font-size: 16px; }
+    .hero .sub { margin-top: 12px; }
+
+    .features { padding: 48px 0; }
+    .features h2 { font-size: 22px; margin-bottom: 28px; }
+    .features-grid { grid-template-columns: 1fr; gap: 16px; }
+    .feat-card { padding: 24px 20px; }
+
+    .demo { padding: 36px 0 48px; }
+    .demo h2 { font-size: 22px; }
+    .demo .cta { padding: 14px 36px; font-size: 16px; }
+
+    .pricing { padding: 48px 0; }
+    .pricing h2 { font-size: 22px; margin-bottom: 28px; }
+    .plan { padding: 24px 20px; }
+    .plan .price { font-size: 28px; }
+
+    .faq { padding: 48px 0; }
+    .faq h2 { font-size: 22px; margin-bottom: 28px; }
+    .faq-item summary { font-size: 14px; line-height: 1.5; padding: 16px 0; }
+    .faq-item .answer { font-size: 13px; }
+
+    .footer { padding: 24px 0; font-size: 12px; }
+  }
+</style>
+
+<meta name="description" content="Genban AI 外贸跟单助手。10 种语言秒级回复。免费试用，无需注册。">
+<meta name="keywords" content="AI外贸,外贸跟单,AI销售助手">
+<link rel="canonical" href="https://genban.ai/">
+<meta property="og:title" content="AI 外贸跟单助手 Genban">
+<meta property="og:description" content="10 种语言秒级回复">
+<meta property="og:url" content="https://genban.ai/">
+<meta property="og:site_name" content="Genban">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Genban","url":"https://genban.ai","contactPoint":{"@type":"ContactPoint","url":"https://genban.ai/contact"}}</script>
+<style>.pricing-grid{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:14px!important}.plan{min-width:0!important;max-width:none!important;padding:24px 14px!important}.plan h3{font-size:16px!important}.plan .price{font-size:26px!important}@media(max-width:900px){.pricing-grid{grid-template-columns:1fr 1fr!important}}@media(max-width:500px){.pricing-grid{grid-template-columns:1fr!important}.plan{padding:20px 16px!important}}</style>
+</head>
+<body>
+
+<div class="lang-bar">
+  <select id="langSelect" onchange="setLang(this.value)">
+    <option value="zh">🇨🇳 中文</option>
+    <option value="en">🇺🇸 English</option>
+    <option value="es">🇪🇸 Español</option>
+    <option value="fr">🇫🇷 Français</option>
+    <option value="ar">🇸🇦 العربية</option>
+    <option value="ru">🇷🇺 Русский</option>
+    <option value="pt">🇵🇹 Português</option>
+    <option value="de">🇩🇪 Deutsch</option>
+    <option value="ja">🇯🇵 日本語</option>
+    <option value="ko">🇰🇷 한국어</option>
+  </select>
+</div>
+
+<section class="hero">
+  <h1 data-i18n="hero_title">AI 外贸跟单助手</h1>
+  <p data-i18n="hero_desc">客户消息贴进来，10 种语言秒回。<br>不用再花时间写英文邮件。</p>
+  <a href="/app" class="cta" data-i18n="cta_trial">🚀 免费试用</a>
+  <a href="/login" style="display:inline-block;margin-top:20px;font-size:13px;color:rgba(255,255,255,.6);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:1px" data-i18n="hero_login">已有账号？登录</a>
+  <div class="sub" data-i18n="hero_sub">无需注册 · 打开即用 · 支持 10 种语言</div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <h2 data-i18n="features_title">为什么外贸业务员都在用</h2>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="icon">🌐</div>
+        <h3 data-i18n="feat1_title">10 种语言</h3>
+        <p data-i18n="feat1_desc">客户发中文回中文，发西班牙语回西班牙语。覆盖英语、阿拉伯语、俄语、日语等主流外贸语种。</p>
+      </div>
+      <div class="feat-card">
+        <div class="icon">⚡</div>
+        <h3 data-i18n="feat2_title">秒级生成</h3>
+        <p data-i18n="feat2_desc">粘贴客户消息，一键生成专业回复。报价、样品、交期、OEM 谈判全覆盖。</p>
+      </div>
+      <div class="feat-card">
+        <div class="icon">📚</div>
+        <h3 data-i18n="feat3_title">话术积累</h3>
+        <p data-i18n="feat3_desc">每条回复自动存入话术库，用得越多越智能。3 人团队共享，新人上手 0 成本。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="demo">
+  <div class="container">
+    <h2 data-i18n="demo_title">打开即用，试试看</h2>
+    <p data-i18n="demo_desc">输入你的产品关键词，工具自动适配行业场景</p>
+    <a href="/app" class="cta" data-i18n="demo_cta">🚀 立即体验</a>
+  </div>
+</section>
+
+<section class="pricing">
+  <div class="container">
+    <h2 data-i18n="pricing_title">定价方案</h2>
+    <div class="pricing-grid">      <div class="plan">
+        <h3>免费版</h3>
+        <div class="price">¥0</div>
+        <p style="font-size:13px;color:#666;margin:6px 0">1-2 人</p>
+        <p style="font-size:12px;color:#999;margin:2px 0 14px">SOHO / 个体户</p>
+        <p style="font-size:12px;color:#128c7e;margin-bottom:16px">英语不好也能回</p>
+        <a href="/app" class="btn btn-outline">免费试用</a>
+      </div>
+      <div class="plan featured">
+        <h3>基础版</h3>
+        <div class="price">¥199<span>/月</span></div>
+        <p style="font-size:13px;color:#666;margin:6px 0">5-15 人</p>
+        <p style="font-size:12px;color:#999;margin:2px 0 14px">小型外贸公司</p>
+        <p style="font-size:12px;color:#128c7e;margin-bottom:16px">话术库团队共享</p>
+        <a href="/app" class="btn btn-primary">免费试用 7 天</a>
+      </div>
+      <div class="plan">
+        <h3>专业版</h3>
+        <div class="price">¥599<span>/月</span></div>
+        <p style="font-size:13px;color:#666;margin:6px 0">20-50 人</p>
+        <p style="font-size:12px;color:#999;margin:2px 0 14px">中型工贸一体</p>
+        <p style="font-size:12px;color:#128c7e;margin-bottom:16px">API + 私有部署</p>
+        <a href="/app" class="btn btn-primary">免费试用 7 天</a>
+      </div>
+      <div class="plan">
+        <h3>企业版</h3>
+        <div class="price" style="font-size:22px">联系销售</div>
+        <p style="font-size:13px;color:#666;margin:6px 0">50+ 人</p>
+        <p style="font-size:12px;color:#999;margin:2px 0 14px">大型外贸集团</p>
+        <p style="font-size:12px;color:#128c7e;margin-bottom:16px">SSO · SLA · 定制模型</p>
+        <a href="/contact" class="btn btn-outline">联系我们</a>
+      </div></div>
+  </div>
+</section>
+
+<!-- ===== FAQ 新增区域 ===== -->
+<section class="faq">
+  <div class="container">
+    <h2 data-i18n="faq_title">常见问题</h2>
+    <div class="faq-list">
+
+      <details class="faq-item">
+        <summary data-i18n="faq1_q">Genban 跟直接用 ChatGPT 有什么区别？</summary>
+        <div class="answer" data-i18n="faq1_a">Genban 为外贸跟单场景深度定制，内置电子元器件、五金、纺织等行业的专业术语和报价话术。不需要写提示词——粘贴客户消息，3 秒生成专业回复。每一条回复自动存入团队共享的话术库，保证对外沟通风格一致。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary data-i18n="faq2_q">支持哪些语言？</summary>
+        <div class="answer" data-i18n="faq2_a">覆盖 10 种外贸主流语言：中文、英语、西班牙语、法语、阿拉伯语、俄语、葡萄牙语、德语、日语、韩语。客户用什么语言发消息，Genban 就用什么语言回复。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary data-i18n="faq3_q">客户数据安全吗？</summary>
+        <div class="answer" data-i18n="faq3_a">所有消息加密传输。企业版支持专属服务器部署，数据完全隔离。我们承诺：不会将你的客户信息用于 AI 训练，不会分析或转售客户数据。你可以随时导出或删除自己的数据。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary data-i18n="faq4_q">免费版有什么限制？需要绑定信用卡吗？</summary>
+        <div class="answer" data-i18n="faq4_a">免费版无需绑定信用卡，1 人使用，10 种语言全部可用，基础话术库功能完备。适合个人 SOHO 外贸创业者。需要团队共享话术库、多账号管理等高级功能，基础版 ¥199/月起。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary data-i18n="faq5_q">团队怎么协作？</summary>
+        <div class="answer" data-i18n="faq5_a">基础版及以上支持团队协作。A 回复过的客户话术，B 也能参考调用。新人入职不需要单独培训——话术库里沉淀了团队的最佳回复，直接复用。管理员可查看团队使用统计和回复量。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary data-i18n="faq6_q">怎么开始使用？</summary>
+        <div class="answer" data-i18n="faq6_a">点击"免费试用"进入体验页面，无需注册。输入你的产品关键词（如"LED灯带"），系统自动适配行业场景。粘贴一条客户消息试试——3 秒出结果。满意后再注册，整个过程不超过 1 分钟。</div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container" data-i18n="footer">© 2026 Genban.ai · AI 外贸跟单助手 · 让每一封回复都专业</div>
+</footer>
+
+<script>
+const LANG_KEY = 'landing_lang';
+
+const T = {
+zh: {
+  hero_title:"AI 外贸跟单助手", hero_desc:"客户消息贴进来，10 种语言秒回。<br>不用再花时间写英文邮件。",
+  cta_trial:"🚀 免费试用", hero_login:"已有账号？登录", hero_sub:"无需注册 · 打开即用 · 支持 10 种语言",
+  features_title:"为什么外贸业务员都在用",
+  feat1_title:"10 种语言", feat1_desc:"客户发中文回中文，发西班牙语回西班牙语。覆盖英语、阿拉伯语、俄语、日语等主流外贸语种。",
+  feat2_title:"秒级生成", feat2_desc:"粘贴客户消息，一键生成专业回复。报价、样品、交期、OEM 谈判全覆盖。",
+  feat3_title:"话术积累", feat3_desc:"每条回复自动存入话术库，用得越多越智能。3 人团队共享，新人上手 0 成本。",
+  demo_title:"打开即用，试试看", demo_desc:"输入你的产品关键词，工具自动适配行业场景", demo_cta:"🚀 立即体验",
+  pricing_title:"定价方案",
+  faq_title:"常见问题",
+  faq1_q:"Genban 跟直接用 ChatGPT 有什么区别？",
+  faq1_a:"Genban 为外贸跟单场景深度定制，内置电子元器件、五金、纺织等行业的专业术语和报价话术。不需要写提示词——粘贴客户消息，3 秒生成专业回复。每一条回复自动存入团队共享的话术库，保证对外沟通风格一致。",
+  faq2_q:"支持哪些语言？",
+  faq2_a:"覆盖 10 种外贸主流语言：中文、英语、西班牙语、法语、阿拉伯语、俄语、葡萄牙语、德语、日语、韩语。客户用什么语言发消息，Genban 就用什么语言回复。",
+  faq3_q:"客户数据安全吗？",
+  faq3_a:"所有消息加密传输。企业版支持专属服务器部署，数据完全隔离。我们承诺：不会将你的客户信息用于 AI 训练，不会分析或转售客户数据。你可以随时导出或删除自己的数据。",
+  faq4_q:"免费版有什么限制？需要绑定信用卡吗？",
+  faq4_a:"免费版无需绑定信用卡，1 人使用，10 种语言全部可用，基础话术库功能完备。适合个人 SOHO 外贸创业者。需要团队共享话术库、多账号管理等高级功能，基础版 ¥199/月起。",
+  faq5_q:"团队怎么协作？",
+  faq5_a:"基础版及以上支持团队协作。A 回复过的客户话术，B 也能参考调用。新人入职不需要单独培训——话术库里沉淀了团队的最佳回复，直接复用。管理员可查看团队使用统计和回复量。",
+  faq6_q:"怎么开始使用？",
+  faq6_a:"点击"免费试用"进入体验页面，无需注册。输入你的产品关键词（如"LED灯带"），系统自动适配行业场景。粘贴一条客户消息试试——3 秒出结果。满意后再注册，整个过程不超过 1 分钟。",
+  footer:"© 2026 Genban.ai · AI 外贸跟单助手 · 让每一封回复都专业"
+},
+en: {
+  hero_title:"AI Sales Assistant", hero_desc:"Paste customer messages, get instant replies in 10 languages.<br>No more time wasted writing emails.",
+  cta_trial:"🚀 Try Free", hero_login:"Already have an account? Log in", hero_sub:"No registration · Open & use · 10 languages",
+  features_title:"Why Traders Love It",
+  feat1_title:"10 Languages", feat1_desc:"Customer writes Chinese → reply in Chinese. Spanish → Spanish. Covers English, Arabic, Russian, Japanese & more.",
+  feat2_title:"Instant Generation", feat2_desc:"Paste a message, one click generates a professional reply. Quotes, samples, lead time, OEM — all covered.",
+  feat3_title:"Script Library", feat3_desc:"Every reply auto-saves to your library. The more you use, the smarter it gets. 3-person team sharing, zero onboarding.",
+  demo_title:"Try It Now", demo_desc:"Enter your product keywords, the tool adapts to your industry", demo_cta:"🚀 Get Started",
+  pricing_title:"Pricing",
+  faq_title:"FAQ",
+  faq1_q:"How is Genban different from ChatGPT?",
+  faq1_a:"Genban is purpose-built for foreign trade follow-ups, with built-in industry terminology for electronics, hardware, textiles, and more. No prompt engineering needed — paste a customer message and get a professional reply in 3 seconds. Every reply is auto-saved to your team's shared script library for consistent communication.",
+  faq2_q:"Which languages are supported?",
+  faq2_a:"10 major trade languages: Chinese, English, Spanish, French, Arabic, Russian, Portuguese, German, Japanese, and Korean. Genban replies in whatever language your customer uses.",
+  faq3_q:"Is my customer data safe?",
+  faq3_a:"All messages are encrypted in transit. Enterprise plan supports dedicated server deployment with full data isolation. We will never use your customer data for AI training, analytics, or resale. You can export or delete your data at any time.",
+  faq4_q:"What are the free plan limits? Do I need a credit card?",
+  faq4_a:"No credit card required. The free plan includes 1 user, all 10 languages, and full access to the basic script library — perfect for solo SOHO traders. For team script sharing and multi-account management, the Basic plan starts at ¥199/month.",
+  faq5_q:"How does team collaboration work?",
+  faq5_a:"Basic plan and above support team sharing. Replies saved by one team member can be referenced by others. New hires need zero training — they can reuse the team's best reply templates from day one. Admins get team-wide usage stats and reply volume dashboards.",
+  faq6_q:"How do I get started?",
+  faq6_a:"Click 'Try Free' to enter the demo — no registration needed. Enter your product keyword (e.g. 'LED strips') and the tool auto-adapts. Paste a customer message and see the result in 3 seconds. Sign up later when you're ready — registration takes under a minute.",
+  footer:"© 2026 Genban.ai · AI Sales Assistant · Professional replies, every time"
+},
+es: {
+  hero_title:"Asistente de Ventas IA", hero_desc:"Pegue mensajes de clientes, reciba respuestas instantáneas en 10 idiomas.<br>No pierda más tiempo escribiendo correos.",
+  cta_trial:"🚀 Prueba Gratis", hero_login:"¿Ya tienes cuenta? Inicia sesión", hero_sub:"Sin registro · Abrir y usar · 10 idiomas",
+  features_title:"Por qué los comerciantes lo aman",
+  feat1_title:"10 Idiomas", feat1_desc:"Cliente escribe en chino → respuesta en chino. Español → español. Cubre inglés, árabe, ruso, japonés y más.",
+  feat2_title:"Generación Instantánea", feat2_desc:"Pegue un mensaje, un clic genera una respuesta profesional. Cotizaciones, muestras, plazos, OEM — todo cubierto.",
+  feat3_title:"Biblioteca de Guiones", feat3_desc:"Cada respuesta se guarda automáticamente. Cuanto más usa, más inteligente se vuelve. Equipo de 3 personas.",
+  demo_title:"Pruébelo Ahora", demo_desc:"Ingrese sus palabras clave, la herramienta se adapta", demo_cta:"🚀 Comenzar",
+  pricing_title:"Precios",
+  faq_title:"Preguntas Frecuentes",
+  faq1_q:"¿En qué se diferencia Genban de ChatGPT?",
+  faq1_a:"Genban está diseñado específicamente para el seguimiento de comercio exterior, con terminología industrial incorporada. No necesita escribir prompts — pegue un mensaje y obtenga una respuesta profesional en 3 segundos. Cada respuesta se guarda en la biblioteca compartida del equipo.",
+  faq2_q:"¿Qué idiomas son compatibles?",
+  faq2_a:"10 idiomas comerciales principales: chino, inglés, español, francés, árabe, ruso, portugués, alemán, japonés y coreano. Genban responde en el idioma que use su cliente.",
+  faq3_q:"¿Están seguros mis datos de clientes?",
+  faq3_a:"Todos los mensajes se transmiten encriptados. El plan Enterprise admite servidores dedicados con aislamiento total de datos. Nunca usaremos sus datos para entrenar IA ni los venderemos. Puede exportar o eliminar sus datos en cualquier momento.",
+  faq4_q:"¿Límites del plan gratuito? ¿Necesito tarjeta de crédito?",
+  faq4_a:"Sin tarjeta de crédito. El plan gratuito incluye 1 usuario, los 10 idiomas y la biblioteca básica completa. Para compartir en equipo, el plan Básico desde ¥199/mes.",
+  faq5_q:"¿Cómo funciona la colaboración en equipo?",
+  faq5_a:"El plan Básico y superiores admiten uso compartido en equipo. Los nuevos empleados pueden reutilizar las mejores plantillas desde el primer día. Los administradores acceden a estadísticas de uso del equipo.",
+  faq6_q:"¿Cómo empiezo?",
+  faq6_a:"Haga clic en 'Prueba Gratis' para entrar a la demo. Ingrese su palabra clave de producto y pegue un mensaje — vea el resultado en 3 segundos. Regístrese después, toma menos de un minuto.",
+  footer:"© 2026 Genban.ai · Asistente IA · Respuestas profesionales siempre"
+},
+fr: {
+  hero_title:"Assistant Commercial IA", hero_desc:"Collez les messages clients, obtenez des réponses en 10 langues.<br>Ne perdez plus de temps à écrire des emails.",
+  cta_trial:"🚀 Essai Gratuit", hero_login:"Déjà un compte ? Connectez-vous", hero_sub:"Sans inscription · Ouvrir et utiliser · 10 langues",
+  features_title:"Pourquoi les commerçants l'adorent",
+  feat1_title:"10 Langues", feat1_desc:"Client écrit en chinois → réponse en chinois. Espagnol → espagnol. Couvre anglais, arabe, russe, japonais et plus.",
+  feat2_title:"Génération Instantanée", feat2_desc:"Collez un message, un clic génère une réponse pro. Devis, échantillons, délais, OEM — tout couvert.",
+  feat3_title:"Bibliothèque de Scripts", feat3_desc:"Chaque réponse est sauvegardée. Plus vous utilisez, plus c'est intelligent. Équipe de 3 personnes.",
+  demo_title:"Essayez Maintenant", demo_desc:"Entrez vos mots-clés, l'outil s'adapte", demo_cta:"🚀 Commencer",
+  pricing_title:"Tarifs",
+  faq_title:"Questions Fréquentes",
+  faq1_q:"Quelle différence avec ChatGPT ?",
+  faq1_a:"Genban est conçu pour le commerce international, avec terminologie sectorielle intégrée. Pas besoin d'écrire des prompts — collez un message et obtenez une réponse pro en 3 secondes. Chaque réponse est sauvegardée dans la bibliothèque d'équipe.",
+  faq2_q:"Quelles langues sont supportées ?",
+  faq2_a:"10 langues commerciales : chinois, anglais, espagnol, français, arabe, russe, portugais, allemand, japonais et coréen. Genban répond dans la langue de votre client.",
+  faq3_q:"Mes données clients sont-elles sécurisées ?",
+  faq3_a:"Tous les messages sont chiffrés en transit. Le plan Enterprise offre des serveurs dédiés avec isolation complète. Nous n'utilisons jamais vos données pour l'entraînement IA. Exportez ou supprimez vos données à tout moment.",
+  faq4_q:"Limites du plan gratuit ? Carte bancaire requise ?",
+  faq4_a:"Aucune carte requise. Le plan gratuit inclut 1 utilisateur, les 10 langues et la bibliothèque de base. Pour le partage d'équipe, le plan Basique à partir de ¥199/mois.",
+  faq5_q:"Comment fonctionne la collaboration d'équipe ?",
+  faq5_a:"Le plan Basique et supérieurs prennent en charge le partage d'équipe. Les nouveaux employés réutilisent les meilleurs modèles dès le premier jour. Les administrateurs voient les statistiques d'utilisation.",
+  faq6_q:"Comment commencer ?",
+  faq6_a:"Cliquez sur 'Essai Gratuit' pour entrer dans la démo. Saisissez votre mot-clé produit et collez un message — résultat en 3 secondes. Inscrivez-vous plus tard, cela prend moins d'une minute.",
+  footer:"© 2026 Genban.ai · Assistant IA · Des réponses pros à chaque fois"
+},
+ar: {
+  hero_title:"مساعد مبيعات ذكي", hero_desc:"الصق رسائل العملاء واحصل على ردود فورية بـ 10 لغات.<br>لا مزيد من الوقت الضائع في كتابة الرسائل.",
+  cta_trial:"🚀 جرب مجاناً", hero_login:"لديك حساب؟ سجل الدخول", hero_sub:"بدون تسجيل · افتح واستخدم · 10 لغات",
+  features_title:"لماذا يحبه التجار",
+  feat1_title:"10 لغات", feat1_desc:"العميل يكتب بالصينية → رد بالصينية. بالإسبانية → رد بالإسبانية. الإنجليزية والعربية والروسية واليابانية والمزيد.",
+  feat2_title:"إنشاء فوري", feat2_desc:"الصق الرسالة، نقرة واحدة تنشئ رداً احترافياً. عروض الأسعار، العينات، مواعيد التسليم، OEM — كل شيء مغطى.",
+  feat3_title:"مكتبة النصوص", feat3_desc:"كل رد يُحفظ تلقائياً. كلما استخدمت أكثر، أصبح أكثر ذكاءً. مشاركة فريق من 3 أشخاص.",
+  demo_title:"جرب الآن", demo_desc:"أدخل كلمات منتجك، الأداة تتكيف", demo_cta:"🚀 ابدأ",
+  pricing_title:"الأسعار",
+  faq_title:"الأسئلة الشائعة",
+  faq1_q:"ما الفرق بين Genban و ChatGPT؟",
+  faq1_a:"Genban مصمم خصيصاً لمتابعة التجارة الخارجية، مع مصطلحات صناعية مدمجة. لا تحتاج لكتابة أوامر — الصق رسالة واحصل على رد احترافي في 3 ثوانٍ. كل رد يُحفظ في مكتبة الفريق المشتركة.",
+  faq2_q:"ما اللغات المدعومة؟",
+  faq2_a:"10 لغات تجارية رئيسية: الصينية، الإنجليزية، الإسبانية، الفرنسية، العربية، الروسية، البرتغالية، الألمانية، اليابانية، والكورية. Genban يرد بنفس لغة عميلك.",
+  faq3_q:"هل بيانات عملائي آمنة؟",
+  faq3_a:"جميع الرسائل مشفرة أثناء النقل. خطة المؤسسات تدعم خوادم مخصصة مع عزل كامل للبيانات. لن نستخدم بياناتك لتدريب الذكاء الاصطناعي أبداً. يمكنك تصدير أو حذف بياناتك في أي وقت.",
+  faq4_q:"حدود الخطة المجانية؟ هل أحتاج بطاقة ائتمان؟",
+  faq4_a:"لا حاجة لبطاقة ائتمان. الخطة المجانية تشمل مستخدم واحد، كل اللغات العشر، والمكتبة الأساسية. للمشاركة الجماعية، الخطة الأساسية من ¥199/شهر.",
+  faq5_q:"كيف يعمل التعاون الجماعي؟",
+  faq5_a:"الخطة الأساسية وما فوق تدعم المشاركة الجماعية. الموظفون الجدد يعيدون استخدام أفضل القوالب من اليوم الأول. المدراء يرون إحصائيات استخدام الفريق.",
+  faq6_q:"كيف أبدأ؟",
+  faq6_a:"انقر على 'جرب مجاناً' للدخول إلى العرض التجريبي. أدخل كلمة منتجك والصق رسالة — شاهد النتيجة في 3 ثوانٍ. سجّل لاحقاً، يستغرق أقل من دقيقة.",
+  footer:"© 2026 Genban.ai · مساعد مبيعات ذكي · ردود احترافية دائماً"
+},
+ru: {
+  hero_title:"AI Ассистент Продаж", hero_desc:"Вставьте сообщение клиента — получите ответ на 10 языках.<br>Больше не тратьте время на письма.",
+  cta_trial:"🚀 Попробовать", hero_login:"Уже есть аккаунт? Войти", hero_sub:"Без регистрации · Открыть и использовать · 10 языков",
+  features_title:"Почему трейдеры выбирают нас",
+  feat1_title:"10 Языков", feat1_desc:"Клиент пишет на китайском → ответ на китайском. На испанском → на испанском. Английский, арабский, русский, японский и др.",
+  feat2_title:"Мгновенная Генерация", feat2_desc:"Вставьте сообщение — один клик создаст профессиональный ответ. Цены, образцы, сроки, OEM — всё охвачено.",
+  feat3_title:"Библиотека Скриптов", feat3_desc:"Каждый ответ сохраняется. Чем больше используете, тем умнее. Команда из 3 человек.",
+  demo_title:"Попробуйте Сейчас", demo_desc:"Введите ключевые слова продукта", demo_cta:"🚀 Начать",
+  pricing_title:"Цены",
+  faq_title:"Часто Задаваемые Вопросы",
+  faq1_q:"Чем Genban отличается от ChatGPT?",
+  faq1_a:"Genban создан специально для внешней торговли, со встроенной отраслевой терминологией. Не нужно писать промпты — вставьте сообщение и получите ответ за 3 секунды. Каждый ответ сохраняется в общей библиотеке команды.",
+  faq2_q:"Какие языки поддерживаются?",
+  faq2_a:"10 основных торговых языков: китайский, английский, испанский, французский, арабский, русский, португальский, немецкий, японский и корейский. Genban отвечает на языке вашего клиента.",
+  faq3_q:"Мои данные в безопасности?",
+  faq3_a:"Все сообщения шифруются при передаче. План Enterprise поддерживает выделенные серверы с полной изоляцией. Мы никогда не используем ваши данные для обучения ИИ. Экспортируйте или удалите данные в любое время.",
+  faq4_q:"Ограничения бесплатного плана? Нужна ли карта?",
+  faq4_a:"Карта не требуется. Бесплатный план: 1 пользователь, все 10 языков, полная базовая библиотека. Для командной работы — Базовый план от ¥199/мес.",
+  faq5_q:"Как работает командная работа?",
+  faq5_a:"Базовый план и выше поддерживают командный доступ. Новые сотрудники используют лучшие шаблоны с первого дня. Администраторы видят статистику использования команды.",
+  faq6_q:"Как начать?",
+  faq6_a:"Нажмите 'Попробовать' для входа в демо. Введите ключевое слово продукта и вставьте сообщение — результат за 3 секунды. Зарегистрируйтесь позже, это займёт меньше минуты.",
+  footer:"© 2026 Genban.ai · AI Ассистент · Профессиональные ответы всегда"
+},
+pt: {
+  hero_title:"Assistente de Vendas IA", hero_desc:"Cole mensagens de clientes, receba respostas em 10 idiomas.<br>Não perca mais tempo escrevendo e-mails.",
+  cta_trial:"🚀 Teste Grátis", hero_login:"Já tem conta? Entrar", hero_sub:"Sem registro · Abrir e usar · 10 idiomas",
+  features_title:"Por que os comerciantes adoram",
+  feat1_title:"10 Idiomas", feat1_desc:"Cliente escreve em chinês → resposta em chinês. Espanhol → espanhol. Inglês, árabe, russo, japonês e mais.",
+  feat2_title:"Geração Instantânea", feat2_desc:"Cole uma mensagem, um clique gera uma resposta profissional. Cotações, amostras, prazos, OEM — tudo coberto.",
+  feat3_title:"Biblioteca de Scripts", feat3_desc:"Cada resposta é salva automaticamente. Quanto mais usa, mais inteligente fica. Equipe de 3 pessoas.",
+  demo_title:"Experimente Agora", demo_desc:"Digite suas palavras-chave", demo_cta:"🚀 Começar",
+  pricing_title:"Preços",
+  faq_title:"Perguntas Frequentes",
+  faq1_q:"Qual a diferença entre o Genban e o ChatGPT?",
+  faq1_a:"O Genban é feito para acompanhamento de comércio exterior, com terminologia industrial integrada. Sem necessidade de prompts — cole uma mensagem e obtenha uma resposta profissional em 3 segundos. Cada resposta é salva na biblioteca da equipe.",
+  faq2_q:"Quais idiomas são suportados?",
+  faq2_a:"10 idiomas comerciais principais: chinês, inglês, espanhol, francês, árabe, russo, português, alemão, japonês e coreano. O Genban responde no idioma do seu cliente.",
+  faq3_q:"Meus dados de clientes estão seguros?",
+  faq3_a:"Todas as mensagens são criptografadas em trânsito. O plano Enterprise oferece servidores dedicados com isolamento total. Nunca usaremos seus dados para treinar IA. Exporte ou exclua seus dados a qualquer momento.",
+  faq4_q:"Limites do plano gratuito? Precisa de cartão?",
+  faq4_a:"Sem cartão necessário. O plano gratuito inclui 1 usuário, todos os 10 idiomas e a biblioteca básica completa. Para compartilhamento em equipe, plano Básico a partir de ¥199/mês.",
+  faq5_q:"Como funciona a colaboração em equipe?",
+  faq5_a:"O plano Básico e superiores suportam compartilhamento em equipe. Novos funcionários reutilizam os melhores modelos desde o primeiro dia. Administradores visualizam estatísticas de uso da equipe.",
+  faq6_q:"Como começar?",
+  faq6_a:"Clique em 'Teste Grátis' para entrar na demonstração. Digite sua palavra-chave e cole uma mensagem — veja o resultado em 3 segundos. Cadastre-se depois, leva menos de um minuto.",
+  footer:"© 2026 Genban.ai · Assistente IA · Respostas profissionais sempre"
+},
+de: {
+  hero_title:"KI-Vertriebsassistent", hero_desc:"Kunden-Nachrichten einfügen, Antworten in 10 Sprachen erhalten.<br>Keine Zeit mehr mit E-Mails verschwenden.",
+  cta_trial:"🚀 Kostenlos testen", hero_login:"Bereits Konto? Anmelden", hero_sub:"Keine Registrierung · Öffnen & nutzen · 10 Sprachen",
+  features_title:"Warum Händler es lieben",
+  feat1_title:"10 Sprachen", feat1_desc:"Kunde schreibt auf Chinesisch → Antwort auf Chinesisch. Spanisch → Spanisch. Englisch, Arabisch, Russisch, Japanisch u.v.m.",
+  feat2_title:"Sofortige Erstellung", feat2_desc:"Nachricht einfügen, ein Klick erstellt eine professionelle Antwort. Preise, Muster, Lieferzeiten, OEM — alles abgedeckt.",
+  feat3_title:"Skript-Bibliothek", feat3_desc:"Jede Antwort wird automatisch gespeichert. Je mehr Sie nutzen, desto intelligenter. 3-Personen-Team.",
+  demo_title:"Jetzt ausprobieren", demo_desc:"Geben Sie Ihre Produkt-Keywords ein", demo_cta:"🚀 Loslegen",
+  pricing_title:"Preise",
+  faq_title:"Häufige Fragen",
+  faq1_q:"Wie unterscheidet sich Genban von ChatGPT?",
+  faq1_a:"Genban ist speziell für den Außenhandel entwickelt, mit integrierter Branchenterminologie. Kein Prompt-Engineering nötig — Nachricht einfügen, in 3 Sekunden eine professionelle Antwort erhalten. Jede Antwort wird in der Team-Bibliothek gespeichert.",
+  faq2_q:"Welche Sprachen werden unterstützt?",
+  faq2_a:"10 wichtige Handelssprachen: Chinesisch, Englisch, Spanisch, Französisch, Arabisch, Russisch, Portugiesisch, Deutsch, Japanisch und Koreanisch. Genban antwortet in der Sprache Ihres Kunden.",
+  faq3_q:"Sind meine Kundendaten sicher?",
+  faq3_a:"Alle Nachrichten werden verschlüsselt übertragen. Der Enterprise-Plan bietet dedizierte Server mit vollständiger Datenisolierung. Wir verwenden Ihre Daten niemals für KI-Training. Sie können Ihre Daten jederzeit exportieren oder löschen.",
+  faq4_q:"Grenzen des kostenlosen Plans? Kreditkarte nötig?",
+  faq4_a:"Keine Kreditkarte erforderlich. Der kostenlose Plan umfasst 1 Benutzer, alle 10 Sprachen und die vollständige Basis-Bibliothek. Für Team-Sharing: Basic-Plan ab ¥199/Monat.",
+  faq5_q:"Wie funktioniert die Team-Zusammenarbeit?",
+  faq5_a:"Der Basic-Plan und höher unterstützen Team-Sharing. Neue Mitarbeiter nutzen die besten Vorlagen vom ersten Tag an. Administratoren sehen Team-Nutzungsstatistiken.",
+  faq6_q:"Wie fange ich an?",
+  faq6_a:"Klicken Sie auf 'Kostenlos testen' für die Demo. Geben Sie Ihr Produkt-Keyword ein und fügen Sie eine Nachricht ein — Ergebnis in 3 Sekunden. Registrieren Sie sich später, das dauert weniger als eine Minute.",
+  footer:"© 2026 Genban.ai · KI-Assistent · Immer professionelle Antworten"
+},
+ja: {
+  hero_title:"AI営業アシスタント", hero_desc:"顧客メッセージを貼り付けるだけで、10言語で即座に返信。<br>メール作成の時間を節約。",
+  cta_trial:"🚀 無料トライアル", hero_login:"アカウントをお持ちですか？ログイン", hero_sub:"登録不要 · 開いて使うだけ · 10言語対応",
+  features_title:"選ばれる理由",
+  feat1_title:"10言語対応", feat1_desc:"中国語→中国語、スペイン語→スペイン語で返信。英語、アラビア語、ロシア語、日本語など主要言語をカバー。",
+  feat2_title:"瞬時に生成", feat2_desc:"メッセージを貼ってワンクリック。見積、サンプル、納期、OEM交渉までカバー。",
+  feat3_title:"スクリプト蓄積", feat3_desc:"返信は自動保存され、使うほど賢くなります。3人チームで共有可能。",
+  demo_title:"今すぐ試す", demo_desc:"製品キーワードを入力してください", demo_cta:"🚀 始める",
+  pricing_title:"料金プラン",
+  faq_title:"よくある質問",
+  faq1_q:"GenbanはChatGPTとどう違いますか？",
+  faq1_a:"Genbanは貿易フォローアップ専用に設計され、業界用語を内蔵しています。プロンプト不要 — メッセージを貼り付けるだけで3秒でプロの返信が得られます。すべての返信はチームの共有ライブラリに保存されます。",
+  faq2_q:"対応言語は？",
+  faq2_a:"10の主要貿易言語：中国語、英語、スペイン語、フランス語、アラビア語、ロシア語、ポルトガル語、ドイツ語、日本語、韓国語。お客様の言語で返信します。",
+  faq3_q:"顧客データは安全ですか？",
+  faq3_a:"すべてのメッセージは暗号化して送信されます。エンタープライズプランでは専用サーバーで完全なデータ分離が可能です。お客様のデータをAIトレーニングに使用することはありません。いつでもデータのエクスポートや削除が可能です。",
+  faq4_q:"無料プランの制限は？クレジットカードは必要？",
+  faq4_a:"カード不要。無料プランは1ユーザー、全10言語、基本ライブラリ完備。チーム共有にはベーシックプラン¥199/月〜。",
+  faq5_q:"チーム連携はどう機能しますか？",
+  faq5_a:"ベーシックプラン以上でチーム共有に対応。新入社員は初日から最適なテンプレートを再利用できます。管理者はチームの利用統計を確認できます。",
+  faq6_q:"どう始めればいいですか？",
+  faq6_a:"「無料トライアル」をクリックしてデモに入ります。製品キーワードを入力し、メッセージを貼り付けるだけ — 3秒で結果が表示されます。登録は後からでも1分以内です。",
+  footer:"© 2026 Genban.ai · AIアシスタント · 常にプロフェッショナルな返信を"
+},
+ko: {
+  hero_title:"AI 영업 도우미", hero_desc:"고객 메시지를 붙여넣으면 10개 언어로 즉시 답변.<br>이메일 작성 시간을 절약하세요.",
+  cta_trial:"🚀 무료 체험", hero_login:"이미 계정이 있나요? 로그인", hero_sub:"등록 불필요 · 열어서 바로 사용 · 10개 언어",
+  features_title:"사용 이유",
+  feat1_title:"10개 언어", feat1_desc:"중국어→중국어, 스페인어→스페인어로 답변. 영어, 아랍어, 러시아어, 일본어 등 주요 언어 지원.",
+  feat2_title:"즉시 생성", feat2_desc:"메시지를 붙여넣고 클릭 한 번. 견적, 샘플, 납기, OEM 협상까지 커버.",
+  feat3_title:"스크립트 저장", feat3_desc:"답변이 자동 저장되어 사용할수록 똑똑해집니다. 3인 팀 공유 가능.",
+  demo_title:"지금 체험하기", demo_desc:"제품 키워드를 입력하세요", demo_cta:"🚀 시작하기",
+  pricing_title:"요금제",
+  faq_title:"자주 묻는 질문",
+  faq1_q:"Genban은 ChatGPT와 어떻게 다른가요?",
+  faq1_a:"Genban은 무역 후속 조치 전용으로 설계되어 업계 용어가 내장되어 있습니다. 프롬프트 불필요 — 메시지를 붙여넣으면 3초 만에 전문적인 답변을 받을 수 있습니다. 모든 답변은 팀 공유 라이브러리에 저장됩니다.",
+  faq2_q:"어떤 언어를 지원하나요?",
+  faq2_a:"10개 주요 무역 언어: 중국어, 영어, 스페인어, 프랑스어, 아랍어, 러시아어, 포르투갈어, 독일어, 일본어, 한국어. 고객이 사용하는 언어로 답변합니다.",
+  faq3_q:"고객 데이터는 안전한가요?",
+  faq3_a:"모든 메시지는 전송 중 암호화됩니다. 엔터프라이즈 플랜은 전용 서버로 완전한 데이터 격리를 지원합니다. 고객 데이터를 AI 학습에 사용하지 않습니다. 언제든지 데이터를 내보내거나 삭제할 수 있습니다.",
+  faq4_q:"무료 플랜 제한은? 신용카드가 필요한가요?",
+  faq4_a:"카드 불필요. 무료 플랜은 사용자 1명, 10개 언어 전체, 기본 라이브러리 완비. 팀 공유는 베이직 플랜 ¥199/월~.",
+  faq5_q:"팀 협업은 어떻게 작동하나요?",
+  faq5_a:"베이직 플랜 이상에서 팀 공유를 지원합니다. 신입 직원은 첫날부터 최고의 템플릿을 재사용할 수 있습니다. 관리자는 팀 사용 통계를 확인할 수 있습니다.",
+  faq6_q:"어떻게 시작하나요?",
+  faq6_a:"'무료 체험'을 클릭하여 데모에 들어갑니다. 제품 키워드를 입력하고 메시지를 붙여넣으세요 — 3초 만에 결과 확인. 나중에 등록하세요, 1분도 걸리지 않습니다.",
+  footer:"© 2026 Genban.ai · AI 도우미 · 항상 전문적인 답변"
+}
+};
+
+function getLang() {
+  const saved = localStorage.getItem(LANG_KEY);
+  if (saved && T[saved]) return saved;
+  const nav = (navigator.language || 'en').split('-')[0];
+  return T[nav] ? nav : 'zh';
+}
+
+function setLang(lang) {
+  localStorage.setItem(LANG_KEY, lang);
+  applyLang();
+}
+
+function applyLang() {
+  const lang = getLang();
+  document.documentElement.lang = lang;
+  document.getElementById('langSelect').value = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (T[lang] && T[lang][key]) el.innerHTML = T[lang][key];
+  });
+  document.title = (T[lang] && T[lang].hero_title) ? T[lang].hero_title : 'AI Sales Assistant';
+}
+
+document.addEventListener('DOMContentLoaded', applyLang);
+if (document.readyState !== 'loading') applyLang();
+</script>
+
+</body>
+</html>

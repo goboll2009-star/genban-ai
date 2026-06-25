@@ -1,0 +1,101 @@
+products:
+- name: Cable Ties MFG
+  keywords:
+  - cable ties
+  - zip ties
+  - nylon cable ties
+  - stainless steel cable ties
+  site: https://cabletiesmfg.com
+  email_from: sales@cabletiesmfg.com
+- name: CWEUP
+  keywords:
+  - wire harness
+  - cable assembly
+  - connector manufacturer
+  site: https://www.cweup.com
+  email_from: onboarding@resend.dev
+- name: SmallNM
+  keywords:
+  - high pressure homogenizer
+  - nano material equipment
+  - lab homogenizer
+  site: https://smallnm.com
+  email_from: onboarding@resend.dev
+- name: DEF Injector
+  keywords:
+  - DEF injector
+  - diesel exhaust fluid injector
+  - urea injector
+  site: https://definjector.com
+  email_from: onboarding@resend.dev
+- name: Switchgear MFG
+  keywords:
+  - switchgear
+  - power distribution
+  - ring main unit
+  - RMU
+  site: https://switchgearmfg.com
+  email_from: onboarding@resend.dev
+- name: Switches MFG
+  keywords:
+  - industrial switch
+  - micro switch
+  - limit switch
+  - toggle switch
+  site: https://switchesmfg.com
+  email_from: onboarding@resend.dev
+- name: HXH Connector
+  keywords:
+  - industrial connector
+  - circular connector
+  - heavy duty connector
+  site: https://hxhconnector.com
+  email_from: onboarding@resend.dev
+- name: Goboll
+  keywords:
+  - custom machining
+  - CNC parts
+  - industrial components
+  site: https://goboll.com
+  email_from: onboarding@resend.dev
+contact:
+  name: Yves Wu
+  phone: '+8613588992567'
+  wechat: '+8613588992567'
+pipeline:
+  mode: auto
+  max_emails_per_day: 10
+  run_at: 09:00
+  weekdays_only: true
+search:
+  engine: ddg
+  max_results_per_query: 10
+  b_end_suffixes:
+  - supplier
+  - manufacturer
+  - distributor
+  - wholesaler
+  - importer
+  - dealer
+  - agent
+  - OEM
+  search_templates:
+  - '"{keyword}" {suffix}'
+  - '"{keyword}" {suffix} -alibaba -amazon'
+  - '"{keyword}" sales agent representative'
+email:
+  service: resend
+  daily_report_to: ''
+  resend_api_key: re_AA5C5MMy_F7vjMtV7r6eWjc16nSJDNrXL
+  smtp:
+    host: smtp.gmail.com
+    port: 587
+    user: sales@cabletiesmfg.com
+    password: fsmqppaxrxckyrbi
+follow_up:
+  sequence:
+  - 5
+  - 12
+  - 25
+  max_follow_ups: 3
+  break_up_on_day: 30

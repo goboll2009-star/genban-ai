@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>报价助手 - Genban</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f5f5f5;color:#1a1a1a}
+.container{max-width:800px;margin:0 auto;padding:20px}
+h1{font-size:24px;color:#075e54;margin-bottom:4px}
+.subtitle{font-size:13px;color:#888;margin-bottom:24px}
+.card{background:#fff;border-radius:10px;border:1px solid #e8e8e8;padding:20px;margin-bottom:16px}
+.card h3{font-size:14px;color:#333;margin-bottom:12px}
+.row{display:flex;gap:10px;margin-bottom:10px}
+.row>div{flex:1}
+label{font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:3px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid #ddd;border-radius:6px;font-size:13px;font-family:inherit;outline:none}
+input:focus,select:focus{border-color:#128c7e}
+textarea{min-height:50px;resize:vertical}
+.btn{padding:10px 24px;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;background:#128c7e;color:#fff;transition:all.15s}
+.btn:hover{background:#0d6b5f}
+.btn-outline{background:#fff;border:1px solid #128c7e;color:#128c7e}
+.btn-outline:hover{background:#f0fdf4}
+.btn-sm{padding:6px 14px;font-size:12px}
+.result-card{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:16px;margin-top:12px;display:none}
+.result-card.show{display:block}
+.result-card .label{font-size:11px;color:#888;margin-bottom:2px}
+.result-card .value{font-size:20px;font-weight:700;color:#065f46}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th{text-align:left;padding:6px 8px;color:#888;font-weight:600;border-bottom:1px solid #eee;font-size:11px}
+td{padding:6px 8px;border-bottom:1px solid #f5f5f5;font-size:12px}
+.empty{text-align:center;padding:20px;color:#bbb;font-size:13px}
+.loading{text-align:center;padding:40px;color:#888;display:none}
+</style></head><body>
+<div class="container">
+<h1>&#x1F4B0; 报价助手</h1>
+<p class="subtitle">创建和管理报价，支持实时计算建议价格</p>
+<div class="card">
+<h3>&#x1F4E6; 新建报价</h3>
+<div class="row"><div><label>客户公司</label><input id="custCompany" placeholder="如：ABC GmbH"></div><div><label>目标国家</label><select id="custCountry"><option value="">选择...</option><option value="DE">德国</option><option value="US">美国</option><option value="GB">英国</option><option value="FR">法国</option><option value="IT">意大利</option><option value="NL">荷兰</option><option value="JP">日本</option><option value="AE">阿联酋</option><option value="AU">澳大利亚</option></select></div></div>
+<div class="row"><div><label>产品名称</label><input id="prodName" placeholder="如：4.8x300mm 尼龙扎带"></div><div><label>数量</label><input id="quantity" type="number" value="10000" onchange="calcTotal()"></div></div>
+<div class="row"><div><label>单位价格 (USD)</label><input id="unitPrice" type="number" step="0.001" value="0.025" onchange="calcTotal()"></div><div><label>贸易术语</label><select id="incoterm"><option value="FOB">FOB</option><option value="CIF">CIF</option><option value="DDP">DDP</option><option value="EXW">EXW</option></select></div></div>
+<div class="row"><div><label>利润率 (%)</label><input id="margin" type="number" value="20" onchange="calcTotal()"></div><div><label>有效期至</label><input id="validUntil" type="date" value=""></div></div>
+<div class="row"><div><label>每箱数量</label><input id="perCarton" type="number" value="5000"></div><div><label>箱体积 (CBM)</label><input id="cartonCbm" type="number" step="0.001" value="0.05"></div><div><label>箱重 (KG)</label><input id="cartonWeight" type="number" step="0.1" value="10"></div></div>
+<div class="row"><div style="flex:2"><label>备注</label><textarea id="notes" placeholder="报价说明、特殊条款等"></textarea></div></div>
+<div style="margin-top:12px;display:flex;gap:8px">
+<button class="btn" onclick="submitQuote()">&#x1F4BE; 保存报价</button>
+<button class="btn btn-outline" onclick="calcTotal()">&#x1F4CA; 计算价格</button>
+</div>
+<div class="result-card" id="totalResult">
+<div class="label">建议售价 (FOB)</div>
+<div class="value" id="suggestedPrice">$0.00</div>
+<div style="margin-top:8px;font-size:12px;color:#888">总金额: <strong id="totalAmount">$0.00</strong></div>
+</div>
+<div class="result-card" id="fullQuoteResult" style="display:none;border-color:#bae6fd">
+<h4 style="font-size:13px;color:#0369a1;margin-bottom:12px">完整报价 (FOB / CIF / DDP)</h4>
+<table style="width:100%;font-size:12px">
+<tr><th>贸易术语</th><th>单价</th><th>总价</th></tr>
+<tr><td><strong>EXW</strong> (出厂价)</td><td id="fobPrice" style="font-weight:600">-</td><td id="fobTotal">-</td></tr>
+<tr><td><strong>FOB</strong> (离岸价)</td><td style="font-weight:600;color:#128c7e" id="fobPrice">-</td><td id="fobTotal">-</td></tr>
+<tr><td><strong>CIF</strong> (到岸价)</td><td style="font-weight:600;color:#ea580c" id="cifPrice">-</td><td id="cifTotal">-</td></tr>
+<tr><td><strong>DDP</strong> (完税价)</td><td style="font-weight:600;color:#9333ea" id="ddpPrice">-</td><td id="ddpTotal">-</td></tr>
+</table>
+<div style="margin-top:10px;padding-top:8px;border-top:1px solid #e0e0e0">
+<div style="font-size:11px;color:#666;margin-bottom:4px"><strong>成本构成</strong></div>
+<table style="width:100%;font-size:11px">
+<tr><td>材料成本</td><td style="text-align:right" id="breakdownMaterial">-</td><td style="width:20px"></td><td>海运运费</td><td style="text-align:right" id="breakdownFreight">-</td></tr>
+<tr><td>包装成本</td><td style="text-align:right" id="breakdownPackaging">-</td><td></td><td>关税</td><td style="text-align:right" id="breakdownDuty">-</td></tr>
+<tr><td>管理费</td><td style="text-align:right" id="breakdownOverhead">-</td><td></td><td>增值税</td><td style="text-align:right" id="breakdownVat">-</td></tr>
+<tr><td>利润</td><td style="text-align:right" id="breakdownProfit">-</td><td></td><td></td><td></td></tr>
+</table>
+</div>
+<div style="margin-top:8px;display:flex;gap:6px">
+<button class="btn btn-outline btn-sm" onclick="document.getElementById('quoteStrategyResult').style.display='';loadQuoteStrategy()" style="flex:1;padding:6px;font-size:12px">🤖 AI 谈判策略</button>
+</div>
+<div style="margin-top:8px;font-size:11px;color:#666;background:#f0fdf4;padding:8px;border-radius:6px">
+<div><strong>航运:</strong> <span id="shippingInfo">-</span></div>
+<div><strong>关税:</strong> <span id="tariffNotes">-</span></div>
+</div>
+</div>
+</div>
+<!-- Strategy Card -->
+<div class="result-card" id="quoteStrategyResult" style="display:none;margin-top:12px;border-color:#f0abfc">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+<h4 style="font-size:13px;color:#a21caf;margin:0">🤖 AI 谈判策略</h4>
+<button class="btn btn-outline btn-sm" onclick="loadQuoteStrategy()" style="padding:4px 10px;font-size:11px">🔄 刷新</button>
+</div>
+<div id="strategyContent">
+<div style="font-size:12px;color:#666;margin-bottom:6px"><strong>推荐术语:</strong> <span id="strategyIncoterm">-</span></div>
+<div style="font-size:12px;color:#666;margin-bottom:6px"><strong>价格锚点:</strong> <span id="strategyAnchor">-</span></div>
+<div style="font-size:12px;color:#666;margin-bottom:6px"><strong>让步空间:</strong> <span id="strategyConcession">-</span></div>
+<div style="font-size:12px;color:#666;margin-bottom:8px"><strong>核心话术:</strong></div>
+<div id="strategyPoints" style="font-size:12px;color:#333;background:#faf5ff;padding:10px;border-radius:6px;line-height:1.6">点击下方按钮获取策略</div>
+<div style="margin-top:8px;padding:8px;background:#fef2f2;border-radius:6px;font-size:11px;color:#991b1b" id="strategyObjection">-</div>
+<div style="margin-top:6px;font-size:12px;color:#065f46;font-weight:500" id="strategyClosing">-</div>
+</div>
+</div>
+<div class="card">
+<h3>&#x1F4CB; 最近报价</h3>
+<div id="recentQuotes" class="empty">暂无报价记录</div>
+</div>
+</div>
+<script>
+const API='';const tok=()=>{try{return localStorage.getItem('genban_token')}catch(e){return null}};
+async function api(m,p,b){const h={'Content-Type':'application/json'};const t=tok();if(t)h['Authorization']='Bearer '+t;const r=await fetch(API+p,{method:m,headers:h,body:b?JSON.stringify(b):undefined});if(r.status===401){localStorage.removeItem('genban_token');document.querySelector('.container').innerHTML='<div style=text-align:center;padding:80px 0><h2>\u767b\u5f55\u8d85\u65f6</h2><p>\u8bf7\u5237\u65b0\u9875\u9762\u540e\u91cd\u65b0\u767b\u5f55</p></div>';throw Error('Auth')}const d=await r.json();if(!r.ok)throw Error(d.error?.message||'Err');return d}
+async function calcTotal(){
+  const qty=parseFloat(document.getElementById('quantity').value)||0;
+  const price=parseFloat(document.getElementById('unitPrice').value)||0;
+  const margin=parseFloat(document.getElementById('margin').value)||0;
+  const country=document.getElementById('custCountry').value||'DE';
+  const weight=parseFloat(document.getElementById('cartonWeight').value)||10;
+  const cbm=parseFloat(document.getElementById('cartonCbm').value)||0.05;
+  const perCarton=parseInt(document.getElementById('perCarton').value)||5000;
+  const total=qty*price;const suggested=price*(1+margin/100);
+  document.getElementById('totalAmount').textContent='$'+total.toFixed(2);
+  document.getElementById('suggestedPrice').textContent='$'+suggested.toFixed(4);
+  document.getElementById('totalResult').classList.add('show');
+  // Call full calculation API
+  try{
+    const r=await api('POST','/api/quotations/calculate',{
+      unit_cost:price, quantity:qty, profit_margin:margin,
+      target_country:country, carton_weight_kg:weight,
+      carton_cbm:cbm, units_per_carton:perCarton
+    });
+    if(r.summary){
+      document.getElementById('fobPrice').textContent='$'+r.summary.fob.per_unit.toFixed(4);
+      document.getElementById('cifPrice').textContent='$'+r.summary.cif.per_unit.toFixed(4);
+      document.getElementById('ddpPrice').textContent='$'+r.summary.ddp.per_unit.toFixed(4);
+      document.getElementById('fobTotal').textContent='$'+r.summary.fob.total.toFixed(2);
+      document.getElementById('cifTotal').textContent='$'+r.summary.cif.total.toFixed(2);
+      document.getElementById('ddpTotal').textContent='$'+r.summary.ddp.total.toFixed(2);
+      document.getElementById('breakdownMaterial').textContent='$'+r.breakdown.material_cost.toFixed(2);
+      document.getElementById('breakdownPackaging').textContent='$'+r.breakdown.packaging_cost.toFixed(2);
+      document.getElementById('breakdownOverhead').textContent='$'+r.breakdown.overhead.toFixed(2);
+      document.getElementById('breakdownProfit').textContent='$'+r.breakdown.profit.toFixed(2);
+      document.getElementById('breakdownFreight').textContent='$'+r.breakdown.ocean_freight.toFixed(2);
+      document.getElementById('breakdownDuty').textContent='$'+r.breakdown.duty.toFixed(2);
+      document.getElementById('breakdownVat').textContent='$'+r.breakdown.vat.toFixed(2);
+      document.getElementById('shippingInfo').textContent=r.shipping.route+' | '+r.shipping.transit_days+' days | '+
+        r.shipping.num_cartons+' cartons ('+r.shipping.total_cbm+' CBM, '+r.shipping.total_weight_kg+'kg)';
+      document.getElementById('tariffNotes').textContent=r.tariff.notes;
+      document.getElementById('fullQuoteResult').classList.add('show');
+    }
+  }catch(e){}
+}
+async function loadQuoteStrategy(){
+  const qty=parseFloat(document.getElementById('quantity').value)||0;
+  const price=parseFloat(document.getElementById('unitPrice').value)||0;
+  const margin=parseFloat(document.getElementById('margin').value)||0;
+  const country=document.getElementById('custCountry').value||'DE';
+  const el=document.getElementById('quoteStrategyResult');
+  el.style.display='';
+  document.getElementById('strategyPoints').innerHTML='生成中...';
+  try{
+    const r=await api('POST','/api/quotations/strategy',{
+      unit_cost:price, quantity:qty, profit_margin:margin,
+      target_country:country, carton_weight_kg:10,
+      carton_cbm:0.05, units_per_carton:5000
+    });
+    if(r.strategy){
+      document.getElementById('strategyIncoterm').textContent=r.strategy.best_incoterm_for_seller||'-';
+      document.getElementById('strategyAnchor').textContent=r.strategy.price_anchor||'-';
+      document.getElementById('strategyConcession').textContent=r.strategy.concession_room||'-';
+      var pts='<ul style="margin:0;padding-left:16px">';
+      (r.strategy.key_talking_points||[]).forEach(function(p){pts+='<li>'+p+'</li>';});
+      pts+='</ul>';
+      document.getElementById('strategyPoints').innerHTML=pts;
+      document.getElementById('strategyObjection').innerHTML='<strong>反对意见处理:</strong> '+(r.strategy.objection_handling||'-');
+      document.getElementById('strategyClosing').textContent='🎯 '+(r.strategy.closing_strategy||'-');
+    }
+  }catch(e){document.getElementById('strategyPoints').innerHTML='获取失败: '+e.message}
+}
+async function submitQuote(){
+  const data={customer_company:document.getElementById('custCompany').value.trim(),customer_country:document.getElementById('custCountry').value,product_name:document.getElementById('prodName').value.trim(),quantity:parseInt(document.getElementById('quantity').value)||0,unit_price:parseFloat(document.getElementById('unitPrice').value)||0,incoterm:document.getElementById('incoterm').value,profit_margin:parseFloat(document.getElementById('margin').value)||0,valid_until:document.getElementById('validUntil').value,notes:document.getElementById('notes').value.trim()};
+  if(!data.product_name||!data.quantity){alert('请输入产品和数量');return}
+  try{
+    const r=await api('POST','/api/quotations',data);
+    alert('报价已保存 (ID: '+r.id.substring(0,8)+')');
+    document.getElementById('custCompany').value='';document.getElementById('prodName').value='';
+    document.getElementById('quantity').value='10000';document.getElementById('unitPrice').value='0.025';
+    document.getElementById('margin').value='20';loadQuotes();
+  }catch(e){alert('保存失败: '+e.message)}
+}
+async function loadQuotes(){
+  try{
+    const d=await api('GET','/api/quotations');
+    const el=document.getElementById('recentQuotes');
+    if(!d.data||d.data.length===0){el.innerHTML='<div class="empty">暂无报价记录</div>';return}
+    let html='<table><tr><th>客户</th><th>产品</th><th>数量</th><th>单价</th><th>总价</th><th>时间</th></tr>';
+    d.data.slice(0,10).forEach(q=>{
+      html+=`<tr><td>${q.customer_company||'-'}</td><td>${(q.product_name||'').substring(0,20)}</td><td>${q.quantity}</td><td>$${q.unit_price}</td><td>$${(q.total_price||0).toFixed(2)}</td><td style="font-size:11px;color:#999">${(q.created_at||'').substring(0,10)}</td></tr>`;
+    });
+    html+='</table>';el.innerHTML=html;
+  }catch(e){document.getElementById('recentQuotes').innerHTML='<div class="empty">加载失败</div>'}
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  if(!tok()){document.querySelector('.container').innerHTML='<div style="text-align:center;padding:80px 0"><h2>请先登录</h2></div>';return}
+  document.getElementById('validUntil').value=new Date(Date.now()+30*86400000).toISOString().substring(0,10);
+  calcTotal();loadQuotes();
+});
+</script></body></html>

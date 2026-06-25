@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Genban V3.0 - 快速入门</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f5f5f5;color:#1a1a1a;line-height:1.6}
+.container{max-width:800px;margin:0 auto;padding:30px 20px}
+h1{font-size:28px;color:#075e54;margin-bottom:4px;text-align:center}
+.tagline{text-align:center;font-size:14px;color:#888;margin-bottom:8px}
+.meta{text-align:center;font-size:12px;color:#aaa;margin-bottom:28px}
+.card{background:#fff;border-radius:12px;border:1px solid #e8e8e8;padding:22px;margin-bottom:18px}
+.card h2{font-size:16px;color:#075e54;margin-bottom:8px}
+.card h2 .chip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;color:#fff;margin-left:6px;vertical-align:middle}
+.chip-hot{background:#dc2626}
+.chip-new{background:#2563eb}
+.chip-pro{background:#7c3aed}
+.card p{font-size:13px;color:#666;margin-bottom:10px}
+.card .btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.card a.btn{padding:7px 14px;border-radius:6px;font-size:12px;font-weight:600;text-decoration:none;background:#128c7e;color:#fff;transition:all.15s;display:inline-block}
+.card a.btn:hover{background:#0d6b5f}
+.card a.btn-outline{background:#fff;border:1px solid #128c7e;color:#128c7e}
+.card a.btn-outline:hover{background:#f0fdf4}
+.features{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}
+.feat{background:#f8fdfa;border:1px solid #e0f0e8;border-radius:8px;padding:12px;cursor:pointer;text-decoration:none;display:block;color:inherit;transition:all.15s}
+.feat:hover{box-shadow:0 2px 12px rgba(0,0,0,.08);transform:translateY(-1px)}
+.feat .icon{font-size:20px;margin-bottom:4px}
+.feat .name{font-size:12px;font-weight:600;color:#075e54;margin-bottom:2px}
+.feat .desc{font-size:11px;color:#888}
+.nav-bar{display:flex;gap:4px;margin-bottom:16px;background:#fff;border-radius:10px;border:1px solid #e8e8e8;padding:3px}
+.nav-bar span{flex:1;text-align:center;padding:5px 6px;font-size:11px;color:#888}
+@media(max-width:600px){.features{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div class="container">
+<h1> Genban V3.0</h1>
+<p class="tagline">AI Sales Growth Operating System — 7 大模块覆盖外贸销售全流程</p>
+<p class="meta">登录后所有功能从顶栏导航访问</p>
+
+<div class="nav-bar">
+<span> WhatsApp</span><span> Copilot</span><span> CEO问</span><span> 报价</span><span> 策略</span><span> 知识库</span><span> 导入</span>
+</div>
+
+<div class="features">
+<a href="/copilot" class="feat"><div class="icon">🤖</div><div class="name">Sales Copilot</div><div class="desc">公司分析+三版开发信+跟进计划+RAG增强</div></a>
+<a href="/quotation" class="feat"><div class="icon">💰</div><div class="name">报价助手</div><div class="desc">FOB/CIF/DDP精确计算+AI谈判策略</div></a>
+<a href="/strategy" class="feat"><div class="icon">📊</div><div class="name">策略优化</div><div class="desc">话术效果分析+场景/国家统计</div></a>
+<a href="/knowledge" class="feat"><div class="icon">📚</div><div class="name">知识库</div><div class="desc">文档上传+RAG向量检索</div></a>
+<a href="/app" class="feat"><div class="icon">💬</div><div class="name">WhatsApp跟单</div><div class="desc">AI回复生成+话术库+团队协作</div></a>
+<a href="/import" class="feat"><div class="icon">📥</div><div class="name">批量导入</div><div class="desc">CSV批量导入话术到知识库</div></a>
+</div>
+
+<div class="card">
+<h2>🤖 Sales Copilot <span class="chip chip-hot">HOT</span></h2>
+<p>输入客户名称/网站/产品，一键生成客户分析报告、Email/WhatsApp/LinkedIn三版开发信、Day1-30跟进计划。支持深度分析模式，输出完整策略卡（公司概况+采购分析+联系人策略+风险评估+推广计划）。</p>
+<div class="btn-row"><a href="/copilot" class="btn">打开 Sales Copilot</a></div>
+</div>
+
+<div class="card">
+<h2>🏢 CEO 问 (AI 销售总监)</h2>
+<p>用自然语言提问业务数据，AI 自动分析脚本库、报价记录、团队活动数据后回答。支持快捷问题：哪个市场最好做？哪个业务员最好？近期趋势怎么样？还有 AI 行动建议功能给出下一步优先事项。</p>
+<div class="btn-row"><a href="/app" class="btn">在app中体验</a></div>
+</div>
+
+<div class="card">
+<h2>💰 报价助手</h2>
+<p>基于产品成本+数量+目标国家+利润率，自动计算 EXW/FOB/CIF/DDP 四版报价。支持成本构成拆分（材料/包装/管理费/利润/运费/关税/增值税）、航运信息显示（航线/运输天数/箱量），以及 AI 谈判策略生成（推荐术语/价格锚点/让步空间/话术建议）。</p>
+<div class="btn-row"><a href="/quotation" class="btn">打开报价助手</a><a href="/app" class="btn btn-outline">在app中体验</a></div>
+</div>
+
+<div class="card">
+<h2>💬 WhatsApp 跟单 + 知识库 + 策略</h2>
+<p>主 app 集成了 WhatsApp 消息回复（AI 智能生成+话术库+模板）、知识库上传与管理、策略优化面板（按场景/渠道/国家统计话术效果）。所有功能通过顶栏导航一键切换。</p>
+<div class="btn-row"><a href="/app" class="btn">打开主app</a><a href="/strategy" class="btn btn-outline">策略分析</a><a href="/knowledge" class="btn btn-outline">知识库</a></div>
+</div>
+
+<div class="card">
+<h2>📥 批量导入数据</h2>
+<p>使用 CSV 格式批量导入话术到知识库。粘贴数据后一键提交，自动标准化存储。配套 CLI 工具支持从工作区文件（竞争对手档案、成交案例、FAQ）批量导入。</p>
+<div class="btn-row"><a href="/import" class="btn">打开导入页面</a></div>
+</div>
+
+<div class="card" style="text-align:center;background:#f0fdf4">
+<h2>📊 Genban V3.0 开发进度</h2>
+<p style="font-size:12px;color:#888;margin-bottom:10px">基于产品计划的 7 个 Phase 完成进度</p>
+<div style="margin:8px auto;width:100%;height:20px;background:#e0e0e0;border-radius:10px;overflow:hidden;max-width:500px">
+<div style="width:74%;height:100%;background:linear-gradient(90deg,#128c7e,#25d366);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:600">74%</div>
+</div>
+<p style="font-size:12px;color:#888;margin-top:6px">Phase0:94% | Phase1:85% | Phase2:60% | Phase3:70% | Phase4:70% | Phase5:80% | Phase6:70% | Phase7:60%</p>
+</div>
+</div></body></html>

@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://genban.ai">
+<link rel="preconnect" href="https://genban-marketing.pages.dev">
+<link rel="dns-prefetch" href="https://genban.ai">
+<link rel="preconnect" href="https://ai.cloudflare.com" crossorigin>
+<link rel="dns-prefetch" href="https://ai.cloudflare.com">
+<meta http-equiv="x-dns-prefetch-control" content="on">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Genban — AI销售增长系统</title>
+<meta name="description" content="Genban AI销售增长系统 - B2B外贸智能客户开发与跟进平台">
+<link rel="alternate" href="https://genban.ai/" hreflang="zh-CN" />
+<link rel="alternate" href="https://genban.ai/?lang=en" hreflang="en" />
+<link rel="alternate" href="https://genban.ai/?lang=es" hreflang="es" />
+<link rel="alternate" href="https://genban.ai/?lang=fr" hreflang="fr" />
+<link rel="alternate" href="https://genban.ai/?lang=ar" hreflang="ar" />
+<link rel="alternate" href="https://genban.ai/?lang=ru" hreflang="ru" />
+<link rel="alternate" href="https://genban.ai/?lang=pt" hreflang="pt" />
+<link rel="alternate" href="https://genban.ai/?lang=de" hreflang="de" />
+<link rel="alternate" href="https://genban.ai/?lang=ja" hreflang="ja" />
+<link rel="alternate" href="https://genban.ai/?lang=ko" hreflang="ko" />
+<link rel="canonical" href="https://genban.ai/" />
+<script>
+// Google OAuth callback handler
+(function() {
+  var h = window.location.hash;
+  if (h.indexOf('#auth=') === 0) {
+    var token = decodeURIComponent(h.substring(6));
+    try {
+      localStorage.setItem('genban_token', token);
+      window.location.replace(window.location.pathname + window.location.search);
+    } catch(e) {}
+  }
+})();
+</script>
+<style>
+:root {
+  --bg: #f5f5f5;
+  --card: #ffffff;
+  --border: #e0e0e0;
+  --text: #1a1a1a;
+  --text2: #666;
+  --text3: #999;
+  --accent: #075e54;
+  --accent2: #128c7e;
+  --accent-light: #dcf8c6;
+  --whatsapp-green: #25d366;
+  --star: #f59e0b;
+  --radius: 8px;
+}
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 12px 16px;
+  }
+  .container { max-width: 1320px; margin: 0 auto; display: flex; gap: 20px; align-items: flex-start; }
+  .main-col { flex: 1; min-width: 0; max-width: 50%; display: flex; flex-direction: column; gap: 12px; }
+  .side-col { flex: 1; position: sticky; top: 16px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; }
+  @media (max-width: 860px) {
+    .app-nav a { font-size: 11px; padding: 5px 6px; }
+
+    body { padding: 0; }
+    .container { flex-direction: column; gap: 0; min-height: 100dvh; min-height: 100vh; }
+    .main-col { max-width: 100%; padding: 8px 10px; }
+    .side-col { width: 100%; position: static; flex: 1; display: flex; flex-direction: column; padding: 8px 10px; }
+    /* Copilot mobile: stack inputs, larger touch targets */
+    .copilot-row { flex-direction: column; gap: 6px; }
+    .copilot-card input, .copilot-card select, .copilot-card textarea, .copilot-card button { font-size: 16px; min-height: 44px; }
+    #copResults .panel { margin-bottom: 4px; }
+    #copResults .panel .reply-header { padding: 8px 10px; font-size: 13px; }
+    #copResults .panel .reply-body { padding: 8px 10px; font-size: 13px; max-height: 250px !important; }
+    .header h1 { font-size: 17px; }
+    .header p { font-size: 12px; }
+    .input-card textarea { font-size: 16px; }
+    .reply-body { font-size: 15px; }
+    .scenarios { gap: 4px; }
+    .scenario { font-size: 11px; padding: 5px 10px; }
+    .breadcrumb { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--text3); padding: 4px 0 8px; flex-wrap: wrap; }
+  .breadcrumb a { color: var(--accent2); text-decoration: none; cursor: pointer; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .breadcrumb span { color: var(--text3); }
+  .global-search { position: relative; display: inline-block; }
+  .global-search input { padding: 5px 10px 5px 28px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; width: 180px; background: #fafafa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") 8px center no-repeat; }
+  .global-search input:focus { border-color: var(--whatsapp-green); outline: none; width: 240px; background-color: #fff; }
+  .global-search-results { position: absolute; top: 100%; right: 0; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-height: 300px; overflow-y: auto; width: 320px; z-index: 100; display: none; }
+  .global-search-results.show { display: block; }
+  .gs-result { padding: 8px 12px; border-bottom: 1px solid #f0f0f0; cursor: pointer; font-size: 12px; }
+  .gs-result:hover { background: #f5f5f5; }
+  .gs-result .gs-title { font-weight: 600; color: var(--accent); }
+  .gs-result .gs-preview { color: var(--text3); font-size: 11px; margin-top: 2px; }
+  .notification-bell { position: relative; cursor: pointer; padding: 4px 8px; font-size: 16px; }
+  .notification-bell .badge { position: absolute; top: 0; right: 2px; background: #f44336; color: #fff; font-size: 9px; padding: 1px 4px; border-radius: 8px; min-width: 16px; text-align: center; }
+  .notification-dropdown { position: absolute; top: 100%; right: 0; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 300px; max-height: 400px; overflow-y: auto; z-index: 100; display: none; }
+  .notification-dropdown.show { display: block; }
+  .notif-item { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; font-size: 12px; cursor: pointer; }
+  .notif-item:hover { background: #f9f9f9; }
+  .notif-item .notif-time { color: var(--text3); font-size: 10px; margin-top: 2px; }
+  .notif-item.unread { background: #e8f5e9; }
+  .btn { padding: 10px 14px; font-size: 13px; min-height: 40px; }
+    .btn-sm { padding: 6px 12px; font-size: 11px; min-height: 32px; }
+    .library { flex: 1; min-height: 0; }
+    .lib-item { padding: 10px 12px; }
+    .lib-item .lib-text { font-size: 12px; }
+    .lib-header { padding: 8px 10px; gap: 6px; }
+    .lib-search { font-size: 16px; }
+    .mobile-tabs { display: flex; gap: 2px; margin-bottom: 8px; }
+    .mobile-tab { 
+      flex: 1; text-align: center; padding: 8px; font-size: 13px; font-weight: 600;
+      background: var(--card); border: 1px solid var(--border); border-radius: 6px;
+      cursor: pointer; color: var(--text2);
+    }
+    .mobile-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .side-col.hidden-mobile { display: none; }
+    .main-col.hidden-mobile { display: none; }
+  }
+  @media (min-width: 861px) {
+    .mobile-tabs { display: none; }
+  }
+  @media (min-width: 1024px) and (max-width: 1440px) { .container { max-width: 90%; } }
+  @media (min-width: 1441px) { .container { max-width: 1320px; } }
+  @media (max-width: 400px) {
+    .header h1 { font-size: 15px; }
+    .breadcrumb { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--text3); padding: 4px 0 8px; flex-wrap: wrap; }
+  .breadcrumb a { color: var(--accent2); text-decoration: none; cursor: pointer; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .breadcrumb span { color: var(--text3); }
+  .global-search { position: relative; display: inline-block; }
+  .global-search input { padding: 5px 10px 5px 28px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; width: 180px; background: #fafafa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") 8px center no-repeat; }
+  .global-search input:focus { border-color: var(--whatsapp-green); outline: none; width: 240px; background-color: #fff; }
+  .global-search-results { position: absolute; top: 100%; right: 0; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-height: 300px; overflow-y: auto; width: 320px; z-index: 100; display: none; }
+  .global-search-results.show { display: block; }
+  .gs-result { padding: 8px 12px; border-bottom: 1px solid #f0f0f0; cursor: pointer; font-size: 12px; }
+  .gs-result:hover { background: #f5f5f5; }
+  .gs-result .gs-title { font-weight: 600; color: var(--accent); }
+  .gs-result .gs-preview { color: var(--text3); font-size: 11px; margin-top: 2px; }
+  .notification-bell { position: relative; cursor: pointer; padding: 4px 8px; font-size: 16px; }
+  .notification-bell .badge { position: absolute; top: 0; right: 2px; background: #f44336; color: #fff; font-size: 9px; padding: 1px 4px; border-radius: 8px; min-width: 16px; text-align: center; }
+  .notification-dropdown { position: absolute; top: 100%; right: 0; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 300px; max-height: 400px; overflow-y: auto; z-index: 100; display: none; }
+  .notification-dropdown.show { display: block; }
+  .notif-item { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; font-size: 12px; cursor: pointer; }
+  .notif-item:hover { background: #f9f9f9; }
+  .notif-item .notif-time { color: var(--text3); font-size: 10px; margin-top: 2px; }
+  .notif-item.unread { background: #e8f5e9; }
+  .btn { padding: 10px 12px; font-size: 12px; }
+    .scenario { font-size: 10px; padding: 4px 8px; }
+  }
+  .header { text-align: center; padding: 8px 0 4px; }
+  .header h1 { font-size: 20px; font-weight: 700; color: var(--accent); }
+  .header p { font-size: 13px; color: var(--text2); margin-top: 2px; }
+  /* 9.2: Onboarding guide */
+  .onboarding { background: linear-gradient(135deg, #e8f5e9, #f1f8e9); border: 1px solid #c8e6c9; border-radius: var(--radius); padding: 16px; margin-bottom: 12px; display: none; }
+  .onboarding.show { display: block; }
+  .onboarding h3 { font-size: 15px; color: #2e7d32; margin-bottom: 8px; }
+  .onboarding ol { margin-left: 20px; font-size: 13px; color: #333; line-height: 2; }
+  .onboarding li { list-style: decimal; }
+  .onboarding .btn { margin-top: 10px; }
+  .howto {
+    background: #e8f5e9; border: 1px solid #c8e6c9; border-radius: var(--radius);
+    padding: 10px 14px; font-size: 12px; color: #2e7d32; line-height: 1.6;
+  }
+
+  /* Input */
+  .input-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+  .input-card label { font-size: 13px; font-weight: 600; color: var(--text2); display: block; margin-bottom: 6px; }
+  .input-card textarea {
+    width: 100%; min-height: 72px; padding: 10px 12px; border: 1px solid var(--border);
+    border-radius: 6px; font-size: 14px; font-family: inherit; resize: vertical;
+    outline: none; background: #fafafa;
+  }
+  .input-card textarea:focus { border-color: var(--whatsapp-green); background: #fff; }
+  .input-card .btns { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .breadcrumb { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--text3); padding: 4px 0 8px; flex-wrap: wrap; }
+  .breadcrumb a { color: var(--accent2); text-decoration: none; cursor: pointer; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .breadcrumb span { color: var(--text3); }
+  .global-search { position: relative; display: inline-block; }
+  .global-search input { padding: 5px 10px 5px 28px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; width: 180px; background: #fafafa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") 8px center no-repeat; }
+  .global-search input:focus { border-color: var(--whatsapp-green); outline: none; width: 240px; background-color: #fff; }
+  .global-search-results { position: absolute; top: 100%; right: 0; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-height: 300px; overflow-y: auto; width: 320px; z-index: 100; display: none; }
+  .global-search-results.show { display: block; }
+  .gs-result { padding: 8px 12px; border-bottom: 1px solid #f0f0f0; cursor: pointer; font-size: 12px; }
+  .gs-result:hover { background: #f5f5f5; }
+  .gs-result .gs-title { font-weight: 600; color: var(--accent); }
+  .gs-result .gs-preview { color: var(--text3); font-size: 11px; margin-top: 2px; }
+  .notification-bell { position: relative; cursor: pointer; padding: 4px 8px; font-size: 16px; }
+  .notification-bell .badge { position: absolute; top: 0; right: 2px; background: #f44336; color: #fff; font-size: 9px; padding: 1px 4px; border-radius: 8px; min-width: 16px; text-align: center; }
+  .notification-dropdown { position: absolute; top: 100%; right: 0; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 300px; max-height: 400px; overflow-y: auto; z-index: 100; display: none; }
+  .notification-dropdown.show { display: block; }
+  .notif-item { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; font-size: 12px; cursor: pointer; }
+  .notif-item:hover { background: #f9f9f9; }
+  .notif-item .notif-time { color: var(--text3); font-size: 10px; margin-top: 2px; }
+  .notif-item.unread { background: #e8f5e9; }
+  .btn {
+    padding: 8px 16px; border: none; border-radius: 6px; font-size: 13px;
+    font-weight: 600; cursor: pointer; transition: opacity 0.15s;
+  }
+  .btn:hover { opacity: 0.85; }
+  .btn-primary { background: var(--whatsapp-green); color: #fff; }
+  .btn-outline { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
+  .btn-ghost { background: transparent; color: var(--text2); padding: 8px 10px; font-size: 12px; }
+  .btn-sm { padding: 4px 10px; font-size: 11px; border-radius: 4px; }
+
+  /* Reply card */
+  .reply-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); display: none; }
+  .reply-card.show { display: block; }
+  .reply-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 14px; border-bottom: 1px solid #f0f0f0;
+  }
+  .reply-header span { font-size: 13px; font-weight: 600; color: var(--text2); }
+  .reply-header .hint { font-size: 11px; color: var(--text3); }
+  .reply-body {
+    width: 100%; min-height: 80px; padding: 14px; border: none; outline: none;
+    font-size: 14px; line-height: 1.6; font-family: inherit; resize: vertical;
+    background: #fafdfa; color: var(--text); border-bottom: 1px solid #f0f0f0;
+  }
+  .reply-body:focus { background: #fff; }
+  .reply-actions { display: flex; gap: 8px; padding: 8px 14px 12px; flex-wrap: wrap; align-items: center; }
+  .copy-btn { background: var(--whatsapp-green); color: #fff; }
+  .copy-btn.copied { background: #4caf50; }
+  
+  /* Scenarios */
+  .quick-title { font-size: 13px; color: var(--text3); margin-bottom: 4px; }
+  .scenarios { display: flex; flex-wrap: wrap; gap: 6px; }
+  .scenario {
+    padding: 6px 12px; border: 1px solid var(--border); border-radius: 16px;
+    background: #fff; font-size: 12px; color: var(--text2); cursor: pointer;
+    transition: all 0.15s; white-space: nowrap;
+  }
+  .scenario:hover { border-color: var(--whatsapp-green); color: var(--accent); }
+  .scenario.auto { border-style: dashed; border-color: var(--star); }
+
+  /* Library */
+  .library { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; flex: 1; min-height: 0; }
+  .lib-header {
+    padding: 10px 14px; border-bottom: 1px solid #f0f0f0;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .lib-header .title { font-size: 13px; font-weight: 600; color: var(--text2); }
+  .lib-search {
+    flex: 1; min-width: 120px; padding: 5px 10px; border: 1px solid var(--border);
+    border-radius: 6px; font-size: 12px; outline: none; background: #fafafa;
+  }
+  .lib-search:focus { border-color: var(--whatsapp-green); }
+  .lib-count { font-size: 11px; color: var(--text3); }
+  .lib-list { flex: 1; overflow-y: auto; min-height: 0; }
+  .lib-item {
+    padding: 12px 14px; border-bottom: 1px solid #f5f5f5;
+    cursor: pointer; transition: background 0.1s; position: relative;
+  }
+  .lib-item:hover { background: #fafdfa; }
+  .lib-item .lib-tag {
+    display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px;
+    background: var(--accent-light); color: var(--accent); margin-bottom: 4px;
+  }
+  .lib-item .lib-text {
+    font-size: 13px; line-height: 1.5; color: var(--text);
+    white-space: pre-wrap; word-break: break-word;
+    
+  }
+  .lib-item .lib-actions {
+    display: flex; gap: 6px; margin-top: 6px; opacity: 0; transition: opacity 0.15s;
+  }
+  .lib-item:hover .lib-actions { opacity: 1; }
+  .lib-item .lib-time { font-size: 10px; color: var(--text3); position: absolute; top: 12px; right: 14px; }
+  .lib-empty { padding: 28px; text-align: center; color: var(--text3); font-size: 13px; line-height: 1.8; }
+
+  /* Loading */
+  .loading {
+    display: inline-block; width: 14px; height: 14px; border: 2px solid #ddd;
+    border-top-color: var(--whatsapp-green); border-radius: 50%;
+    animation: spin 0.6s linear infinite; margin-right: 6px; vertical-align: middle;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: #333; color: #fff; padding: 10px 20px; border-radius: 20px;
+    font-size: 13px; z-index: 999; opacity: 0; transition: opacity 0.3s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+
+  /* Edit modal */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 100;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal {
+    background: #fff; border-radius: var(--radius); max-width: 560px; width: 100%;
+    max-height: 80vh; display: flex; flex-direction: column;
+  }
+  .modal-header {
+    padding: 12px 16px; border-bottom: 1px solid #f0f0f0;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .modal-header span { font-weight: 600; font-size: 14px; }
+  .modal textarea {
+    flex: 1; padding: 14px; border: none; outline: none; font-size: 14px;
+    font-family: inherit; line-height: 1.6; resize: none; min-height: 180px;
+  }
+  .modal-footer { padding: 10px 16px; border-top: 1px solid #f0f0f0; display: flex; gap: 8px; justify-content: flex-end; }
+  .modal input { padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; outline: none; flex: 1; }
+  .modal input:focus { border-color: var(--whatsapp-green); }
+
+
+/* Logout */
+
+/* Selling Points Generator */
+.selling-dim-grid {
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.selling-dim-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 10px; border: 1px solid var(--border);
+  border-radius: 14px; font-size: 11px; color: var(--text2);
+  cursor: pointer; background: #fff; user-select: none;
+  transition: all 0.15s;
+}
+.selling-dim-tag:hover { border-color: var(--whatsapp-green); color: var(--accent); }
+.selling-dim-tag input[type="checkbox"] { display: none; }
+.selling-dim-tag.checked {
+  background: var(--accent-light); border-color: var(--whatsapp-green);
+  color: var(--accent); font-weight: 600;
+}
+.selling-results { border-top: 1px solid #f0f0f0; }
+.selling-result-card {
+  padding: 12px 14px; border-bottom: 1px solid #f5f5f5;
+  cursor: pointer; transition: background 0.15s;
+}
+.selling-result-card:hover { background: #fafdfa; }
+.selling-result-card.selected {
+  background: #f0fdf4; border-left: 3px solid var(--whatsapp-green);
+}
+.selling-result-label {
+  font-size: 11px; font-weight: 600; color: var(--accent);
+  margin-bottom: 4px;
+}
+.selling-result-text {
+  font-size: 12px; line-height: 1.7; color: var(--text);
+  white-space: pre-wrap; word-break: break-word;
+}
+.selling-result-actions { margin-top: 8px; display: flex; gap: 6px; }
+
+.logout-btn {
+  background: none; border: 1px solid #e0e0e0; color: var(--text3); cursor: pointer;
+  font-size: 11px; padding: 4px 10px; border-radius: 4px;
+}
+.logout-btn:hover { color: #ef4444; border-color: #ef4444; }
+  .app-nav { display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 10px; background: #fff; border-radius: 10px; border: 1px solid var(--border); padding: 3px; }
+  .app-nav a { flex: 1; text-align: center; padding: 7px 10px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--text2); text-decoration: none; cursor: pointer; transition: all .15s; }
+  .app-nav a:hover { background: #f0f0f0; }
+  .app-nav a.active { background: var(--accent2); color: #fff; }
+  #whatsappView, #copilotView { display: none; }
+  #whatsappView.active, #copilotView.active { display: block; }
+  .copilot-card { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:14px; margin-bottom:10px; }
+  .copilot-card label { font-size:11px; font-weight:600; color:var(--text2); display:block; margin-bottom:3px; }
+  .copilot-card input,.copilot-card select { width:100%; padding:7px 9px; border:1px solid var(--border); border-radius:6px; font-size:13px; font-family:inherit; outline:none; }
+  .copilot-card input:focus { border-color:var(--accent2); }
+  .copilot-row { display:flex; gap:8px; margin-bottom:8px; }
+  /* RTL support for Arabic (9.15) */
+  html[dir="rtl"] .app-nav a { text-align: center; }
+  html[dir="rtl"] .reply-header { flex-direction: row-reverse; }
+  html[dir="rtl"] .copilot-row { flex-direction: row-reverse; }
+  html[dir="rtl"] .header div[style*="justify-content"] { flex-direction: row-reverse; }
+  .copilot-row > div { flex:1; }
+</style>
+</head>
+<body>
+
+<div class="app-nav" id="appNav">
+<a class="active" onclick="switchAppView('whatsapp')" id="navWhatsapp" data-i18n="nav_write" data-dropdown="write">💬 写话术</a>
+<a onclick="switchAppView('copilot')" id="navCopilot" data-i18n="nav_analyze" data-dropdown="analyze">🤖 分析客户</a>
+<a onclick="switchAppView('executive')" id="navExecutive" data-i18n="nav_exec" data-dropdown="exec">🏢 业绩问</a>
+<a href="/quotation" data-i18n="nav_quote">💰 发报价</a>
+<a href="/strategy" data-i18n="nav_strategy">📊 定策略</a>
+<a href="/knowledge" data-i18n="nav_kb">📚 知识库</a>
+<a href="/import" data-i18n="nav_import">📥 导入</a>
+</div>
+<div id="whatsappView" class="active">
+<div class="container">
+  <div class="mobile-tabs">
+    <div class="mobile-tab active" onclick="switchMobileTab('main')" data-i18n="mobile_tab_input">📝 输入 & 回复</div>
+    <div class="mobile-tab" onclick="switchMobileTab('library')" data-i18n="mobile_tab_library">📚 话术库</div>
+  </div>
+  <div class="main-col">
+  <div class="header">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:4px">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <a href="https://genban.ai/" style="color:var(--text3);text-decoration:none;font-size:12px;padding:3px 6px">← 首页</a>
+        <a href="/getting-started" style="color:var(--accent2);text-decoration:none;font-size:11px;padding:2px 6px;background:#e8f5e9;border-radius:4px">❓ 帮助</a>
+        <span style="font-size:10px;color:#4caf50;background:#e8f5e9;padding:2px 6px;border-radius:4px;white-space:nowrap">🔒 SSL 加密</span>
+        <span style="font-size:10px;color:#1565c0;background:#e3f2fd;padding:2px 6px;border-radius:4px;white-space:nowrap">ISO 27001</span>
+      </div>
+      <select id="langSelect" onchange="setLanguage(this.value)" style="padding:3px 6px;border:1px solid var(--border);border-radius:4px;font-size:11px;background:var(--card);color:var(--text2);cursor:pointer">
+        <option value="zh">🇨🇳 中文</option>
+        <option value="en">🇺🇸 EN</option>
+        <option value="es">🇪🇸 ES</option>
+        <option value="fr">🇫🇷 FR</option>
+        <option value="ar">🇸🇦 AR</option>
+        <option value="ru">🇷🇺 RU</option>
+        <option value="pt">🇵🇹 PT</option>
+        <option value="de">🇩🇪 DE</option>
+        <option value="ja">🇯🇵 JA</option>
+        <option value="ko">🇰🇷 KO</option>
+        <option value="th">🇹🇭 TH</option>
+        <option value="vi">🇻🇳 VI</option>
+        <option value="id">🇮🇩 ID</option>
+        <option value="tr">🇹🇷 TR</option>
+        <option value="hi">🇮🇳 HI</option>
+        <option value="it">🇮🇹 IT</option>
+      </select>
+      <div style="flex:1"></div>
+    </div>
+    <h1 data-i18n="title">📱 WhatsApp 跟单助手</h1>
+    <p id="headerProduct">LOGO 外贸专用</p>
+    <div style="margin-top:6px;display:flex;align-items:center;justify-content:center;gap:8px">
+      <span style="font-size:12px;color:var(--text3)" data-i18n="salesperson">业务员：</span>
+      <input id="userName" data-i18n-placeholder="name_placeholder" placeholder="输入名字" style="padding:4px 10px;border:1px solid var(--border);border-radius:4px;font-size:12px;width:120px;text-align:center" onchange="saveUserName()">
+      <button class="btn btn-ghost" onclick="toggleStats()" style="font-size:11px" title="使用统计" data-i18n-title="stats_btn">📊 统计</button>
+      <button class="btn btn-ghost" onclick="showSettings()" style="font-size:11px" title="行业设置" data-i18n-title="settings_btn">⚙️ 设置</button> <span id="inviteBadge" class="invite-badge" style="display:none" title="点击复制团队邀请码" onclick="copyInviteCode()">👥 <strong id="inviteCodeText"></strong> <span style="font-size:10px">📋</span></span>
+    </div>
+    <div id="statsPanel" style="display:none;margin-top:8px;padding:10px;background:var(--card);border:1px solid var(--border);border-radius:6px;font-size:12px;text-align:left;max-width:300px;margin-left:auto;margin-right:auto"></div>
+  </div>
+
+  <div id="inviteBar" style="display:none;background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid #bbf7d0;border-radius:8px;padding:8px 16px;text-align:center;margin-bottom:8px;cursor:pointer" onclick="copyInviteCode()" title="点击复制邀请码">
+    <span style="font-size:13px;font-weight:600;color:#065f46">👥 团队邀请码：<strong id="inviteBarCode" style="font-size:18px;letter-spacing:3px"></strong></span>
+    <span style="font-size:11px;color:#166534;margin-left:8px">📋 点击复制 — 发给同事注册时输入即可加入团队</span>
+  </div>
+
+  <div class="howto" data-i18n="guide">💡 客户发消息 → 你贴进来 → <b>生成回复</b> → <b>自己修改</b> → 点<b>复制回复</b>，自动保存到话术库</div>
+
+  <div class="input-card">
+    <label data-i18n="input_label">📥 粘贴客户的消息</label>
+    <textarea id="customerMsg" placeholder="例如：Hi, what is your MOQ for nylon cable ties?" oninput="autoMatchLibrary()"></textarea>
+    <div class="btns">
+      <button class="btn btn-primary" id="genBtn" onclick="generateReply()" data-i18n="gen_btn">⚡ 生成回复</button>
+      <button class="btn btn-outline" onclick="document.getElementById('customerMsg').value=''; document.getElementById('replyCard').classList.remove('show'); clearTagFilter()"><span data-i18n="clear_btn">清空</span></button>
+    </div>
+  </div>
+
+  <div class="reply-card" id="replyCard">
+    <div class="reply-header">
+      <span data-i18n="reply_header">📤 编辑回复（可直接修改）</span>
+      <span class="hint" data-i18n="reply_hint">点击文字直接改</span>
+    </div>
+    <textarea class="reply-body" id="replyBody" placeholder="回复内容会出现在这里..." oninput="onReplyEdited()"></textarea>
+    <div style="display:flex; align-items:center; gap:8px; padding:8px 14px; border-top:1px solid #f0f0f0">
+      <span style="font-size:12px; color:var(--text3); white-space:nowrap" data-i18n="tag_label">标签：</span>
+      <select id="replyTag" onchange="currentTag=this.value" style="padding:4px 8px; border:1px solid var(--border); border-radius:4px; font-size:12px; background:#fff; color:var(--text)">
+        <option value="询盘">询盘</option>
+        <option value="报价">报价</option>
+        <option value="样品">样品</option>
+        <option value="交期">交期</option>
+        <option value="砍价">砍价</option>
+        <option value="付款">付款</option>
+        <option value="OEM">OEM</option>
+        <option value="物流">物流</option>
+        <option value="逼单">逼单</option>
+        <option value="自报家门">自报家门</option>
+        <option value="通用">通用</option>
+      </select>
+    </div>
+    <div class="reply-actions">
+      <button class="btn copy-btn" id="copyBtn" onclick="copyReply()" data-i18n="copy_btn">📋 复制回复</button>
+      
+      <button class="btn btn-ghost" onclick="regenerate()" data-i18n="regenerate_btn">🔄 重新生成</button>
+    </div>
+    <div id="similarScripts" style="display:none; border-top:1px solid #f0f0f0; padding:10px 14px 12px">
+      <div style="font-size:12px; font-weight:600; color:var(--text3); margin-bottom:8px">📚 推荐话术（同类中使用最多的经典话术，星级越高 = 用得越好）</div>
+      <div id="similarList" style="display:flex; flex-direction:column; gap:6px"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="quick-title" data-i18n="scenarios_title">📌 快捷场景<span style="font-size:10px;color:var(--text3);margin-left:4px">（按使用频率排序）</span></div>
+    <div class="scenarios" id="scenarios"></div>
+  </div>
+
+  </div><!-- end main-col -->
+  <div class="side-col">
+  <div class="library">
+    <div class="lib-header">
+      <span class="title" data-i18n="library_title">📚 我的话术库</span>
+      <span class="lib-count" id="libCount">共 0 条话术</span>
+      <input class="lib-search" id="libSearch" data-i18n-placeholder="library_search" placeholder="搜索话术内容...">
+      <button class="btn btn-ghost" id="clearFilterBtn" onclick="clearTagFilter()" style="display:none; font-size:11px; padding:4px 8px" data-i18n="clear_filter">✕ 显示全部</button>
+    </div>
+    <div class="lib-list" id="libList">
+      <div class="lib-empty">还没有保存话术<br>生成回复后点 <b>📋 复制回复</b> 自动保存<br><span style="font-size:11px;color:var(--text3)">⭐ = 使用次数，用得越多星级越高</span></div>
+    </div>
+  </div>
+  </div><!-- end side-col -->
+</div><!-- end container -->
+</div><!-- end whatsappView -->
+
+<div id="copilotView">
+<div class="copilot-mobile-tabs" style="display:flex;gap:2px;margin-bottom:8px">
+  <div class="mobile-tab active" onclick="copMobileTab('input')" id="copMobileInput">📝 输入</div>
+  <div class="mobile-tab" onclick="copMobileTab('results')" id="copMobileResults">📄 结果</div>
+</div>
+<style>
+@media (min-width:861px){ .copilot-mobile-tabs { display:none !important; } }
+.copilot-hide { display: none !important; }
+</style>
+<div class="container" style="max-width:700px">
+<div style="margin-bottom:14px">
+<h2 style="font-size:18px;color:var(--accent)">🤖 Sales Copilot</h2>
+<p style="font-size:12px;color:var(--text3);margin-top:2px">输入客户信息，一键生成开发方案</p>
+</div>
+<div class="copilot-card" id="copInputSection">
+<div class="copilot-row">
+<div><label>客户名称 *</label><input id="copCompany" placeholder="如 ABC Company GmbH"></div>
+<div><label>目标国家</label><select id="copCountry"><option value="">选择...</option><option value="DE">德国</option><option value="US">美国</option><option value="GB">英国</option><option value="FR">法国</option><option value="NL">荷兰</option><option value="JP">日本</option><option value="AE">阿联酋</option><option value="AU">澳洲</option></select></div>
+</div>
+<div class="copilot-row">
+<div><label>网站</label><input id="copWebsite" placeholder="company.com"></div>
+<div><label>产品</label><input id="copProduct" placeholder="nylon cable ties"></div>
+</div>
+<div class="copilot-row">
+<button class="btn" onclick="runCopilotGenerate()" style="flex:1">🚀 生成方案</button>
+<button class="btn btn-outline" onclick="document.getElementById('copResults').classList.add('copilot-hide');" style="flex:0">🗑</button>
+</div>
+</div>
+<div id="copResults" class="copilot-hide" id="copResultsSection">
+<div id="copLoading" style="text-align:center;padding:30px;color:var(--text3)">🌍 分析中...</div>
+<div id="copContent">
+<div class="panel" style="margin-bottom:8px"><div class="reply-header"><span>🔍 客户分析</span></div><div class="reply-body" id="copAnalysis" style="max-height:300px;white-space:pre-wrap">等待分析...</div></div>
+<div class="panel" style="margin-bottom:8px"><div class="reply-header"><span>📨 Email</span><div><span class="btn btn-sm btn-outline" onclick="copCopy('copEmail')">📋</span></div></div><div class="reply-body" id="copEmail" style="max-height:200px;white-space:pre-wrap">...</div></div>
+<div class="panel" style="margin-bottom:8px"><div class="reply-header"><span>💬 WhatsApp</span><div><span class="btn btn-sm btn-outline" onclick="copCopy('copWhatsapp')">📋</span></div></div><div class="reply-body" id="copWhatsapp" style="max-height:200px;white-space:pre-wrap">...</div></div>
+<div class="panel" style="margin-bottom:8px"><div class="reply-header"><span>📱 LinkedIn</span><div><span class="btn btn-sm btn-outline" onclick="copCopy('copLinkedin')">📋</span></div></div><div class="reply-body" id="copLinkedin" style="max-height:200px;white-space:pre-wrap">...</div></div>
+<div class="panel" style="margin-bottom:8px"><div class="reply-header"><span>📅 跟进计划</span></div><div class="reply-body" id="copFollowup" style="max-height:200px;white-space:pre-wrap">...</div></div>
+</div>
+</div>
+</div>
+<br>
+</div>
+
+<script>
+function copMobileTab(tab){
+  if(tab == 'input'){ document.getElementById('copInputSection').style.display=''; document.getElementById('copResultsSection').style.display='none'; } 
+  else { document.getElementById('copInputSection').style.display='none'; document.getElementById('copResultsSection').style.display=''; }
+  document.querySelectorAll('#copilotView .mobile-tab').forEach(function(e){e.classList.remove('active');});
+  document.getElementById('copMobile'+tab.charAt(0).toUpperCase()+tab.slice(1)).classList.add('active');
+}
+var _copToken = localStorage.getItem('genban_token');
+async function copApi(m,p,b) {
+  var h={'Content-Type':'application/json'};
+  if(_copToken) h['Authorization']='Bearer '+_copToken;
+  var r=await fetch(p,{method:m,headers:h,body:b?JSON.stringify(b):undefined});
+  var d=await r.json();
+  if(!r.ok) throw new Error(d.error?.message||'API Error');
+  return d;
+}
+function copCopy(id) {
+  var el=document.getElementById(id); if(!el) return;
+  var t=el.textContent||el.innerText;
+  navigator.clipboard.writeText(t).then(function(){var e=event.target;var o=e.textContent;e.textContent='✔';setTimeout(function(){e.textContent=o;},1500);});
+}
+async function runCopilotGenerate() {
+  var company=document.getElementById('copCompany').value.trim();
+  var website=document.getElementById('copWebsite').value.trim();
+  var country=document.getElementById('copCountry').value;
+  var r=document.getElementById('copResults'),l=document.getElementById('copLoading'),c=document.getElementById('copContent');
+  if(!company&&!website){alert('请输入客户名称或网站');return;}
+  r.classList.remove('copilot-hide');l.style.display='';c.style.display='none';
+  try{
+    var res=await copApi('POST','/api/copilot/generate',{company_name:company,website:website,product_keyword:document.getElementById('copProduct').value,target_country:country});
+    l.style.display='none';c.style.display='';document.getElementById('copDeep').style.display='';
+    document.getElementById('copAnalysis').textContent=res.analysis?'网站: '+(res.analysis.domain||'')+'\nSSL: '+(res.analysis.has_ssl?'Yes':'No')+'\n产品: '+(res.analysis.has_products?'Yes':'No')+'\n联系: '+(res.analysis.has_contact?'Yes':'No')+'\n进口信号: '+(res.analysis.import_signals||0):'分析未能完成';
+    document.getElementById('copEmail').textContent=res.email||'暂无';
+    document.getElementById('copWhatsapp').textContent=res.whatsapp||'暂无';
+    document.getElementById('copLinkedin').textContent=res.linkedin||'暂无';
+    if(res.followup_plan&&res.followup_plan.length){var fp='';res.followup_plan.forEach(function(s){fp+='Day '+s.day+' | '+s.channel+': '+s.action+'\n';});document.getElementById('copFollowup').textContent=fp;}
+async function runDeepAnalysis() {
+  var company=document.getElementById('copCompany').value.trim();
+  var website=document.getElementById('copWebsite').value.trim();
+  if(!company&&!website){alert('请输入客户名称或网站');return;}
+  var d=document.getElementById('copDeep'),l=document.getElementById('deepLoading'),c=document.getElementById('deepContent');
+  d.style.display='';l.style.display='';c.style.display='none';
+  try{
+    var res=await copApi('POST','/api/analysis/deep',{company_name:company,website:website||company+'.com'});
+    l.style.display='none';c.style.display='';
+    var p=(res.strategy||{}).company_profile||{};var h='<strong>'+(res.company_name||'')+'</strong>';h+='<br>';h+='行业: '+(p.likely_industry||'-')+' | 类型: '+(p.company_type||'-')+' | 规模: '+(p.estimated_size||'-')+'<br>';h+='采购意愿: '+(p.sourcing_readiness||'-')+'/10 | 评分: '+(res.grade||'-')+' ('+(res.score||0)+'/100)';
+    document.getElementById('deepProfile').innerHTML=h;
+    var i=(res.strategy||{}).import_analysis||{};var ih='进口可能: <strong>'+(i.import_likelihood||'-')+'</strong>/10';ih+='<br>采购状态: '+(i.likely_sourcing_status||'-');if(i.import_signals_detected&&i.import_signals_detected.length){ih+='<br><br><strong>进口信号:</strong><br>';for(var si=0;si<i.import_signals_detected.length;si++){ih+='&bull; '+i.import_signals_detected[si]+'<br>'}};
+    document.getElementById('deepImport').innerHTML=ih;
+    var cs=(res.strategy||{}).contact_strategy||{};var csh='最佳渠道: <strong>'+(cs.best_channel||'-')+'</strong><br>';csh+='最佳联系人: '+(cs.best_contact_role||'-')+'<br>';csh+='切入点: '+(cs.personalization_hook||'-');if(res.contacts&&res.contacts.emails&&res.contacts.emails.length){csh+='<br><br><strong>邮箱:</strong><br>';for(var ei=0;ei<res.contacts.emails.length;ei++){csh+='&bull; '+res.contacts.emails[ei]+'<br>'}};
+    document.getElementById('deepContact').innerHTML=csh;
+    var op=(res.strategy||{}).outreach_plan||{};var oph='语气: <strong>'+(op.tone||'-')+'</strong><br>';if(op.key_value_propositions&&op.key_value_propositions.length){oph+='<br><strong>价值主张:</strong><br>';for(var vi=0;vi<op.key_value_propositions.length;vi++){oph+='&bull; '+op.key_value_propositions[vi]+'<br>'}};oph+='<br><strong>节奏:</strong> '+(op.follow_up_cadence||'-');
+    document.getElementById('deepOutreach').innerHTML=oph;
+    var rk=(res.strategy||{}).risk_assessment||{};var rh='总体风险: <strong>'+(rk.overall_risk||'-')+'</strong><br>';if(rk.red_flags&&rk.red_flags.length){rh+='<br><strong>红灯:</strong><br>';for(var ri=0;ri<rk.red_flags.length;ri++){rh+='⚠️ '+rk.red_flags[ri]+'<br>'}};if(rk.green_flags&&rk.green_flags.length){rh+='<br><strong>绿灯:</strong><br>';for(var gi=0;gi<rk.green_flags.length;gi++){rh+='✅ '+rk.green_flags[gi]+'<br>'}};
+    document.getElementById('deepRisk').innerHTML=rh;
+    document.getElementById('deepSummary').innerHTML=(res.strategy||{}).strategy_summary||'无策略总结';
+  }catch(e){alert('深度分析失败: '+e.message);l.style.display='none';c.style.display='';}
+}
+    else document.getElementById('copFollowup').textContent='没有跟进计划';
+  }catch(e){alert('生成失败: '+e.message);l.style.display='none';c.style.display='';}
+}
+
+<div id="executiveView" class="copilot-hide">
+<div style="margin-bottom:14px">
+<h2 style="font-size:18px;color:var(--accent)">🏢 AI 销售总监</h2>
+<p style="font-size:12px;color:var(--text3);margin-top:2px">用自然语言询问业务数据，获取深度分析</p>
+</div>
+<div class="copilot-card" id="copInputSection">
+<div style="display:flex;gap:8px;margin-bottom:8px">
+  <button class="btn" onclick="runExecAsk()" style="flex:0 0 auto">🔍 询问</button>
+  <input id="execQuestion" placeholder="输入你的问题，如：为什么订单下降了？" style="flex:1;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;outline:none" onkeydown="if(event.key==='Enter')runExecAsk()">
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+  <span class="btn btn-sm btn-outline" style="font-size:11px;cursor:pointer" onclick="document.getElementById('execQuestion').value='哪个市场最好做？';runExecAsk()">🌍 市场分析</span>
+  <span class="btn btn-sm btn-outline" style="font-size:11px;cursor:pointer" onclick="document.getElementById('execQuestion').value='哪个业务员最好？';runExecAsk()">👥 业绩排名</span>
+  <span class="btn btn-sm btn-outline" style="font-size:11px;cursor:pointer" onclick="document.getElementById('execQuestion').value='近期业务怎么样？';runExecAsk()">📊 近期趋势</span>
+  <span class="btn btn-sm btn-outline" style="font-size:11px;cursor:pointer" onclick="document.getElementById('execQuestion').value='订单下降的原因？';runExecAsk()">📉 订单分析</span>
+</div>
+</div>
+<div id="execResults" class="copilot-hide">
+<div id="execLoading" style="text-align:center;padding:30px;color:var(--text3)">🔍 分析中...</div>
+<div id="execContent">
+  <div class="panel" style="margin-bottom:8px"><div class="reply-header"><span>💬 AI 回答</span></div><div class="reply-body" id="execAnswer" style="max-height:400px;overflow-y:auto;white-space:pre-wrap;font-size:14px;line-height:1.7"></div></div>
+  <div class="panel" style="margin-bottom:8px;display:none" id="execDataPanel"><div class="reply-header"><span>📊 数据详情</span></div><div class="reply-body" id="execData" style="font-size:11px;max-height:250px;overflow-y:auto"></div></div>
+</div>
+</div>
+
+async function runExecAsk(){
+  var q=document.getElementById('execQuestion').value.trim();if(!q){alert('请输入问题');return;}var t=localStorage.getItem('genban_token');if(!t){alert('请先登录');return;}var r=document.getElementById('execResults'),l=document.getElementById('execLoading'),c=document.getElementById('execContent');r.classList.remove('copilot-hide');l.style.display='';c.style.display='none';try{var res=await fetch('/api/executive/ask',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({question:q})});var d=await res.json();l.style.display='none';c.style.display='';var ans=d.answer||d.error?.message||'暂无回答';document.getElementById('execAnswer').innerHTML=ans;if(d.data&&d.data.length){var dp='<table style="width:100%;font-size:11px;border-collapse:collapse"><tr>';for(var k in d.data[0])dp+='<th style="text-align:left;padding:4px;border-bottom:1px solid #ddd">'+k+'</th>';dp+='</tr>';for(var i=0;i<d.data.length;i++){dp+='<tr>';for(var k in d.data[i])dp+='<td style="padding:4px;border-bottom:1px solid #eee">'+d.data[i][k]+'</td>';dp+='</tr>'}dp+='</table>';document.getElementById('execData').innerHTML=dp;document.getElementById('execDataPanel').style.display='';if(d.key_insight){document.getElementById('execAnswer').innerHTML+='<br><br><strong>💡 核心发现:</strong> '+d.key_insight;}if(d.next_question_hint){document.getElementById('execAnswer').innerHTML+='<br><br>🤖 <span style="color:var(--accent2);cursor:pointer" onclick="document.getElementById(\'execQuestion\').value=\''+d.next_question_hint.replace(/'/g,'')+'\';runExecAsk()">'+d.next_question_hint+'</span>';}}catch(e){alert('查询失败: '+e.message);l.style.display='none';}}
+// Onboarding guide logic (9.2)
+function checkOnboarding(){
+  var token = localStorage.getItem('genban_token');
+  var dismissed = localStorage.getItem('genban_onboarding_dismissed');
+  if(token && !dismissed){
+    // Check if user has generated scripts
+    fetch('/api/scripts/history?page_size=1',{headers:{'Authorization':'Bearer '+token}})
+      .then(function(r){return r.json()}).then(function(d){
+        var count = d.total || d.scripts?.length || 0;
+        if(count === 0){ document.getElementById('onboardingGuide').classList.add('show'); }
+      }).catch(function(){});
+  }
+}
+function dismissOnboarding(){
+  localStorage.setItem('genban_onboarding_dismissed','1');
+  document.getElementById('onboardingGuide').classList.remove('show');
+}
+// Auto-check onboarding on page load
+setTimeout(checkOnboarding, 1000);
+// Update breadcrumb on page load (9.3)
+function updateBreadcrumb(label) {
+  var el = document.getElementById('currentPageLabel');
+  if(el) el.textContent = label || '首页';
+}
+// Global search (9.8)
+function doGlobalSearch(q) {
+  var resultsDiv = document.getElementById('globalSearchResults');
+  if(!q || q.length < 2){ resultsDiv.classList.remove('show'); return; }
+  var token = localStorage.getItem('genban_token');
+  if(!token){ resultsDiv.innerHTML='<div class="gs-result" style="color:var(--text3)">请先登录</div>'; resultsDiv.classList.add('show'); return; }
+  fetch('/api/knowledge/search',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({query:q})})
+    .then(function(r){return r.json()}).then(function(d){
+      var html='';var results=d.results||[];
+      if(results.length===0){html='<div class="gs-result" style="color:var(--text3)">无结果</div>';}
+      else{results.slice(0,5).forEach(function(r){html+='<div class="gs-result" onclick="navigateToSearchResult(''+encodeURIComponent(r.doc_name||'')+'')"><div class="gs-title">'+(r.doc_name||'知识卡片')+'</div><div class="gs-preview">'+r.chunk_text.substring(0,80)+'...</div></div>';});}
+      resultsDiv.innerHTML=html;resultsDiv.classList.add('show');
+    }).catch(function(){resultsDiv.classList.remove('show');});
+}
+var debouncedGlobalSearch = (function(){var t;return function(q){clearTimeout(t);t=setTimeout(function(){doGlobalSearch(q);},300);};})();
+function navigateToSearchResult(docName){ window.location.href='/knowledge'; }
+// User menu (9.9)
+function toggleUserMenu(){
+  var m=document.getElementById('userMenu');
+  if(m) m.classList.toggle('show');
+}
+function logoutUser(){
+  localStorage.removeItem('genban_token');
+  localStorage.removeItem('genban_current_view');
+  window.location.reload();
+}
+// Init user info from JWT
+(function(){
+  try{
+    var t=localStorage.getItem('genban_token');
+    if(t){
+      var p=t.split('.')[1];
+      if(p){
+        var d=JSON.parse(atob(p.replace(/-/g,'+').replace(/_/g,'/')));
+        var nameEl=document.getElementById('userMenuName');
+        var avatarEl=document.getElementById('avatarInitial');
+        if(nameEl) nameEl.textContent=d.email||'用户';
+        if(avatarEl) avatarEl.textContent=(d.email||'U')[0].toUpperCase();
+      }
+    }
+  }catch(e){}
+})();
+// Mobile nav dropdown (9.35)
+document.querySelectorAll('[data-dropdown]').forEach(function(el){
+  el.addEventListener('click', function(e){
+    // On mobile (<768px), toggle works as click-to-navigate already via switchAppView
+    // On desktop, we keep the default navigation behavior
+  });
+});
+// Close user menu on outside click
+document.addEventListener('click',function(e){if(!e.target.closest('#userAvatar')&&!e.target.closest('#userMenu')){var m=document.getElementById('userMenu');if(m)m.classList.remove('show');}});
+// Close search on click outside
+document.addEventListener('click',function(e){if(!e.target.closest('.global-search')){var r=document.getElementById('globalSearchResults');if(r)r.classList.remove('show');}});
+// Notification center (9.11)
+function toggleNotifications(){
+  var d=document.getElementById('notifDropdown');
+  if(d){d.classList.toggle('show');loadNotifications();}
+}
+function loadNotifications(){
+  var d=document.getElementById('notifDropdown');if(!d)return;
+  var token=localStorage.getItem('genban_token');if(!token){d.innerHTML='<div style="padding:12px;font-size:12px;color:var(--text3);text-align:center">请先登录</div>';return;}
+  fetch('/api/notifications',{headers:{'Authorization':'Bearer '+token}})
+    .then(function(r){return r.json()}).then(function(data){
+      var notifs=data.notifications||[];var badge=document.getElementById('notifBadge');
+      if(notifs.length===0){d.innerHTML='<div style="padding:12px;font-size:12px;color:var(--text3);text-align:center">暂无新通知</div>';if(badge)badge.style.display='none';return;}
+      var html='';var unread=0;
+      notifs.slice(0,10).forEach(function(n){if(!n.read)unread++;html+='<div class="notif-item'+(n.read?'':' unread')+'">'+n.message+'<div class="notif-time">'+n.created_at+'</div></div>';});
+      d.innerHTML=html;if(badge){badge.textContent=unread;badge.style.display=unread>0?'':'none';}
+    }).catch(function(){});
+}
+// Check notifications every 60s
+setInterval(loadNotifications, 60000);
+// Role-based nav (9.4) — show role badge from JWT
+(function(){try{var t=localStorage.getItem('genban_token');if(t){var p=t.split('.')[1];if(p){var d=JSON.parse(atob(p.replace(/-/g,'+').replace(/_/g,'/')));var r=d.role||'member';var badge=document.getElementById('roleBadge');if(badge){var roles={admin:'👑 管理员',manager:'🔷 经理',member:'👤 业务员'};badge.textContent=roles[r]||'👤 业务员';}}}
+// Update breadcrumb based on URL
+var path=window.location.pathname;var labels={'/':'首页','/quotation':'报价','/strategy':'策略','/knowledge':'知识库','/import':'导入','/team':'团队'};
+var label=labels[path]||'应用';var el=document.getElementById('currentPageLabel');if(el)el.textContent=label;}catch(e){}})();
+function switchAppView(v){
+<div id="copDeep" style="display:none;margin-bottom:8px">
+<div style="display:flex;gap:6px;margin-bottom:8px">
+  <button class="btn" onclick="runDeepAnalysis()" style="flex:1">🚀 深度分析</button>
+  <button class="btn btn-outline" onclick="document.getElementById('copDeep').style.display='none'">✕</button>
+</div>
+<div id="deepLoading" style="display:none;text-align:center;padding:20px;color:var(--text3)">🔍 深度分析中...</div>
+<div id="deepContent" style="display:none">
+  <div class="panel" style="margin-bottom:6px"><div class="reply-header"><span>🏢 公司概况</span></div><div class="reply-body" id="deepProfile">-</div></div>
+  <div class="panel" style="margin-bottom:6px"><div class="reply-header"><span>📦 采购分析</span></div><div class="reply-body" id="deepImport">-</div></div>
+  <div class="panel" style="margin-bottom:6px"><div class="reply-header"><span>🎯 联系人策略</span></div><div class="reply-body" id="deepContact">-</div></div>
+  <div class="panel" style="margin-bottom:6px"><div class="reply-header"><span>📋 推广计划</span></div><div class="reply-body" id="deepOutreach">-</div></div>
+  <div class="panel" style="margin-bottom:6px"><div class="reply-header"><span>⚠️ 风险评估</span></div><div class="reply-body" id="deepRisk">-</div></div>
+  <div class="panel" style="margin-bottom:6px"><div class="reply-header"><span>💡 策略总结</span></div><div class="reply-body" id="deepSummary" style="font-weight:600">-</div></div>
+</div>
+</div>
+  var a=document.getElementById(v+'View');if(!a)return;
+  document.querySelectorAll('#whatsappView,#copilotView').forEach(function(e){e.classList.remove('active');});
+  document.querySelectorAll('.app-nav a').forEach(function(e){e.classList.remove('active');});
+  a.classList.add('active');
+  var n=document.getElementById('nav'+v.charAt(0).toUpperCase()+v.slice(1));if(n)n.classList.add('active');
+  // Save current view for page-to-page nav highlight
+  try { localStorage.setItem('genban_current_view', v); } catch(e) {}
+}
+// Auto-highlight current page on load
+(function(){
+  var path = window.location.pathname;
+  var links = document.querySelectorAll('.app-nav a');
+  var found = false;
+  links.forEach(function(l){
+    var h = l.getAttribute('href');
+    if(h && path.indexOf(h) === 0 && h.length > 1){ l.classList.add('active'); found = true; }
+  });
+  if(!found){
+    var v = localStorage.getItem('genban_current_view');
+    if(v){ var el = document.getElementById('nav'+v.charAt(0).toUpperCase()+v.slice(1)); if(el) el.classList.add('active'); }
+  }
+})();
+</script>
+
+<div class="toast" id="toast"></div>
+
+<div class="toast" id="toast"></div>
+
+<link rel="preload" href="/app/js/app.js?v=3" as="script">
+<script type="module" src="/app/js/app.js?v=3" defer></script>
+</body>
+</html>

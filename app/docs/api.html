@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>API 文档 - Genban V3.0</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f5f5f5;color:#1a1a1a;line-height:1.6}
+.container{max-width:900px;margin:0 auto;padding:30px 20px}
+h1{font-size:26px;color:#075e54;margin-bottom:4px}
+.subtitle{font-size:13px;color:#888;margin-bottom:24px}
+.card{background:#fff;border-radius:10px;border:1px solid #e8e8e8;padding:20px;margin-bottom:16px}
+.card h2{font-size:16px;color:#075e54;margin-bottom:6px}
+.card .method{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;color:#fff;margin-right:6px}
+.get{background:#2563eb}
+.post{background:#059669}
+.need{background:#dc2626}
+.free{background:#6b7280}
+.card p{font-size:13px;color:#666;margin-bottom:8px}
+pre{background:#1e293b;color:#e2e8f0;padding:14px;border-radius:8px;font-size:12px;overflow-x:auto;margin:8px 0}
+code{font-family:'SF Mono',Monaco,monospace}
+.url{font-size:14px;font-weight:600;color:#075e54;margin-bottom:4px}
+.endpoints{display:grid;gap:8px;margin:12px 0}
+.ep{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#f8fafc;border-radius:6px;font-size:13px}
+.ep .tag{font-size:10px;padding:2px 6px;border-radius:3px;color:#fff}
+.try-btn{display:inline-block;padding:6px 14px;border-radius:6px;font-size:12px;font-weight:600;text-decoration:none;background:#128c7e;color:#fff;margin-top:6px}
+.try-btn:hover{background:#0d6b5f}
+</style></head><body>
+<div class="container">
+<h1> Genban V3.0 API 文档</h1>
+<p class="subtitle">AI Sales Growth Operating System — 全部 REST API 端点</p>
+
+<div class="card">
+<h2>概览</h2>
+<p>Base URL: <code>https://genban.ai</code></p>
+<p>认证方式: <code>Authorization: Bearer &lt;token&gt;</code> (从 localStorage 获取)</p>
+<p>获取 token: 登录 genban.ai → F12 → Application → Local Storage → <code>genban_token</code></p>
+</div>
+
+<div class="card"><h2><span class="method get">GET</span> <span class="method free">FREE</span> 系统</h2>
+<div class="url">/api/health</div><p>健康检查</p>
+<pre>curl https://genban.ai/api/health</pre></div>
+
+<div class="card"><h2><span class="method post">POST</span> <span class="method free">FREE</span> 报价计算</h2>
+<div class="url">/api/quotations/calculate</div><p>EXW / FOB / CIF / DDP 精确计算（12 航线 + 12 国关税）</p>
+<pre>curl -X POST https://genban.ai/api/quotations/calculate \
+  -H "Content-Type: application/json" \
+  -d '{"unit_cost":0.025,"quantity":10000,"target_country":"DE","profit_margin":20}'</pre></div>
+
+<div class="card"><h2><span class="method get">GET</span> <span class="method free">FREE</span> 参考数据</h2>
+<div class="url">/api/quotations/rates/freight</div><p>获取运费参考表</p>
+<div class="url">/api/quotations/rates/tariff</div><p>获取关税参考表</p>
+<div class="url">/api/quotations/rates/packaging</div><p>获取包装配置表</p></div>
+
+<div class="card"><h2><span class="method post">POST</span> <span class="method need">AUTH</span> 公司分析</h2>
+<div class="url">/api/analysis/company</div><p>网站扫描 + LLM 分析 + 联系人挖掘</p>
+<pre>curl -X POST https://genban.ai/api/analysis/company \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer &lt;token&gt;" \
+  -d '{"website":"example.com"}'</pre></div>
+
+<div class="card"><h2><span class="method post">POST</span> <span class="method need">AUTH</span> 深度分析</h2>
+<div class="url">/api/analysis/deep</div><p>公司分析 + 联系人 + 策略卡 + 风险评估</p></div>
+
+<div class="card"><h2><span class="method post">POST</span> <span class="method need">AUTH</span> Sales Copilot</h2>
+<div class="url">/api/copilot/generate</div><p>一次性生成 Email + WhatsApp + LinkedIn 三版开发信 + 跟进计划 (RAG 增强)</p></div>
+
+<div class="card"><h2><span class="method post">POST</span> <span class="method need">AUTH</span> 报价 + AI 策略</h2>
+<div class="url">/api/quotations/strategy</div><p>报价计算 + AI 谈判策略（推荐术语、价格锚点、让步空间、话术建议）</p></div>
+
+<div class="card"><h2><span class="method post">POST</span> <span class="method need">AUTH</span> CEO 问</h2>
+<div class="url">/api/executive/ask</div><p>自然语言业务问答（AI 分析脚本/报价/团队数据后回答）</p>
+<div class="url">/api/executive/health</div><p>经营健康度报告</p>
+<div class="url">/api/executive/recommend</div><p>AI 行动建议（基于数据的下一步优先事项）</p></div>
+
+<div class="card"><h2><span class="method get">GET</span> <span class="method need">AUTH</span> 经营分析</h2>
+<div class="url">/api/dashboard</div><p>综合仪表盘数据</p>
+<div class="url">/api/strategy/overview</div><p>策略优化概览</p>
+<div class="url">/api/team/performance</div><p>团队绩效排名</p></div>
+
+<div class="card"><h2><span class="method post">POST</span> <span class="method need">AUTH</span> 知识库</h2>
+<div class="url">/api/knowledge/upload</div><p>上传文档到知识库</p>
+<div class="url">/api/knowledge/batch-import</div><p>批量导入话术（max 500 条/批）</p>
+<pre>curl -X POST https://genban.ai/api/knowledge/batch-import \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer &lt;token&gt;" \
+  -d '{"entries":[{"generated_text":"...","channel":"knowledge","scene":"faq"}]}'</pre></div>
+
+<div class="card"><h2><span class="method get">GET</span> <span class="method free">FREE</span> 页面列表</h2>
+<div class="ep"><a href="/">/ — 营销官网</a></div>
+<div class="ep"><a href="/copilot">/copilot — Sales Copilot 独立页</a></div>
+<div class="ep"><a href="/getting-started">/getting-started — 快速入门</a></div>
+<div class="ep"><a href="/import">/import — CSV 批量导入</a></div>
+<div class="ep"><a href="/docs">/docs — 本页面</a> <span class="tag" style="background:#128c7e">NEW</span></div>
+</div>
+</div></body></html>

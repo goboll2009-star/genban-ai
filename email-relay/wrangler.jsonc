@@ -1,0 +1,27 @@
+{
+  "name": "genban-email-relay",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-01-01",
+  "send_email": [
+    {
+      "name": "EMAIL"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "EMAIL_QUEUE",
+      "id": "3fc2f1b546d44326b86e0c2ba0107c8f"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "0 5 * * *",
+      "0 7 * * *",
+      "0 13 * * *",
+      "1 1 * * *"
+    ]
+  },
+  "routes": [
+    { "pattern": "email-relay.cabletiesmfg.com", "custom_domain": true }
+  ]
+}

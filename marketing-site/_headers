@@ -1,0 +1,27 @@
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Content files served as HTML
+/root-content
+  Content-Type: text/html; charset=utf-8
+/pricing-content
+  Content-Type: text/html; charset=utf-8
+/blog-content
+  Content-Type: text/html; charset=utf-8
+/contact-content
+  Content-Type: text/html; charset=utf-8
+/about-content
+  Content-Type: text/html; charset=utf-8
+/privacy-content
+  Content-Type: text/html; charset=utf-8
+/terms-content
+  Content-Type: text/html; charset=utf-8

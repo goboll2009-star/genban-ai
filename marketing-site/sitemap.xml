@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://genban.ai/</loc>
+    <changefreq>weekly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://genban.ai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://genban.ai/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://genban.ai/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://genban.ai/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://genban.ai/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://genban.ai/de/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://genban.ai/ru/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://genban.ai/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://genban.ai/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://genban.ai/ko/"/>
+  </url>
+  <url><loc>https://genban.ai/pricing.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://genban.ai/blog.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://genban.ai/contact.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://genban.ai/about.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://genban.ai/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://genban.ai/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+</urlset>

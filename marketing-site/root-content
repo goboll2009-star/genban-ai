@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genban — AI 销售话术协作平台 | 团队话术联动 · 行业知识沉淀</title>
+<meta name="description" content="Genban AI 销售话术协作平台。免费版支持 1-3 人团队话术联动，行业话术自动沉淀，每个业务员都能写出销冠级回复。">
+<link rel="canonical" href="https://genban.ai/">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Genban",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "description": "AI 外贸话术助手，3 秒生成专业跟单回复，支持 16 种语言",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+  <script src="js/i18n.js"></script>
+</head>
+<body>
+
+<!-- ====== HEADER ====== -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="header-logo">
+      <svg class="logo-svg" width="34" height="34" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#128c7e"/><stop offset="100%" stop-color="#075e54"/></linearGradient></defs>
+  <rect x="2" y="4" width="44" height="40" rx="10" fill="url(#g)"/>
+  <text x="16" y="33" font-family="Arial,sans-serif" font-size="26" font-weight="bold" fill="#fff">G</text>
+  <polyline points="30,30 38,30 38,20" fill="none" stroke="#a7f3d0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="30" y1="30" x2="40" y2="18" stroke="#a7f3d0" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
+      Genban
+    </a>
+    <nav class="header-nav">
+      <a href="#scenarios">功能</a>
+      <a href="/pricing.html" style="color:var(--teal-600);font-weight:700">定价</a>
+      <a href="/blog.html">博客</a>
+      <a href="/contact.html">联系</a>
+      <span id="navLogin">
+        <a href="https://genban.ai/api/auth/google?redirect=https://genban.ai/app" style="color:var(--slate-600);font-weight:500;margin-right:12px">登录</a>
+        <a href="#register" class="header-cta" onclick="showRegister()">免费试用</a>
+      </span>
+      <span id="navUser" style="display:none">
+        <a href="https://genban.ai/app" class="header-cta" style="margin-right:8px">进入助手</a>
+        <a href="#" onclick="logout();return false" style="color:var(--slate-600);font-weight:500">退出</a>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<!-- ====== MODULE 1: HERO ====== -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      AI Sales Growth System for Global B2B Manufacturing
+    </div>
+    <h1>AI Sales Growth System<br>Copy your top salesperson's playbook</h1>
+    <p class="hero-sub">Input customer info. AI generates outreach emails, LinkedIn messages, WhatsApp scripts, and follow-up plans — trained on your actual sales wins, not generic templates.</p>
+    <div class="hero-actions">
+      <a href="#register" class="btn btn-primary btn-lg" onclick="showRegister()">Start Free Trial</a>
+      <a href="/pricing.html" class="btn btn-outline btn-lg">View Pricing ▸</a>
+    </div>
+    <div class="hero-stats">
+      <span data-i18n="hero_rating"></span>
+      <span><span data-i18n="hero_users"></span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ====== MODULE 2: TRUST BAR ====== -->
+<section class="trust-bar">
+  <div class="section-inner">
+    <div class="trust-item">
+      <div class="num"><span style="font-size:18px;font-weight:600">15</span>%</div>
+      <div class="label">平均回复率提升</div>
+    </div>
+    <div class="trust-item">
+      <div class="num"><span style="font-size:18px;font-weight:600">84</span></div>
+      <div class="label">行业覆盖</div>
+    </div>
+    <div class="trust-item">
+      <div class="num"><span style="font-size:18px;font-weight:600">13</span></div>
+      <div class="label">目标国家覆盖</div>
+    </div>
+    <div class="trust-item">
+      <div class="num"><span style="font-size:18px;font-weight:600">90</span></div>
+      <div class="label">天完成知识库搭建</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== MODULE 3: PAIN POINTS ====== -->
+<section class="section">
+  <div class="section-inner text-center">
+    <p class="section-label">痛点</p>
+    <h2 class="section-title">你的团队是否遇到这些问题？</h2>
+    <ul class="pain-list">
+      <li>新人入职6个月不开单，销冠经验无法复制</li>
+      <li>开发信发出去石沉大海，不知道问题出在哪</li>
+      <li>客户"已有供应商"就不知道怎么回了</li>
+      <li>AI生成的话术太通用，没有行业针对性</li>
+    </ul>
+    <p style="margin-top:20px;font-size:15px;color:var(--slate-500);">Genban turns your team's best sales experience into a repeatable system</p>
+  </div>
+</section>
+
+<!-- ====== MODULE 4: SCENARIOS (6 cards) ====== -->
+<section class="section" id="scenarios" style="background:var(--slate-50)">
+  <div class="section-inner">
+    <p class="section-label" data-i18n="scene_label"></p>
+    <h2 class="section-title" data-i18n="scene_title"></h2>
+    <p class="section-desc" data-i18n="scene_desc"></p>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon teal">📧</div>
+        <h3>询盘回复</h3>
+        <p>输入客户询盘内容，3 秒生成专业英文回复，自动匹配产品信息和报价话术。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon teal">📦</div>
+        <h3>样品跟进</h3>
+        <p>寄样后自动生成跟进话术，提醒客户确认样品、推进下单，不再石沉大海。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon teal">📅</div>
+        <h3>交期沟通</h3>
+        <p>生产进度更新、交期变动通知、延期解释——AI 帮你把话说得专业又体面。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon amber">🏭</div>
+        <h3>OEM 谈判</h3>
+        <p>技术支持术语、MOQ 谈判、定制需求沟通——专业词汇自动匹配行业知识库。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon amber">🔧</div>
+        <h3>售后处理</h3>
+        <p>质量问题回复、退换货沟通、投诉安抚——标准化话术降低退款率。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon amber">🎪</div>
+        <h3>展会跟进</h3>
+        <p>广交会、海外展会后批量生成跟进邮件，不丢任何一个潜在客户。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== MODULE 5: FEATURES (3 core capabilities) ====== -->
+<section class="section">
+  <div class="section-inner">
+    <p class="section-label" data-i18n="feat_label"></p>
+    <h2 class="section-title" data-i18n="feat_title"></h2>
+    <div class="features-row">
+      <div class="card" style="text-align:center">
+        <div class="card-icon teal" style="margin:0 auto 16px">🧠</div>
+        <h3>行业知识库</h3>
+        <p>上传产品手册、公司介绍、报价单，AI 自动学习你的产品知识和行业术语，生成的话术贴合你的业务。</p>
+      </div>
+      <div class="card" style="text-align:center">
+        <div class="card-icon teal" style="margin:0 auto 16px">📚</div>
+        <h3>话术库共享</h3>
+        <p>团队共用一套话术标准，个人精选 + 团队共享双模切换，不同业务员回复风格保持一致。</p>
+      </div>
+      <div class="card" style="text-align:center">
+        <div class="card-icon teal" style="margin:0 auto 16px">⚡</div>
+        <h3>秒级生成</h3>
+        <p>RAG 技术加持，1-3 秒出结果。支持同时处理多个客户消息，效率提升 80%。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== MODULE 6: TESTIMONIALS ====== -->
+<section class="section" style="background:var(--slate-50)">
+  <div class="section-inner">
+    <p class="section-label" data-i18n="test_label"></p>
+    <h2 class="section-title" data-i18n="test_title"></h2>
+    <div class="testimonial-grid">
+      <div class="testimonial">
+        <p class="quote" data-i18n="test1_quote"></p>
+        <p class="author" data-i18n="test1_author"></p>
+      </div>
+      <div class="testimonial">
+        <p class="quote" data-i18n="test2_quote"></p>
+        <p class="author" data-i18n="test2_author"></p>
+      </div>
+      <div class="testimonial">
+        <p class="quote" data-i18n="test3_quote"></p>
+        <p class="author" data-i18n="test3_author"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== MODULE 7: COMPARISON ====== -->
+<section class="section">
+  <div class="section-inner">
+    <p class="section-label" data-i18n="comp_label"></p>
+    <h2 class="section-title" data-i18n="comp_title"></h2>
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th style="width:25%"></th>
+            <th style="width:25%" data-i18n="comp_h1"></th>
+            <th style="width:25%" data-i18n="comp_h2"></th>
+            <th style="width:25%" class="highlight-col">Genban</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:600" data-i18n="comp_r1_label"></td>
+            <td class="cross" data-i18n="comp_r1_t1"></td>
+            <td class="cross" data-i18n="comp_r1_t2"></td>
+            <td class="check highlight-col" data-i18n="comp_r1_t3"></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600" data-i18n="comp_r2_label"></td>
+            <td class="cross" data-i18n="comp_r2_t1"></td>
+            <td class="cross" data-i18n="comp_r2_t2"></td>
+            <td class="check highlight-col" data-i18n="comp_r2_t3"></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600" data-i18n="comp_r3_label"></td>
+            <td class="check">✓ 支持</td>
+            <td class="check">✓ 支持</td>
+            <td class="check highlight-col" data-i18n="comp_r3_t3"></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600" data-i18n="comp_r4_label"></td>
+            <td class="cross" data-i18n="comp_r4_no"></td>
+            <td class="cross" data-i18n="comp_r4_no"></td>
+            <td class="check highlight-col" data-i18n="comp_r4_yes"></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600" data-i18n="comp_r5_label"></td>
+            <td class="cross" data-i18n="comp_r5_t1"></td>
+            <td class="cross" data-i18n="comp_r5_t2"></td>
+            <td class="check highlight-col" data-i18n="comp_r5_t3"></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600" data-i18n="comp_r6_label"></td>
+            <td class="check">✓ 低</td>
+            <td class="cross" data-i18n="comp_r6_t2"></td>
+            <td class="check highlight-col" data-i18n="comp_r6_t3"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="text-align:center;margin-top:20px">
+      <a href="/pricing.html" class="btn btn-ghost" data-i18n="comp_detail"></a>
+    </p>
+  </div>
+</section>
+
+<!-- ====== MODULE 8: HOW IT WORKS ====== -->
+<section class="section" style="background:var(--slate-50)">
+  <div class="section-inner text-center">
+    <p class="section-label" data-i18n="step_label"></p>
+    <h2 class="section-title" data-i18n="step_title"></h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>选择行业和产品</h3>
+        <p>上传公司资料，AI 自动学习<br>你的产品知识和行业术语</p>
+        <p class="step-time">≈ 10 秒</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>输入客户消息</h3>
+        <p>粘贴客户邮件或消息，<br>AI 自动识别场景和意图</p>
+        <p class="step-time">≈ 1 秒</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>复制发送</h3>
+        <p>AI 生成专业回复，<br>你可以微调后直接发送</p>
+        <p class="step-time">≈ 1 秒</p>
+      </div>
+    </div>
+    <p style="margin-top:28px">
+      <a href="https://genban.ai/app" class="btn btn-primary btn-lg" data-i18n="step_cta"></a>
+    </p>
+  </div>
+</section>
+
+<!-- ====== MODULE 9: FAQ ====== -->
+<section class="section">
+  <div class="section-inner">
+    <p class="section-label text-center" data-i18n="faq_title"></p>
+    <h2 class="section-title text-center" data-i18n="faq_sub"></h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span data-i18n="faq_q1"></span><span class="chevron">▾</span></button>
+        <div class="faq-a"><p data-i18n="faq_a1"></p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span data-i18n="faq_q2"></span><span class="chevron">▾</span></button>
+        <div class="faq-a"><p data-i18n="faq_a2"></p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span data-i18n="faq_q3"></span><span class="chevron">▾</span></button>
+        <div class="faq-a"><p data-i18n="faq_a3"></p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span data-i18n="faq_q4"></span><span class="chevron">▾</span></button>
+        <div class="faq-a"><p data-i18n="faq_a4"></p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span data-i18n="faq_q5"></span><span class="chevron">▾</span></button>
+        <div class="faq-a"><p data-i18n="faq_a5"></p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span data-i18n="faq_q6"></span><span class="chevron">▾</span></button>
+        <div class="faq-a"><p data-i18n="faq_a6"></p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span data-i18n="faq_q7"></span><span class="chevron">▾</span></button>
+        <div class="faq-a"><p data-i18n="faq_a7"></p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span data-i18n="faq_q8"></span><span class="chevron">▾</span></button>
+        <div class="faq-a"><p data-i18n="faq_a8"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== MODULE 10: BOTTOM CTA ====== -->
+<section class="section cta-section">
+  <div class="section-inner">
+    <h2 class="section-title" data-i18n="cta_title"></h2>
+    <p class="section-desc" data-i18n="cta_desc"></p>
+    <div class="hero-actions" style="margin-bottom:0">
+      <a href="https://genban.ai/app" class="btn btn-primary btn-lg" data-i18n="cta_trial"></a>
+      <a href="/contact.html" class="btn btn-outline btn-lg" data-i18n="cta_sales"></a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4 data-i18n="foot_product"></h4>
+      <a href="#scenarios" data-i18n="nav_features"></a>
+      <a href="/pricing.html">定价</a>
+      <a href="https://genban.ai/app" data-i18n="foot_login"></a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="foot_resources"></h4>
+      <a href="/blog.html" data-i18n="nav_blog"></a>
+      <a href="#faq" data-i18n="faq_title"></a>
+      <a href="https://docs.genban.ai" data-i18n="foot_help"></a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="foot_company"></h4>
+      <a href="/about.html" data-i18n="foot_about"></a>
+      <a href="/contact.html" data-i18n="nav_contact"></a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="foot_legal"></h4>
+      <a href="/privacy.html" data-i18n="foot_privacy"></a>
+      <a href="/terms.html" data-i18n="foot_terms"></a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Genban.ai All rights reserved.</span>
+    <span>contact@genban.ai</span>
+  </div>
+</footer>
+
+<script>
+function toggleFaq(btn) {
+  btn.parentElement.classList.toggle('open');
+}
+</script>
+
+<script>
+(function() {
+  var token = localStorage.getItem('genban_token');
+  var loginEl = document.getElementById('navLogin');
+  var userEl = document.getElementById('navUser');
+  if (token) {
+    loginEl.style.display = 'none';
+    userEl.style.display = '';
+  }
+})();
+function logout() {
+  localStorage.removeItem('genban_token');
+  localStorage.removeItem('genban_user');
+  window.location.reload();
+}
+
+function onInviteCodeInput() {
+  var code = document.getElementById('regInviteCode').value.trim();
+  var companyField = document.getElementById('companyField');
+  var companyInput = document.getElementById('regCompany');
+  if (code.length > 0) {
+    companyField.style.opacity = '0.5';
+    companyInput.removeAttribute('required');
+  } else {
+    companyField.style.opacity = '1';
+    companyInput.setAttribute('required', '');
+  }
+}
+
+function showRegister() {
+  // If already logged in, go directly to app
+  if (localStorage.getItem('genban_token')) {
+    window.location.href = 'https://genban.ai/app';
+    return;
+  }
+  var section = document.getElementById('register');
+  section.style.display = 'block';
+  section.scrollIntoView({ behavior: 'smooth' });
+}
+
+async function handleRegister(e) {
+  e.preventDefault();
+  var name = document.getElementById('regName').value.trim();
+  var email = document.getElementById('regEmail').value.trim();
+  var password = document.getElementById('regPassword').value;
+  var company = document.getElementById('regCompany').value.trim();
+  var inviteCode = document.getElementById('regInviteCode').value.trim().toUpperCase();
+  var errEl = document.getElementById('regError');
+  errEl.style.display = 'none';
+
+  try {
+    var endpoint, body;
+    if (inviteCode) {
+      // Join existing team via invite code
+      endpoint = 'https://genban.ai/api/team/join';
+      body = JSON.stringify({ code: inviteCode, name: name, email: email, password: password });
+    } else {
+      // Register new team
+      if (!company) throw new Error('Please enter your company name');
+      endpoint = 'https://genban.ai/api/auth/register';
+      body = JSON.stringify({ name: name, email: email, password: password, company_name: company });
+    }
+    var resp = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: body
+    });
+    var data = await resp.json();
+    if (!resp.ok) throw new Error(data.error?.message || 'Registration failed');
+    // Save token and redirect to app
+    localStorage.setItem('genban_token', data.token);
+    if (data.user) localStorage.setItem('genban_user', JSON.stringify(data.user));
+    window.location.href = 'https://genban.ai/app';
+  } catch (err) {
+    errEl.textContent = err.message;
+    errEl.style.display = 'block';
+  }
+}
+
+function googleRegister() {
+  window.location.href = 'https://genban.ai/api/auth/google?redirect=https://genban.ai/app';
+}
+</script>
+
+
+<!-- ====== REGISTER SECTION ====== -->
+<section id="register" class="register-section" style="display:none">
+  <div style="max-width:480px;margin:0 auto;padding:60px 20px">
+    <h2 style="text-align:center;font-size:24px;font-weight:800;margin-bottom:8px">免费注册，开始协作</h2>
+    <p style="text-align:center;color:var(--slate-500);font-size:14px;margin-bottom:32px">注册后即可使用 WhatsApp 跟单助手</p>
+    
+    <div style="background:#fff;border:1px solid var(--slate-200);border-radius:12px;padding:32px">
+      <form id="registerForm" onsubmit="handleRegister(event)">
+        <div style="margin-bottom:16px">
+          <label style="display:block;font-size:12px;font-weight:600;color:var(--slate-600);margin-bottom:4px">Name</label>
+          <input type="text" id="regName" required placeholder="Your name" style="width:100%;padding:10px 14px;border:1px solid var(--slate-200);border-radius:8px;font-size:14px;outline:none">
+        </div>
+        <div style="margin-bottom:16px">
+          <label style="display:block;font-size:12px;font-weight:600;color:var(--slate-600);margin-bottom:4px">Email</label>
+          <input type="email" id="regEmail" required placeholder="you@company.com" style="width:100%;padding:10px 14px;border:1px solid var(--slate-200);border-radius:8px;font-size:14px;outline:none">
+        </div>
+        <div style="margin-bottom:16px">
+          <label style="display:block;font-size:12px;font-weight:600;color:var(--slate-600);margin-bottom:4px">Password</label>
+          <input type="password" id="regPassword" required minlength="6" placeholder="At least 6 characters" style="width:100%;padding:10px 14px;border:1px solid var(--slate-200);border-radius:8px;font-size:14px;outline:none">
+        </div>
+        <div style="margin-bottom:16px">
+          <label style="display:block;font-size:12px;font-weight:600;color:var(--slate-600);margin-bottom:4px">邀请码 <span style="font-weight:400;color:var(--slate-400)">（可选）</span></label>
+          <input type="text" id="regInviteCode" placeholder="输入 6 位团队邀请码" style="width:100%;padding:10px 14px;border:1px solid var(--slate-200);border-radius:8px;font-size:14px;outline:none;text-transform:uppercase" maxlength="6" oninput="onInviteCodeInput()">
+        </div>
+        <div id="companyField" style="margin-bottom:20px">
+          <label style="display:block;font-size:12px;font-weight:600;color:var(--slate-600);margin-bottom:4px">Company Name</label>
+          <input type="text" id="regCompany" required placeholder="Your company" style="width:100%;padding:10px 14px;border:1px solid var(--slate-200);border-radius:8px;font-size:14px;outline:none">
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;background:var(--teal-600);color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer">Create Account</button>
+        <p id="regError" style="color:#ef4444;font-size:13px;margin-top:12px;display:none"></p>
+      </form>
+      <div style="text-align:center;margin-top:20px;padding-top:20px;border-top:1px solid var(--slate-100)">
+        <button onclick="googleRegister()" style="width:100%;padding:10px;background:#fff;color:#3c4043;border:1px solid #dadce0;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          <span>Continue with Google</span>
+        </button>
+      </div>
+      <p style="text-align:center;font-size:12px;color:var(--slate-400);margin-top:16px">已有账号？<a href="#" onclick="event.preventDefault(); window.location.href='https://genban.ai/api/auth/google?redirect=https://genban.ai/app'" style="color:var(--teal-600)">登录</a></p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
