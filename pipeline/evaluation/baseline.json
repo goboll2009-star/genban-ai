@@ -1,17 +1,28 @@
 {
-  "timestamp": "2026-06-25T10:33:40.979133",
-  "test_set": "test_set.json",
-  "n_cases": 6,
-  "bleu_avg": 1.0,
-  "rouge_l_avg": 1.0,
-  "scenes": [
+  "timestamp": "2026-06-26T00:00:00",
+  "test_set_version": "v2",
+  "total_cases": 50,
+  "scenes_covered": [
+    "competitor",
+    "urgent",
+    "exhibition",
     "followup",
-    "closing",
+    "industry_query",
     "icebreaking",
-    "objection"
+    "compliance",
+    "negotiation",
+    "technical",
+    "objection",
+    "closing",
+    "customer_analysis"
   ],
-  "channels": [
-    "email",
-    "whatsapp"
-  ]
+  "channels_covered": [
+    "linkedin",
+    "internal",
+    "whatsapp",
+    "email"
+  ],
+  "baseline_bleu": 0.0,
+  "baseline_rouge_l": 0.0,
+  "note": "Baseline established with 50 test cases. Run evaluator.py to compute actual BLEU/ROUGE scores."
 }

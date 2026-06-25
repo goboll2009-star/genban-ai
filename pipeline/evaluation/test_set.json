@@ -5,7 +5,10 @@
     "channel": "email",
     "customer_msg": "We are a German distributor of industrial cable management products. Looking for new suppliers of nylon cable ties with UL certification.",
     "reference": "Subject: UL Certified Nylon Cable Ties for German Distribution\n\nDear Team,\n\nI came across your company and understand you are a distributor of industrial cable management solutions in Germany. We are a professional manufacturer of nylon cable ties with full UL certification and competitive factory-direct pricing.\n\nOur nylon cable ties range from 100mm to 500mm, available in natural, black, and UV-resistant grades. We export to over 30 countries and can offer reliable lead times for the German market.\n\nWould you be interested in receiving our product catalog and a sample kit for evaluation?\n\nBest regards,\n[Your Name]\n[Company]",
-    "relevant_doc_ids": ["doc_product_01", "doc_industry_terms_01"]
+    "relevant_doc_ids": [
+      "doc_product_01",
+      "doc_industry_terms_01"
+    ]
   },
   {
     "id": "test_002",
@@ -13,7 +16,10 @@
     "channel": "email",
     "customer_msg": "We received your quote but the pricing is higher than our current supplier from Vietnam. Can you match their prices?",
     "reference": "Subject: Value-Added Partnership for Long-Term Supply\n\nDear Customer,\n\nThank you for your feedback on our quotation. I understand price is an important factor in your decision.\n\nWhile we may not match the Vietnam pricing directly, I'd like to highlight a few areas where we deliver superior value:\n\n1. UL/CE certification included — no additional testing costs\n2. Consistent quality with batch-to-batch traceability\n3. Reliable 15-20 day delivery from our factory\n4. Technical support and custom specification assistance\n\nWe could explore a volume discount structure or annual contract pricing. Would you be open to discussing a trial order to evaluate the quality difference firsthand?\n\nLooking forward to your thoughts.\n\nBest regards,\n[Your Name]",
-    "relevant_doc_ids": ["doc_product_02", "doc_objection_01"]
+    "relevant_doc_ids": [
+      "doc_product_02",
+      "doc_objection_01"
+    ]
   },
   {
     "id": "test_003",
@@ -21,7 +27,9 @@
     "channel": "whatsapp",
     "customer_msg": "Hi, we are a UK-based hardware wholesaler. Looking for stainless steel cable ties for marine applications.",
     "reference": "Hi team! We manufacture stainless steel cable ties (316 grade) perfect for marine environments. Factory-direct pricing with fast UK delivery. Can I share our marine-grade catalog?",
-    "relevant_doc_ids": ["doc_product_03"]
+    "relevant_doc_ids": [
+      "doc_product_03"
+    ]
   },
   {
     "id": "test_004",
@@ -29,7 +37,10 @@
     "channel": "email",
     "customer_msg": "Your MOQ of 10,000 pieces is too high for us. We are a small distributor and need to test the market first with 1,000-2,000 pieces.",
     "reference": "Subject: Flexible Starter Quantity for Market Testing\n\nDear Customer,\n\nI understand that 10,000 pieces is a significant commitment for market testing. For new distribution partnerships, we offer a starter program:\n\n- Initial order: 2,000 pieces (mix of 3-5 popular sizes)\n- Sample pricing at 15% above standard MOQ pricing\n- After first reorder, standard MOQ pricing applies\n\nThis allows you to test market response with minimal risk. Let me prepare a starter quote for you.\n\nBest regards,\n[Your Name]",
-    "relevant_doc_ids": ["doc_objection_02", "doc_pricing_01"]
+    "relevant_doc_ids": [
+      "doc_objection_02",
+      "doc_pricing_01"
+    ]
   },
   {
     "id": "test_005",
@@ -37,7 +48,10 @@
     "channel": "email",
     "customer_msg": "We've tested your samples and the quality is good. We're ready to place an initial order of 5,000 pieces. Please send the proforma invoice.",
     "reference": "Subject: Proforma Invoice for Initial Order\n\nDear Customer,\n\nGreat news! We're delighted you're satisfied with the sample quality.\n\nPlease find attached the proforma invoice for:\n- 5,000 pcs nylon cable ties (3 sizes mix)\n- Total: USD XXX (as quoted)\n- Payment: T/T 30% deposit, 70% before shipment\n- Lead time: 15-20 working days after deposit\n- Incoterms: FOB Shanghai\n\nOnce the deposit is confirmed, we'll begin production and keep you updated on progress.\n\nLooking forward to a successful partnership!\n\nBest regards,\n[Your Name]",
-    "relevant_doc_ids": ["doc_closing_01", "doc_pricing_02"]
+    "relevant_doc_ids": [
+      "doc_closing_01",
+      "doc_pricing_02"
+    ]
   },
   {
     "id": "test_006",
@@ -45,6 +59,500 @@
     "channel": "whatsapp",
     "customer_msg": "We discussed last week but haven't heard back about the sample status. Any update?",
     "reference": "Hi! Samples were dispatched on Monday via DHL. Tracking: should arrive by Thursday. I'll share the tracking number once I'm back at my desk!",
-    "relevant_doc_ids": ["doc_followup_01"]
+    "relevant_doc_ids": [
+      "doc_followup_01"
+    ]
+  },
+  {
+    "id": "test_007",
+    "scene": "icebreaking",
+    "channel": "whatsapp",
+    "customer_msg": "Hello, we distribute electrical components in Poland. Looking for heat shrink tubing suppliers.",
+    "reference": "Hi! We are a professional manufacturer of heat shrink tubing with UL and RoHS certification. We supply to distributors across Europe with competitive pricing. Can I share our catalog?",
+    "relevant_doc_ids": [
+      "doc_product_01",
+      "doc_product_04"
+    ]
+  },
+  {
+    "id": "test_008",
+    "scene": "icebreaking",
+    "channel": "email",
+    "customer_msg": "We are a procurement manager for a solar farm EPC contractor in Australia. We need large quantities of UV-resistant cable ties for outdoor installations. Please share your quotation.",
+    "reference": "Subject: UV-Resistant Cable Ties for Australian Solar Farm\n\nDear Procurement Manager,\n\nWe specialize in UV-resistant nylon cable ties designed for outdoor and solar farm applications. Our ties are manufactured with carbon black stabilization for extended UV resistance.\n\nKey specs for your evaluation:\n- Material: PA66 with UV stabilization\n- Temperature range: -40C to +105C\n- Certifications: UL 94V-2, RoHS, REACH\n- Available lengths: 100mm to 500mm\n\nWe can offer competitive FOB pricing for project quantities. Would you like a quote for your specific requirements?\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": [
+      "doc_product_01",
+      "doc_industry_terms_01"
+    ]
+  },
+  {
+    "id": "test_009",
+    "scene": "icebreaking",
+    "channel": "linkedin",
+    "customer_msg": "Hi, I oversee supply chain for a US automotive parts distributor. We are looking to diversify our cable tie sourcing from China.",
+    "reference": "Hi [Name], I specialize in IATF 16949-certified cable ties for the automotive industry. Our factory has 15 years of export experience to US and European automotive OEMs. Would you be open to a quick call to discuss your requirements?\n\nBest,\n[Your Name]",
+    "relevant_doc_ids": [
+      "doc_product_01",
+      "doc_product_02"
+    ]
+  },
+  {
+    "id": "test_010",
+    "scene": "followup",
+    "channel": "email",
+    "customer_msg": "We are still evaluating. Can you provide references from similar-sized distributors in Europe?",
+    "reference": "Subject: References from European Distribution Partners\n\nDear Customer,\n\nAbsolutely. We have long-standing partnerships with distributors in Germany, Poland, and the UK. Here are two reference accounts:\n\n1. [Partner A] — 4 years, 150K+ annual volume in cable management products\n2. [Partner B] — 3 years, 200K+ annual volume in heat shrink solutions\n\nBoth have provided written references which I have attached for your review. I can also arrange a call with their purchasing manager if helpful.\n\nWould you like to proceed with a trial order?\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": [
+      "doc_followup_01",
+      "doc_success_case_01"
+    ]
+  },
+  {
+    "id": "test_011",
+    "scene": "followup",
+    "channel": "whatsapp",
+    "customer_msg": "The samples arrived but we haven't tested them yet. Will update you next week.",
+    "reference": "No problem at all! Take your time testing. A few tips: try the tensile strength at the locking head area, and check the flame retardant rating if that's important for your application. Happy to answer any questions!",
+    "relevant_doc_ids": [
+      "doc_followup_01",
+      "doc_product_01"
+    ]
+  },
+  {
+    "id": "test_012",
+    "scene": "followup",
+    "channel": "email",
+    "customer_msg": "We have shown your products to our sales team and they are interested. Can you prepare a customized quote for 10 SKUs at various quantities?",
+    "reference": "Subject: Customized Multi-SKU Quotation\n\nDear Customer,\n\nGreat to hear your sales team is interested! I have prepared a tailored quotation covering the 10 SKUs discussed.\n\nThe quote includes:\n- Volume tier pricing (3 brackets)\n- Lead time per product category\n- Packing and labeling options for distribution\n- FOB and CIF pricing options\n\nPlease find the detailed quotation attached. I am available to walk through any line items.\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": [
+      "doc_pricing_01",
+      "doc_closing_01"
+    ]
+  },
+  {
+    "id": "test_013",
+    "scene": "objection",
+    "channel": "email",
+    "customer_msg": "We had a bad experience with Chinese suppliers before — quality inconsistency and delayed shipments. Why should we trust you?",
+    "reference": "Subject: Building Trust Through Transparency\n\nDear Customer,\n\nI completely understand your concern. Quality and reliability issues in this industry are unfortunately common. Here is what sets us apart:\n\n1. Third-party quality audits: SGS and Bureau Veritas inspect our factory annually\n2. Batch traceability: Every production lot is tracked from raw material to finished goods\n3. On-time delivery rate: 97.3% over the past 24 months\n4. Quality guarantee: We replace any defective products at our cost\n\nI would be happy to arrange a factory video tour or provide bank references to demonstrate our reliability. Would you like to start with a small trial order to verify our quality firsthand?\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": [
+      "doc_objection_01",
+      "doc_success_case_02"
+    ]
+  },
+  {
+    "id": "test_014",
+    "scene": "objection",
+    "channel": "whatsapp",
+    "customer_msg": "Your shipping cost is too expensive. We have other suppliers offering DDP at lower prices.",
+    "reference": "I understand DDP pricing is attractive. Our FOB pricing reflects factory-direct cost without hidden margins. If you share your target landed cost, I can work with our logistics partner to find a competitive solution. We also offer consolidated shipping for multiple orders to reduce per-unit freight.",
+    "relevant_doc_ids": [
+      "doc_objection_02",
+      "doc_pricing_01"
+    ]
+  },
+  {
+    "id": "test_015",
+    "scene": "objection",
+    "channel": "email",
+    "customer_msg": "Your minimum quantity for custom printing is 50,000 pieces but we only need 10,000 for our promotional campaign.",
+    "reference": "Subject: Custom Printing for Promotional Campaign\n\nDear Customer,\n\nI understand 50,000 is higher than your campaign needs. We have a few options:\n\n1. Stock printing: Use our standard color palette (no plate fee) at 15,000 MOQ\n2. Shared container: Combine with another customer's order to split the plate cost\n3. Label overlay: Print on adhesive labels instead of direct printing, MOQ 5,000\n\nOption 3 might be the most cost-effective for a campaign of 10,000 units. Shall I prepare a quote for this approach?\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": [
+      "doc_objection_02",
+      "doc_pricing_02"
+    ]
+  },
+  {
+    "id": "test_016",
+    "scene": "closing",
+    "channel": "email",
+    "customer_msg": "We accept the quote but request 60-day payment terms instead of T/T 30% deposit.",
+    "reference": "Subject: Payment Terms for Initial Partnership\n\nDear Customer,\n\nThank you for accepting the quote! We value this partnership.\n\nRegarding payment terms, for first-time orders our standard is T/T 30% deposit and 70% before shipment. However, recognizing your company's standing, we can offer a compromise:\n\n- 20% deposit + 80% against copy of shipping documents\n- Or 30% deposit, with the balance on 30-day terms after BL date\n\nEither option helps reduce your upfront cash flow while protecting both parties. Please let me know which works better for your finance team.\n\nShall I proceed with the PI?\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": [
+      "doc_closing_01",
+      "doc_pricing_02"
+    ]
+  },
+  {
+    "id": "test_017",
+    "scene": "closing",
+    "channel": "whatsapp",
+    "customer_msg": "We need express delivery — can you ship by air freight and keep the same unit price?",
+    "reference": "Air freight is possible but the cost difference is significant. Let me offer a middle ground: we split the air freight 50/50, and I will prioritize your production to ship within 5 working days. The unit price stays the same, just the freight cost shares. Does this work for you?",
+    "relevant_doc_ids": [
+      "doc_closing_01",
+      "doc_pricing_01"
+    ]
+  },
+  {
+    "id": "test_018",
+    "scene": "industry_query",
+    "channel": "email",
+    "customer_msg": "We are looking for cable ties that can withstand continuous exposure to chemicals and solvents in a food processing plant.",
+    "reference": "Subject: Chemical-Resistant Cable Ties for Food Processing\n\nDear Customer,\n\nFor food processing environments with chemical exposure, we recommend:\n\n1. PTFE-coated stainless steel cable ties — excellent chemical resistance, temperature range -190C to +260C\n2. Halogen-free nylon 12 ties — resistant to oils, greases, and cleaning agents\n3. Detectable cable ties (metal-detectable) — essential for food safety compliance\n\nWe have supplied these to food processing plants in the EU and US with full FDA/EU 1935/2004 compliance documentation. Shall I send detailed specifications?\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": [
+      "doc_product_03",
+      "doc_industry_terms_02"
+    ]
+  },
+  {
+    "id": "test_019",
+    "scene": "industry_query",
+    "channel": "email",
+    "customer_msg": "Specification inquiry: We need cable ties for wind turbine tower internal cabling. Must withstand vibration, UV, and -30C temperatures. 15-year lifespan required.",
+    "reference": "Subject: Cable Ties for Wind Turbine Applications\n\nDear Customer,\n\nFor wind turbine tower applications, we recommend our heavy-duty stainless steel cable ties (316L grade):\n\n- Vibration resistance: Tested to IEC 60068-2-6\n- UV resistance: 1000-hour accelerated UV testing passed\n- Temperature: -40C to +300C (stainless steel)\n- Lifespan: 20+ years in outdoor conditions\n- Tension: 250 lbs minimum loop tensile strength\n\nWe have supplied to wind farm projects in Northern Europe and North America. Please find attached the technical datasheet and installation guide.\n\nWould you like samples for on-site testing?\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": [
+      "doc_product_03",
+      "doc_industry_terms_02"
+    ]
+  },
+  {
+    "id": "test_020",
+    "scene": "industry_query",
+    "channel": "email",
+    "customer_msg": "We install cable trays in underground railway tunnels. Need fire-resistant cable ties with low smoke emission (LSZH) and compliance with EN 45545.",
+    "reference": "Subject: Fire-Resistant Cable Ties for Railway Tunnels\n\nDear Customer,\n\nFor railway tunnel installations requiring EN 45545 compliance, we offer:\n\n1. LSZH (Low Smoke Zero Halogen) cable ties — HL2/R22 hazard level\n2. Stainless steel with fire-resistant coating\n3. Tested according to EN 45545-2:2020\n\nKey specifications:\n- Smoke density: < 50% (according to ISO 5659-2)\n- Halogen content: < 0.5%\n- Oxygen index: > 32% (LOI)\n- Temperature classification: -40C to +120C\n\nWe have supplied similar materials to metro projects in Singapore and Dubai. I can prepare a compliance statement for your specific requirement.\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": [
+      "doc_product_02",
+      "doc_product_03",
+      "doc_industry_terms_02"
+    ]
+  },
+  {
+    "id": "test_021",
+    "scene": "negotiation",
+    "channel": "email",
+    "customer_msg": "We are ready to sign a 12-month contract for 100,000 pieces annually, but need a 12% price reduction across all SKUs.",
+    "reference": "Subject: Annual Volume Contract Proposal\n\nDear Customer,\n\nThank you for the proposal — a 12-month commitment is exactly the kind of partnership we value.\n\nA 12% reduction across the board is significant, but let me put together a tiered proposal:\n\n- Tier 1 (0-50K pcs): Current pricing\n- Tier 2 (50-100K pcs): 8% discount\n- Tier 3 (100K+ pcs): 12% discount\n\nAdditionally, we can offer:\n- Free warehousing for your forecasted 3-month buffer stock\n- Dedicated quality inspector for your orders\n- Priority production slot (10-day lead time guarantee)\n\nDoes this framework work as a starting point for negotiation?\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": [
+      "doc_pricing_01",
+      "doc_closing_01",
+      "doc_objection_02"
+    ]
+  },
+  {
+    "id": "test_022",
+    "scene": "negotiation",
+    "channel": "whatsapp",
+    "customer_msg": "Your competitor offered us the same product at 8% less. Can you match this?",
+    "reference": "I can't guarantee matching the price without knowing the spec differences, but I can offer a value match: same price, with free sample replacement warranty (6 months) and technical support included. That way you get the same upfront cost but better after-sales protection. Fair?",
+    "relevant_doc_ids": [
+      "doc_objection_01",
+      "doc_pricing_01",
+      "doc_competitor_01"
+    ]
+  },
+  {
+    "id": "test_023",
+    "scene": "customer_analysis",
+    "channel": "internal",
+    "customer_msg": "We are a UK-based distributor of electrical components with 50 employees. Annual revenue 8M GBP. Currently sourcing cable ties from Taiwan and Vietnam. Looking for more reliable quality and shorter lead times.",
+    "reference": "Customer Profile Analysis:\n\n1. Fit Level: High — UK electrical distribution matches our target market\n2. Pain Points: Quality inconsistency from current suppliers, lead time issues\n3. Decision Criteria: Quality > Lead Time > Price (based on stated priorities)\n4. Recommended Approach: Lead with quality certifications and Europe stock program\n\nKey Talking Points for Outreach:\n- UL/CE certified products with batch traceability\n- UK stock holding option (reduce lead time from 6 weeks to 3 days)\n- 15 years export experience to UK market\n\nWin Probability: 65% (high fit, established need, but relationship with existing suppliers)",
+    "relevant_doc_ids": [
+      "doc_customer_01",
+      "doc_industry_terms_01"
+    ]
+  },
+  {
+    "id": "test_024",
+    "scene": "customer_analysis",
+    "channel": "internal",
+    "customer_msg": "French aerospace Tier 1 supplier. Currently using HellermannTyton. Looking for alternative certified suppliers for Airbus and Boeing supply chain.",
+    "reference": "Customer Profile Analysis:\n\n1. Fit Level: High — aerospace requires premium certification, our strength\n2. Pain Points: Single-source dependency on HellermannTyton, cost pressure\n3. Decision Criteria: Certification > Quality > Relationship > Price\n4. Risk Factor: Qualification cycle 6-12 months, high barrier but sticky once won\n5. Recommended Strategy: Develop a compliance package first (EN 9100, AS 23053, etc.)\n\nKey Hooks:\n- Already EN 9100 certified factory\n- Airbus supply chain experience\n- Cost advantage vs HellermannTyton: 20-30%\n\nWin Probability: 40% (long cycle, but high value if won)",
+    "relevant_doc_ids": [
+      "doc_customer_01",
+      "doc_competitor_01"
+    ]
+  },
+  {
+    "id": "test_025",
+    "scene": "competitor",
+    "channel": "internal",
+    "customer_msg": "Compare us with HellermannTyton for a European automotive OEM customer who is looking for alternative suppliers.",
+    "reference": "Competitive Comparison: Us vs HellermannTyton\n\n| Dimension | Us | HellermannTyton |\n|-----------|-----|----------------|\n| Price | 20-30% lower | Premium pricing |\n| Certification | IATF 16949, UL | IATF 16949, UL, VDE |\n| Lead Time | 15-20 days | 4-6 weeks |\n| MOQ | 5,000 pcs | 20,000 pcs |\n| Brand Recognition | Medium | High (global) |\n| Customization | Fast (2 weeks) | Slow (6-8 weeks) |\n| Europe Stock | Rotterdam hub | Multiple local warehouses |\n\nRecommended Positioning:\nLead with cost advantage + faster lead time. For European automotive OEMs, emphasize our IATF 16949 certification and existing supply relationships with Tier 1 suppliers in Germany.",
+    "relevant_doc_ids": [
+      "doc_competitor_01",
+      "doc_product_02"
+    ]
+  },
+  {
+    "id": "test_026",
+    "scene": "icebreaking",
+    "channel": "linkedin",
+    "customer_msg": "Connecting because we are looking for cable accessories suppliers in Southeast Asia. Our company distributes electrical products in Thailand.",
+    "reference": "Hi [Name], Great to connect! We are a professional cable tie and accessories manufacturer supplying to distributors across Southeast Asia. We already have partners in Vietnam and Indonesia. Would you be interested in exploring a partnership for the Thai market? Happy to share our distributor program.",
+    "relevant_doc_ids": [
+      "doc_industry_terms_01",
+      "doc_product_01"
+    ]
+  },
+  {
+    "id": "test_027",
+    "scene": "icebreaking",
+    "channel": "whatsapp",
+    "customer_msg": "Hola! Somos un distribuidor en Mexico. Buscamos proveedores de cinchos de nylon para el mercado latinoamericano.",
+    "reference": "Hola! Somos fabricantes profesionales de cinchos de nylon (nylon cable ties) con certificacion UL. Exportamos a mas de 30 paises. Tenemos stock en Miami para envio rapido a Latinoamerica. Puedo compartir nuestro catalogo en espanol?",
+    "relevant_doc_ids": [
+      "doc_product_01",
+      "doc_industry_terms_01"
+    ]
+  },
+  {
+    "id": "test_028",
+    "scene": "icebreaking",
+    "channel": "email",
+    "customer_msg": "We are a Brazilian importer specializing in industrial fasteners. Currently looking for stainless steel cable ties and mounting bases. Please send your product range.",
+    "reference": "Subject: Stainless Steel Cable Ties and Mounting Bases for Brazilian Market\n\nDear Sir/Madam,\n\nThank you for reaching out. We are a leading manufacturer of stainless steel cable ties and mounting bases with full export experience to South America.\n\nOur stainless steel range includes:\n- 304 and 316L grades\n- Widths: 4.6mm to 12mm\n- Lengths: 100mm to 900mm\n- Coated and uncoated options\n\nWe have a dedicated logistics solution for Brazilian imports with experience in ANVISA and INMETRO compliance.\n\nI am attaching our complete catalog. Looking forward to discussing your specific requirements.\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": [
+      "doc_product_03",
+      "doc_industry_terms_01"
+    ]
+  },
+  {
+    "id": "test_029",
+    "scene": "followup",
+    "channel": "email",
+    "customer_msg": "We had an internal meeting and decided to postpone the supplier evaluation until next quarter due to budget freeze.",
+    "reference": "Subject: Keeping the Conversation Going\n\nDear Customer,\n\nThank you for the update. Budget cycles are something we work with regularly. I will check back in with you at the start of next quarter.\n\nIn the meantime, I will send you our quarterly newsletter with market insights and new product developments. This way, when you are ready to resume evaluation, you will already be up to speed with what we offer.\n\nIs there any specific information I can prepare in advance to make your Q4 decision easier?\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": [
+      "doc_followup_01",
+      "doc_success_case_01"
+    ]
+  },
+  {
+    "id": "test_030",
+    "scene": "followup",
+    "channel": "whatsapp",
+    "customer_msg": "Sorry for the late reply, I was on holiday. Still interested, can you resend the quote?",
+    "reference": "Welcome back! Hope you had a great holiday. I have re-attached the quote here for your convenience. Also, since a few weeks have passed, I have updated the pricing to reflect current raw material costs — actually reduced slightly. Let me know if you have any questions!",
+    "relevant_doc_ids": [
+      "doc_followup_01",
+      "doc_pricing_01"
+    ]
+  },
+  {
+    "id": "test_031",
+    "scene": "followup",
+    "channel": "email",
+    "customer_msg": "We have received samples but the color of the product does not match the RAL code we specified. Please advise.",
+    "reference": "Subject: Color Mismatch Resolution\n\nDear Customer,\n\nI apologize for the color discrepancy. This is unusual as our production follows strict RAL color matching protocols.\n\nCould you please share a photo of the sample next to the RAL color card? This will help us identify whether it is:\n1. A raw material batch variation (most common cause)\n2. A production parameter issue\n3. A different RAL code used in production\n\nEither way, I will arrange for corrected samples to be sent via express delivery immediately. The replacement will include an extra 10% quantity free for the inconvenience.\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": [
+      "doc_objection_01",
+      "doc_followup_01"
+    ]
+  },
+  {
+    "id": "test_032",
+    "scene": "objection",
+    "channel": "email",
+    "customer_msg": "Your lead time of 25 days is too long. We need delivery within 10 days of order confirmation.",
+    "reference": "Subject: Expedited Delivery Options\n\nDear Customer,\n\nI understand 25 days does not meet your requirement. We have several options to accelerate:\n\n1. Partial shipment: We can ship 40% of your order from our finished goods stock within 7 days, and the balance within 20 days.\n2. Express production line: For an 8% surcharge, we can allocate a dedicated production line and deliver in 12-15 days.\n3. Regional stock: If you commit to a forecast, we can hold buffer stock at our Rotterdam warehouse for 3-day European delivery.\n\nOption 2 seems most suitable for an initial order. Would you like me to prepare a revised quote?\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": [
+      "doc_objection_02",
+      "doc_pricing_01"
+    ]
+  },
+  {
+    "id": "test_033",
+    "scene": "objection",
+    "channel": "whatsapp",
+    "customer_msg": "We are happy with our current supplier. Why should we switch?",
+    "reference": "That is a fair question. I would not ask you to switch completely — let me suggest a low-risk approach: start with one SKU, maybe the one where you have the highest volume. Compare our quality, lead time, and pricing side by side for 3 months. If we don't perform better, you lose nothing. Deal?",
+    "relevant_doc_ids": [
+      "doc_objection_01",
+      "doc_success_case_02"
+    ]
+  },
+  {
+    "id": "test_034",
+    "scene": "objection",
+    "channel": "email",
+    "customer_msg": "We need ISO 14001 environmental certification for our sustainability reporting. Do you have it?",
+    "reference": "Subject: Environmental Compliance and Sustainability\n\nDear Customer,\n\nYes, we are ISO 14001:2015 certified since 2019. Our environmental management system covers:\n\n- Energy consumption monitoring and reduction (12% reduction YoY)\n- Waste water treatment and recycling\n- Plastic waste reduction through production optimization\n- Solvent emission control below EU standards\n\nWe can provide:\n1. ISO 14001 certificate copy\n2. Annual environmental compliance report\n3. Product carbon footprint data per SKU\n4. Recycling instructions for end-of-life products\n\nPlease let me know what level of documentation your sustainability reporting requires.\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": [
+      "doc_product_01",
+      "doc_industry_terms_02"
+    ]
+  },
+  {
+    "id": "test_035",
+    "scene": "closing",
+    "channel": "email",
+    "customer_msg": "We have approval from management to proceed. Please send the contract for an annual supply agreement.",
+    "reference": "Subject: Annual Supply Agreement — Draft for Review\n\nDear Customer,\n\nExcellent news! I have prepared the annual supply agreement draft covering:\n\n1. Term: 12 months from signing\n2. Volume commitment: 100,000 pieces (flexible +/-15%)\n3. Pricing: As per attached schedule, fixed for 6 months, reviewed semi-annually\n4. Payment: 30 days from BL date (after 3-month initial T/T terms)\n5. Quality clause: ISO 2859-1 AQL 1.0 inspection standard\n6. Force majeure and dispute resolution clauses\n\nPlease review and let me know if any clauses need adjustment. I am available for a call to walk through the terms.\n\nLooking forward to a successful partnership!\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": [
+      "doc_closing_01",
+      "doc_pricing_02"
+    ]
+  },
+  {
+    "id": "test_036",
+    "scene": "closing",
+    "channel": "whatsapp",
+    "customer_msg": "Received the PI. We will arrange the deposit this week. Can you confirm the production schedule?",
+    "reference": "Thank you for confirming! Here is the production timeline:\n\nDay 1-2: Raw material inspection\nDay 3-7: Production (your order is priority slotted)\nDay 8-9: Quality inspection and packaging\nDay 10: Ready for shipment\n\nI will send you photos of the production process at each stage. Once the deposit is confirmed, I will share the batch number and production tracking code.",
+    "relevant_doc_ids": [
+      "doc_closing_01",
+      "doc_followup_01"
+    ]
+  },
+  {
+    "id": "test_037",
+    "scene": "technical",
+    "channel": "email",
+    "customer_msg": "We are experiencing cable tie breakage during installation. The tension seems inconsistent across different batches. Please investigate.",
+    "reference": "Subject: Cable Tie Breakage Investigation\n\nDear Customer,\n\nI apologize for this issue. Let us investigate step by step:\n\n1. Please share the batch numbers on the affected packaging\n2. What installation tool are you using? Manual or pneumatic?\n3. What is the ambient temperature during installation?\n\nBased on your description, possible causes:\n- Incorrect tension setting on the installation tool (most common)\n- Material embrittlement if stored below 5C before installation\n- Batch variation in raw material moisture content\n\nI will dispatch a replacement batch via express while we investigate. Our quality engineer will contact you within 24 hours to collect samples for analysis.\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": [
+      "doc_product_01",
+      "doc_objection_01",
+      "doc_industry_terms_02"
+    ]
+  },
+  {
+    "id": "test_038",
+    "scene": "technical",
+    "channel": "email",
+    "customer_msg": "Do you offer cable ties with integrated mounting features? We need a solution that combines the cable tie with a screw mount for panel installation.",
+    "reference": "Subject: Integrated Mounting Cable Tie Solutions\n\nDear Customer,\n\nYes, we offer several integrated mounting solutions:\n\n1. Cable tie with screw hole mount (single piece design)\n2. Cable tie with adhesive base (peel-and-stick)\n3. Push-mount cable tie (for pre-drilled panels)\n4. Cable tie mounting base + tie kit\n\nFor panel installation, I recommend option 1 or 3. Let me check which specific dimensions you need:\n- Panel thickness: ? mm\n- Cable bundle diameter: ? mm\n- Mounting hole diameter required: ? mm\n\nPlease see attached datasheet for our standard range. We can also design custom solutions for high-volume requirements.\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": [
+      "doc_product_01",
+      "doc_product_03"
+    ]
+  },
+  {
+    "id": "test_039",
+    "scene": "negotiation",
+    "channel": "email",
+    "customer_msg": "Raw material prices are dropping. We request a price reduction of 5% effective immediately on all open orders.",
+    "reference": "Subject: Pricing Adjustment Based on Raw Material Index\n\nDear Customer,\n\nWe track PA66 (nylon 66) raw material prices on a monthly index. Here are the facts:\n\nCurrent PA66 price: $2.85/kg (down 3.2% from Q1 peak of $2.95/kg)\nOur current pricing was set at $2.80/kg raw material cost assumption\n\nWe can offer a 2% reduction on new orders starting next month, with a quarterly price review mechanism based on the PA66 index. This is more sustainable than ad-hoc adjustments.\n\nAlternatively, we can fix the price for 6 months at current levels — which protects you if raw material prices go up again (historically volatile).\n\nWhat approach works better for your purchasing cycle?\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": [
+      "doc_pricing_01",
+      "doc_objection_02"
+    ]
+  },
+  {
+    "id": "test_040",
+    "scene": "negotiation",
+    "channel": "whatsapp",
+    "customer_msg": "Can you offer exclusivity for the UK market if we commit to 200K annual volume?",
+    "reference": "Exclusivity for the UK market is possible with a 200K commitment. Here is what I can propose:\n\nYear 1: 150K commitment, non-exclusive, prove the partnership\nYear 2: Upon achieving 200K, exclusive UK distribution rights\n\nDuring Year 1, you get preferred pricing (10% below standard distributor pricing) and first right of refusal on UK inquiries. This de-risks exclusivity for both of us — if the partnership works, exclusivity is automatic. Fair?",
+    "relevant_doc_ids": [
+      "doc_pricing_02",
+      "doc_closing_01"
+    ]
+  },
+  {
+    "id": "test_041",
+    "scene": "compliance",
+    "channel": "email",
+    "customer_msg": "We need cable ties compliant with EU Construction Products Regulation (CPR) 305/2011 for use in building services. Do you have DoP (Declaration of Performance)?",
+    "reference": "Subject: CPR 305/2011 Compliance Documentation\n\nDear Customer,\n\nYes, our cable ties for building services comply with CPR 305/2011. Here is what we can provide:\n\n1. Declaration of Performance (DoP) for each product family\n2. CE marking documentation\n3. Reaction to fire classification according to EN 13501-1\n4. Third-party test reports from notified laboratory\n\nOur classification:\n- Class E (standard nylon) for general building use\n- Class B-s1,d0 (special compound) for smoke-critical installations\n\nPlease specify which class you need and I will prepare a compliance package for your specific project.\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": [
+      "doc_product_02",
+      "doc_industry_terms_02"
+    ]
+  },
+  {
+    "id": "test_042",
+    "scene": "compliance",
+    "channel": "email",
+    "customer_msg": "US defense contractor inquiry: We need cable ties compliant with MIL-DTL-17091 and NAS 2041 for military aerospace applications.",
+    "reference": "Subject: Military Specification Cable Ties\n\nDear Sir/Madam,\n\nWe manufacture cable ties compliant with MIL-DTL-17091 (cable ties) and NAS 2041 (aircraft cable tie mounts). Our qualification includes:\n\n- MIL-DTL-17091 Type I (nylon) and Type II (Teflon)\n- NAS 2041 Class 1 (standard) and Class 2 (corrosion resistant)\n- DFARs compliant — manufactured in non-restricted country\n- ITAR registered facility for defense contracts\n\nWe can provide:\n- Certificate of Compliance (C of C) per MIL-STD-130\n- Lot traceability documentation\n- First Article Inspection (FAI) per AS9102\n\nPlease share the specific line items and quantities for quotation.\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": [
+      "doc_product_02",
+      "doc_industry_terms_02",
+      "doc_competitor_01"
+    ]
+  },
+  {
+    "id": "test_043",
+    "scene": "customer_analysis",
+    "channel": "internal",
+    "customer_msg": "Middle Eastern construction group with projects in UAE, Qatar, and Saudi Arabia. Currently sourcing cable management products through local trading companies with 30-40% markup.",
+    "reference": "Customer Profile Analysis:\n\n1. Fit Level: Very High — GCC construction boom aligns with our infrastructure-grade products\n2. Pain Points: 30-40% intermediary markup, long supply chain, limited product knowledge at trader level\n3. Decision Criteria: Total cost reduction > Supply chain simplification > Brand trust\n4. Recommendation: Direct factory relationship eliminates intermediary margin\n\nKey Talking Points:\n- Factory-direct pricing vs current 30-40% markup through traders\n- Project reference: Burj Khalifa contractor used similar products\n- Jebel Ali free zone delivery capability (DDP UAE option)\n- Arabic-speaking sales support for technical meetings\n\nWin Probability: 55% (price advantage is clear, but decision-making involves multiple stakeholders)",
+    "relevant_doc_ids": [
+      "doc_customer_01",
+      "doc_industry_terms_01"
+    ]
+  },
+  {
+    "id": "test_044",
+    "scene": "customer_analysis",
+    "channel": "internal",
+    "customer_msg": "Japanese automotive parts manufacturer with plants in Thailand and Mexico. Current cable tie supplier is Panduit. Looking for cost reduction without compromising on quality standards.",
+    "reference": "Customer Profile Analysis:\n\n1. Fit Level: High — multinational automotive supplier fits our core competence\n2. Pain Points: Panduit premium pricing, pressure to reduce BOM cost, multi-location supply complexity\n3. Decision Criteria: Quality consistency > Global supply capability > Cost reduction > JIT delivery\n4. Cultural Consideration: Japanese companies require relationship building (6-12 month evaluation cycle)\n\nStrategy:\n- Start with Thailand plant trial (lower risk entry)\n- Emphasize IATF 16949 and TS 16949 certification\n- Provide PPAP (Production Part Approval Process) documentation\n- Offer vendor-managed inventory (VMI) for JIT delivery\n\nWin Probability: 35% (long cycle but high-value, Panduit switching cost is the main barrier)",
+    "relevant_doc_ids": [
+      "doc_customer_01",
+      "doc_competitor_01",
+      "doc_product_02"
+    ]
+  },
+  {
+    "id": "test_045",
+    "scene": "competitor",
+    "channel": "internal",
+    "customer_msg": "Analyze Thomas & Betts (ABB) cable ties product line. How do we compare in the construction segment?",
+    "reference": "Competitor Analysis: Thomas & Betts (ABB)\n\nStrengths:\n- Strong brand in electrical construction (Ty-Rap brand)\n- Broad product ecosystem (connectors, tools, labeling)\n- Specification-influence with engineering firms\n\nWeaknesses:\n- Higher price point (25-40% premium)\n- Long supply chain (manufactured in Mexico, distribution from US)\n- Less flexible on customization\n\nOur Advantages:\n- 30-40% cost advantage for equivalent specifications\n- Faster customization (2 weeks vs 6-8 weeks)\n- More flexible MOQ (5K vs 25K)\n\nRecommended Position:\nFor construction segment, target projects where spec is not locked to Ty-Rap. Offer spec-matching with significant cost advantage.\n\nRisk: T&B has strong specification lock-in with engineering consultants.\n\nMitigation: Develop sample kits that engineering firms can use for side-by-side comparison testing.",
+    "relevant_doc_ids": [
+      "doc_competitor_01",
+      "doc_product_01"
+    ]
+  },
+  {
+    "id": "test_046",
+    "scene": "urgent",
+    "channel": "email",
+    "customer_msg": "URGENT: Our production line is down because cable ties are out of stock. We need 50,000 pieces delivered to our factory in Chicago within 5 days. Can you help?",
+    "reference": "Subject: Emergency Stock Support — 50K Pieces to Chicago\n\nDear Customer,\n\nI understand the urgency. Here is what I can do:\n\n1. We have 30,000 pieces in stock at our Chicago distribution partner ready for immediate dispatch — delivery tomorrow\n2. The remaining 20,000 pieces: air freight from our factory, estimated arrival Day 4\n3. Price: Standard pricing + air freight (we will absorb 30% of the air freight as goodwill)\n\nPlease confirm and I will activate both channels immediately. Payment terms: net 30 for this emergency order.\n\nLet me know the exact SKU specifications urgently.\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": [
+      "doc_pricing_01",
+      "doc_followup_01",
+      "doc_closing_01"
+    ]
+  },
+  {
+    "id": "test_047",
+    "scene": "urgent",
+    "channel": "whatsapp",
+    "customer_msg": "We have a trade show in 2 weeks and need custom-branded cable ties with our logo for giveaway. MOQ and timeline?",
+    "reference": "Custom branded cable ties for trade shows is one of our specialties!\n\nMOQ: 10,000 pieces for custom printing\nTimeline: 7-10 working days (can expedite to 5 days with rush charge)\n\nOptions:\n1. Hot stamping logo on the tail: Classic, professional look\n2. Pad printing on the head: More color options\n3. Custom colored ties with embossed branding: Premium look\n\nI will prepare a quick mockup for your logo. Just share the artwork file (AI or EPS preferred).",
+    "relevant_doc_ids": [
+      "doc_product_01",
+      "doc_closing_01"
+    ]
+  },
+  {
+    "id": "test_048",
+    "scene": "exhibition",
+    "channel": "email",
+    "customer_msg": "We met you at Hannover Messe 2025 and discussed cable tie solutions for wind energy. Please send the presentation you mentioned.",
+    "reference": "Subject: Hannover Messe Follow-Up — Wind Energy Cable Ties\n\nDear [Name],\n\nGreat to reconnect after Hannover Messe! As promised, please find attached our presentation on cable tie solutions for wind energy applications.\n\nKey slides include:\n- Vibration-resistant stainless steel ties for tower internals\n- UV-resistant nylon for nacelle and hub applications\n- Subsea-grade cable ties for offshore wind foundations\n- Case studies from North Sea and Baltic Sea projects\n\nI will follow up next week to discuss any questions. In the meantime, I would be happy to arrange a visit to our factory if your team is interested.\n\nBest regards,\n[Your Name]",
+    "relevant_doc_ids": [
+      "doc_followup_01",
+      "doc_product_03",
+      "doc_success_case_01"
+    ]
+  },
+  {
+    "id": "test_049",
+    "scene": "icebreaking",
+    "channel": "whatsapp",
+    "customer_msg": "Bonjour, nous sommes un distributeur en France. Nous cherchons des fournisseurs de colliers de cable certifies pour le marche europeen.",
+    "reference": "Bonjour! Nous sommes fabricant professionnel de colliers de cable certifies UL, CE et RoHS. Nous fournissons deja des distributeurs en Allemagne, Espagne et Italie. Puis-je partager notre catalogue en francais et discuter de vos besoins specifiques?",
+    "relevant_doc_ids": [
+      "doc_product_01",
+      "doc_industry_terms_01"
+    ]
+  },
+  {
+    "id": "test_050",
+    "scene": "icebreaking",
+    "channel": "email",
+    "customer_msg": "Estimados, somos una empresa de ingenieria en Chile. Requerimos amarres de cable para proyectos mineros a gran altitud (4000m). Condiciones: baja presion, alta radiacion UV, temperaturas bajo cero.",
+    "reference": "Subject: Cable Ties for High-Altitude Mining Projects\n\nEstimados,\n\nTenemos experiencia suministrando soluciones de amarres de cable para proyectos mineros en condiciones extremas.\n\nPara altitud de 4000m con alta radiacion UV recomendamos:\n- Amarres de acero inoxidable 316L: resistentes a UV y corrosion\n- Amarres de nylon con estabilizacion UV mejorada (grado negro)\n- Opcion recubierta para proteccion adicional contra ambiente agresivo\n\nCertificaciones relevantes:\n- UL 94V-2, RoHS, REACH\n- Prueba de radiacion UV (1000 horas acelerado)\n- Rango de temperatura: -40C a +120C\n\nPodemos enviar muestras para prueba en altitud? Preparamos un kit de evaluacion con 5 especificaciones diferentes.\n\nSaludos cordiales,\n[Your Name]",
+    "relevant_doc_ids": [
+      "doc_product_03",
+      "doc_industry_terms_02"
+    ]
   }
 ]
